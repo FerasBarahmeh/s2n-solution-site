@@ -1,0 +1,8 @@
+<section class="proof-strip" aria-label="{{t "proof.caption"}}">
+  <div class="l-container proof-strip__inner">
+    <p class="proof-strip__caption">{{t "proof.caption"}}</p>
+    <ul class="proof-strip__logos" role="list">
+{{#each proof.logos}}      <li class="proof-strip__logo" title="{{this.name}}">{{picture this.assetId sizes="160px" class="proof-strip__img"}}</li>
+{{/each}}    </ul>
+  </div>
+</section>

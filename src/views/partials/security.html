@@ -1,0 +1,23 @@
+<section class="l-section l-section--alt security" id="security" aria-labelledby="security-title">
+  <div class="l-container">
+    <header class="section-header" data-reveal>
+      <span class="badge">{{t "security.eyebrow"}}</span>
+      <h2 id="security-title">{{t "security.title"}}</h2>
+      <p class="section-header__lead">{{t "security.lead"}}</p>
+    </header>
+
+{{#if security}}    <!-- Full variant: only statements B360 has confirmed (content/security.json). -->
+    <ul class="l-section__body security__grid" role="list" data-reveal="group">
+{{#each security}}      <li class="card card--fill">
+        <span class="icon-tile card__icon">{{icon this.icon}}</span>
+        <h3 class="card__title">{{t this.titleKey}}</h3>
+        <p class="card__text">{{t this.textKey}}</p>
+      </li>
+{{/each}}    </ul>
+{{/if}}
+{{#if site.privacyUrl}}    <div class="security__policy">
+{{#unless security}}      <p class="security__policy-text">{{t "security.policyText"}}</p>
+{{/unless}}      <a class="link" href="{{site.privacyUrl}}">{{t "security.policyLink"}}{{icon "arrow-right" dir class="link__icon"}}</a>
+    </div>
+{{/if}}  </div>
+</section>

@@ -1,0 +1,15 @@
+{
+  "$comment": "Site-wide facts. null hides the item. Only verified B360 information goes here (D7).",
+  "email": "info@b360bracelet.com",
+  "phone": null,
+  "whatsapp": null,
+  "address": null,
+  "social": {
+    "linkedin": null,
+    "instagram": null,
+    "facebook": null
+  },
+  "privacyUrl": null,
+  "termsUrl": null,
+  "themeColor": "#005430"
+}

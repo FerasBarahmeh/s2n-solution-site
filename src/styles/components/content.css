@@ -1,0 +1,202 @@
+/* Content blocks: steps, stat, notification chip, media stage. */
+
+@layer components {
+  /* ---- Steps -----------------------------------------------------------
+     Mobile: vertical timeline (line on the inline-start side).
+     Tablet: 2 × 2 grid, no connectors.
+     Desktop: one row, connectors pointing in the reading direction. */
+  .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--step-marker-size) minmax(0, 1fr);
+    column-gap: var(--gap-md);
+    row-gap: var(--gap-xs);
+    align-items: start;
+  }
+
+  .step__marker {
+    position: relative;
+    z-index: var(--z-raised);
+    display: grid;
+    place-items: center;
+    inline-size: var(--step-marker-size);
+    block-size: var(--step-marker-size);
+    border-radius: 50%;
+    background-color: var(--color-fixed-surface);
+    color: var(--color-fixed-heading);
+    font-size: var(--text-marker-size);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: lining-nums tabular-nums;
+    grid-row: span 2;
+  }
+
+  .step__title {
+    font-size: var(--text-h4-size);
+    line-height: calc(var(--text-h4-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
+  }
+
+  .step__text {
+    color: var(--color-text-secondary);
+  }
+
+  /* Timeline line between markers (mobile). */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(var(--step-marker-size) / 2);
+    inset-block-start: var(--step-marker-size);
+    inset-block-end: calc(-1 * var(--gap-xl));
+    inline-size: var(--border-width);
+    background-color: var(--color-divider);
+  }
+
+  @media (min-width: 768px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .step__marker {
+      grid-row: auto;
+      margin-block-end: var(--space-3);
+    }
+
+    .step:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    /* Connector from this marker toward the next step. */
+    .step:not(:last-child)::after {
+      display: block;
+      inset-block-start: calc(var(--step-marker-size) / 2);
+      inset-block-end: auto;
+      inset-inline-start: calc(var(--step-marker-size) + var(--space-3));
+      inset-inline-end: calc(var(--space-3) - var(--gutter));
+      inline-size: auto;
+      block-size: var(--border-width);
+    }
+  }
+
+  /* ---- Stat ------------------------------------------------------------- */
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-width-accent) solid var(--color-accent);
+  }
+
+  .stat__value {
+    font-family: var(--font-display);
+    font-size: var(--text-stat-size);
+    line-height: calc(var(--text-display-lh) + var(--lh-adjust));
+    font-weight: var(--weight-display);
+    color: var(--color-text-heading);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .stat__label {
+    color: var(--color-text-secondary);
+  }
+
+  /* ---- Notification chip (hero) ----------------------------------------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-fixed-surface);
+    color: var(--color-fixed-text);
+    box-shadow: var(--shadow-md);
+  }
+
+  .chip__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--chip-icon-size);
+    block-size: var(--chip-icon-size);
+    border-radius: 50%;
+    background-color: var(--color-fixed-tint);
+    color: var(--color-fixed-icon);
+  }
+
+  .chip__title {
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+  }
+
+  .chip__meta {
+    font-size: var(--text-caption-size);
+    line-height: calc(var(--text-eyebrow-lh) + var(--lh-adjust));
+    color: var(--color-fixed-text-muted);
+  }
+
+  /* ---- Media stage (product images) ------------------------------------- */
+  .media-stage {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: var(--space-6);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-surface-alt);
+    overflow: hidden;
+  }
+
+  .media-stage--4x3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* <picture> is only a wrapper: let the <img> be the grid item so its
+     max size resolves against the stage. */
+  .media-stage > picture {
+    display: contents;
+  }
+
+  .media-stage img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    min-block-size: 0;
+    object-fit: contain;
+  }
+
+  .media-stage__img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+    filter: var(--drop-shadow-lg);
+  }
+
+  /* Missing asset placeholder (clearly marked, never shipped silently). */
+  .media-stage--placeholder {
+    border: var(--border-width-strong) dashed var(--color-border-strong);
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+    text-align: center;
+  }
+}

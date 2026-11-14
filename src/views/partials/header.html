@@ -1,0 +1,27 @@
+<header class="site-header" data-js="header">
+  <div class="l-container site-header__inner">
+    <a class="logo site-header__logo" href="#top" aria-label="{{t "a11y.home"}}">
+      <img src="{{asset "logo-color"}}" alt="" width="842" height="216" loading="eager" data-above-fold>
+    </a>
+
+    <nav class="nav site-header__nav u-hide-below-lg" aria-label="{{t "a11y.mainNav"}}">
+      <ul class="nav__list" role="list">
+{{#each nav}}        <li><a class="nav__link" href="{{anchorBase}}{{this.href}}" data-js-nav-link>{{t this.labelKey}}</a></li>
+{{/each}}      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <div class="u-hide-below-lg">
+        {{> partials/lang-switch}}
+      </div>
+      <a class="btn btn--primary u-hide-below-sm" href="{{anchorBase}}#demo">{{t "cta.bookDemo"}}</a>
+      <!-- Without JavaScript the menu icon jumps to the footer navigation. -->
+      <a class="icon-btn u-hide-from-lg" href="#footer-nav" data-js="menu-link">
+        {{icon "menu"}}<span class="u-visually-hidden">{{t "a11y.menu"}}</span>
+      </a>
+      <button class="icon-btn u-hide-from-lg" type="button" aria-expanded="false" aria-controls="site-drawer" data-js="menu-button" hidden>
+        {{icon "menu"}}<span class="u-visually-hidden">{{t "a11y.openMenu"}}</span>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 0 46 62" width="184" height="248" role="img" aria-label="S2N route icon">
+  <g fill="none" stroke="#0B1F3A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 19A13 13 0 0 1 79 19C79 36 64 46 53 54H81"/>
+  </g>
+  <circle cx="53" cy="19" r="6" fill="#2457E6"/>
+  <circle cx="81" cy="54" r="6" fill="#0E9AA7"/>
+</svg>

@@ -1,0 +1,18 @@
+<section class="l-section challenges" id="challenges" aria-labelledby="challenges-title">
+  <div class="l-container">
+    <header class="section-header" data-reveal>
+      <span class="badge">{{t "challenges.eyebrow"}}</span>
+      <h2 id="challenges-title">{{t "challenges.title"}}</h2>
+      <p class="section-header__lead">{{t "challenges.lead"}}</p>
+    </header>
+
+    <ul data-reveal="group" class="l-section__body challenges__grid challenges__grid--{{challengeCount}}" role="list">
+{{#each challenges}}      <li class="card card--fill challenges__card" data-solution="{{this.solutionId}}">
+        <span class="icon-tile card__icon">{{icon this.icon}}</span>
+        <h3 class="card__title">{{t this.titleKey}}</h3>
+        <p class="card__text">{{t this.textKey}}</p>
+{{#if this.solutionEnabled}}        <a class="link card__footer" href="#solutions/{{this.solutionId}}" data-solution-link="{{this.solutionId}}">{{t "challenges.seeSolution"}}{{icon "arrow-right" dir class="link__icon"}}</a>
+{{/if}}      </li>
+{{/each}}    </ul>
+  </div>
+</section>

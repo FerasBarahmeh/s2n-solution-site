@@ -1,0 +1,247 @@
+/* Forms — field, label, control (input/select/textarea), help, error,
+   choice chips (checkbox as pill), form rows, alerts.
+   Validation state is driven by ARIA: [aria-invalid="true"]. */
+
+@layer components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+  }
+
+  .form__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-md);
+  }
+
+  @media (min-width: 768px) {
+    .form__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .form__legal {
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    color: var(--color-text-muted);
+  }
+
+  /* ---- Field ------------------------------------------------------------ */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs);
+    min-inline-size: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .field__label {
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  .field__required {
+    color: var(--color-error);
+    margin-inline-start: var(--space-1);
+  }
+
+  .field__control {
+    inline-size: 100%;
+    min-block-size: var(--control-h-input);
+    padding-inline: var(--space-4);
+    border: var(--border-width-strong) solid var(--color-border-input);
+    border-radius: var(--radius-md);
+    background-color: var(--color-fixed-surface);
+    color: var(--color-fixed-text);
+    font-size: var(--text-body-size);
+    outline: var(--focus-ring-width) solid transparent;
+    transition: var(--transition-colors);
+  }
+
+  .field__control::placeholder {
+    color: var(--color-fixed-text-muted);
+    opacity: 1;
+  }
+
+  .field__control:hover {
+    border-color: var(--color-fixed-text-muted);
+  }
+
+  .field__control:focus-visible {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .field__control[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  .field__control[aria-invalid='true']:focus-visible {
+    box-shadow: var(--shadow-focus-error);
+  }
+
+  .field__control:disabled {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-disabled-border);
+    color: var(--color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  textarea.field__control {
+    min-block-size: var(--textarea-min-h);
+    padding-block: var(--space-3);
+    resize: vertical;
+  }
+
+  /* Select: native control without the OS arrow, with a mirrored-safe chevron. */
+  .field__select {
+    position: relative;
+    display: block;
+  }
+
+  .field__select .field__control {
+    appearance: none;
+    padding-inline-end: var(--select-icon-space);
+    cursor: pointer;
+  }
+
+  .field__select::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--space-4);
+    inline-size: var(--icon-md);
+    background-color: var(--color-fixed-text-muted);
+    mask: var(--mask-chevron-down) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .field__help {
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    color: var(--color-text-muted);
+  }
+
+  .field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-xs);
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    font-weight: var(--weight-medium);
+    color: var(--color-error);
+  }
+
+  /* ---- Choice chips (checkbox styled as a pill) ------------------------- */
+  .choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xs);
+  }
+
+  .choice-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    min-block-size: var(--tap-target);
+    padding-inline: var(--space-4);
+    border: var(--border-width-strong) solid var(--color-border-input);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    transition: var(--transition-colors);
+  }
+
+  .choice-chip__input {
+    position: absolute;
+    opacity: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+
+  .choice-chip::before {
+    content: '';
+    display: none;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    background-color: currentColor;
+    mask: var(--mask-check) center / contain no-repeat;
+  }
+
+  .choice-chip:hover {
+    border-color: var(--color-primary);
+  }
+
+  .choice-chip:has(:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-tint);
+    color: var(--color-text-heading);
+  }
+
+  .choice-chip:has(:checked)::before {
+    display: block;
+  }
+
+  .choice-chip:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .choice-chip:has(:disabled) {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  /* ---- Alert ------------------------------------------------------------ */
+  .alert {
+    --alert-fg: var(--color-info);
+    --alert-bg: var(--color-info-bg);
+    --alert-border: var(--color-info-border);
+
+    display: grid;
+    grid-template-columns: var(--icon-lg) minmax(0, 1fr);
+    gap: var(--gap-sm);
+    align-items: start;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--alert-border);
+    border-radius: var(--radius-md);
+    background-color: var(--alert-bg);
+    color: var(--color-fixed-text);
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+  }
+
+  .alert__icon {
+    color: var(--alert-fg);
+  }
+
+  .alert__title {
+    font-weight: var(--weight-semibold);
+    color: var(--alert-fg);
+  }
+
+  .alert--success {
+    --alert-fg: var(--color-success);
+    --alert-bg: var(--color-success-bg);
+    --alert-border: var(--color-success-border);
+  }
+
+  .alert--warning {
+    --alert-fg: var(--color-warning);
+    --alert-bg: var(--color-warning-bg);
+    --alert-border: var(--color-warning-border);
+  }
+
+  .alert--error {
+    --alert-fg: var(--color-error);
+    --alert-bg: var(--color-error-bg);
+    --alert-border: var(--color-error-border);
+  }
+}

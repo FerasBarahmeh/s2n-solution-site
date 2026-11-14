@@ -1,0 +1,9 @@
+{
+  "$comment": "How it works steps, in order. Order follows the implementation plan §3.7 (requirements before the tailored plan).",
+  "items": [
+    { "id": "tell", "titleKey": "how.steps.tell.title", "textKey": "how.steps.tell.text" },
+    { "id": "define", "titleKey": "how.steps.define.title", "textKey": "how.steps.define.text" },
+    { "id": "plan", "titleKey": "how.steps.plan.title", "textKey": "how.steps.plan.text" },
+    { "id": "launch", "titleKey": "how.steps.launch.title", "textKey": "how.steps.launch.text" }
+  ]
+}

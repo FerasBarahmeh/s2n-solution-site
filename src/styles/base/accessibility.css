@@ -1,0 +1,49 @@
+/* ==========================================================================
+   ACCESSIBILITY — focus, selection, reduced motion.
+   ========================================================================== */
+
+@layer base {
+  /* Visible keyboard focus on every interactive element. Inside .on-dark the
+     ring colour is re-mapped to white (see semantic.css). */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--color-surface-tint-strong);
+    color: var(--color-text-heading);
+  }
+
+  /* Respect the user's motion preference. `data-motion="reduce"` lets the
+     styleguide simulate it without changing OS settings. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  [data-motion='reduce'] *,
+  [data-motion='reduce'] *::before,
+  [data-motion='reduce'] *::after {
+    animation-duration: 0.01ms !important; /* check-allow: important — motion simulation */
+    animation-iteration-count: 1 !important; /* check-allow: important — motion simulation */
+    transition-duration: 0.01ms !important; /* check-allow: important — motion simulation */
+  }
+
+  /* Windows high-contrast: keep focus and borders visible. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

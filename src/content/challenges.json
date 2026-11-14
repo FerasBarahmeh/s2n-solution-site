@@ -1,0 +1,11 @@
+{
+  "$comment": "Challenges cards. Set enabled:false to hide a card (e.g. bus / health if decision D3 says no); the grid adapts to 4, 5 or 6 cards. solutionId links a card to its Solutions tab (Sprint 05).",
+  "items": [
+    { "id": "admin", "icon": "layout-dashboard", "titleKey": "challenges.items.admin.title", "textKey": "challenges.items.admin.text", "solutionId": "console", "enabled": true },
+    { "id": "communication", "icon": "message-circle", "titleKey": "challenges.items.communication.title", "textKey": "challenges.items.communication.text", "solutionId": "teachers", "enabled": true },
+    { "id": "health", "icon": "heart-pulse", "titleKey": "challenges.items.health.title", "textKey": "challenges.items.health.text", "solutionId": "console", "enabled": true },
+    { "id": "canteen", "icon": "wallet", "titleKey": "challenges.items.canteen.title", "textKey": "challenges.items.canteen.text", "solutionId": "pay", "enabled": true },
+    { "id": "attendance", "icon": "clipboard-check", "titleKey": "challenges.items.attendance.title", "textKey": "challenges.items.attendance.text", "solutionId": "attend", "enabled": true },
+    { "id": "bus", "icon": "bus", "titleKey": "challenges.items.bus.title", "textKey": "challenges.items.bus.text", "solutionId": "bus", "enabled": true }
+  ]
+}

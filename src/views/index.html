@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+{{> partials/head}}
+</head>
+<body id="top">
+  <a class="u-skip-link" href="#content">{{t "a11y.skip"}}</a>
+  {{> partials/header}}
+
+  <main id="content" tabindex="-1">
+    {{> partials/hero}}
+{{#if hasLogos}}    {{> partials/proof-strip}}
+{{/if}}    {{> partials/challenges}}
+
+    {{> partials/solutions}}
+{{#if hasResults}}    {{> partials/results}}
+{{/if}}
+    {{> partials/how-it-works}}
+    {{> partials/security}}
+{{#if hasFaq}}    {{> partials/faq}}
+{{/if}}
+    {{> partials/demo-cta}}
+  </main>
+
+  {{> partials/footer}}
+  {{> partials/drawer}}
+</body>
+</html>

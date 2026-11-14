@@ -1,0 +1,121 @@
+/* ==========================================================================
+   PRIMITIVE TOKENS — raw values only.
+   Never use these directly in layout/components/sections/utilities:
+   map them to a role in semantic.css first (enforced by `npm run check`).
+   Brand values come from Frame 1.pdf (#089A44, #005430, #00492A).
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* ---- Brand greens ---------------------------------------------------- */
+    --green-50: #eef7f1;
+    --green-100: #d6eedf;
+    --green-500: #089a44;
+    --green-600: #077a36;
+    --green-800: #005430;
+    --green-900: #00492a;
+
+    /* ---- Ink (green-tinted neutrals for text) ---------------------------- */
+    --ink-900: #14231b;
+    --ink-700: #3d4f45;
+    --ink-500: #5f6f66;
+
+    /* ---- Neutrals -------------------------------------------------------- */
+    --white: #ffffff;
+    --grey-50: #f4f7f5;
+    --grey-100: #eaefec;
+    --grey-200: #dde5e0;
+    --grey-300: #c9d4cd;
+    --grey-400: #8a9690;
+
+    /* ---- Status palettes ------------------------------------------------- */
+    --red-50: #fef3f2;
+    --red-200: #fecdca;
+    --red-600: #d92d20;
+    --red-700: #b42318;
+
+    --amber-50: #fffaeb;
+    --amber-200: #fedf89;
+    --amber-600: #dc6803;
+    --amber-700: #b54708;
+
+    --blue-50: #eff8ff;
+    --blue-200: #b2ddff;
+    --blue-600: #1570ef;
+    --blue-700: #175cd3;
+
+    --emerald-50: #ecfdf3;
+    --emerald-200: #abefc6;
+    --emerald-600: #079455;
+    --emerald-700: #067647;
+
+    /* ---- Alpha colours --------------------------------------------------- */
+    --white-a06: rgb(255 255 255 / 0.06);
+    --white-a08: rgb(255 255 255 / 0.08);
+    --white-a12: rgb(255 255 255 / 0.12);
+    --white-a18: rgb(255 255 255 / 0.18);
+    --white-a50: rgb(255 255 255 / 0.5);
+    --white-a78: rgb(255 255 255 / 0.78);
+    --white-a88: rgb(255 255 255 / 0.88);
+    --green-800-a06: rgb(0 84 48 / 0.06);
+    --green-500-a18: rgb(8 154 68 / 0.18);
+    --green-500-a35: rgb(8 154 68 / 0.35);
+    --shadow-ink-a06: rgb(0 40 20 / 0.06);
+    --shadow-ink-a14: rgb(0 40 20 / 0.14);
+    --shadow-ink-a22: rgb(0 40 20 / 0.22);
+    --overlay-ink-a48: rgb(20 35 27 / 0.48);
+
+    /* ---- Font sizes (rem, 1rem = 16px) ----------------------------------- */
+    --size-12: 0.75rem;
+    --size-13: 0.8125rem;
+    --size-14: 0.875rem;
+    --size-16: 1rem;
+    --size-17: 1.0625rem;
+    --size-18: 1.125rem;
+    --size-20: 1.25rem;
+    --size-24: 1.5rem;
+    --size-28: 1.75rem;
+    --size-36: 2.25rem;
+    --size-40: 2.5rem;
+    --size-56: 3.5rem;
+
+    /* ---- Font weights ---------------------------------------------------- */
+    --weight-400: 400;
+    --weight-500: 500;
+    --weight-600: 600;
+    --weight-700: 700;
+
+    /* ---- Spacing scale (4-pt base, named by pixel value) ------------------ */
+    --spacing-4: 0.25rem; /* 4  */
+    --spacing-8: 0.5rem; /* 8  */
+    --spacing-12: 0.75rem; /* 12 */
+    --spacing-16: 1rem; /* 16 */
+    --spacing-24: 1.5rem; /* 24 */
+    --spacing-32: 2rem; /* 32 */
+    --spacing-40: 2.5rem; /* 40 */
+    --spacing-48: 3rem; /* 48 */
+    --spacing-64: 4rem; /* 64 */
+    --spacing-80: 5rem; /* 80 */
+    --spacing-96: 6rem; /* 96 */
+    --spacing-128: 8rem; /* 128 */
+
+    /* ---- Radii ----------------------------------------------------------- */
+    --radius-8: 0.5rem;
+    --radius-12: 0.75rem;
+    --radius-14: 0.875rem;
+    --radius-16: 1rem;
+    --radius-24: 1.5rem;
+    --radius-32: 2rem;
+    --radius-999: 999px;
+
+    /* ---- Durations & easings --------------------------------------------- */
+    --ms-150: 150ms;
+    --ms-200: 200ms;
+    --ms-250: 250ms;
+    --ms-400: 400ms;
+    --ms-600: 600ms;
+    --ms-800: 800ms;
+    --ease-out-quint: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+}

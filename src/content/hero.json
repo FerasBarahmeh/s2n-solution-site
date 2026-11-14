@@ -1,0 +1,6 @@
+{
+  "$comment": "Hero settings. `sizes` is used by both the <picture> and the <link rel=preload> so they always match. The boy image is 62% of the media box (560/420/300px).",
+  "image": "hero-boy",
+  "sizes": "(min-width: 1024px) 347px, (min-width: 768px) 260px, 186px",
+  "showTrustLine": false
+}

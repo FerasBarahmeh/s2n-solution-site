@@ -1,0 +1,4 @@
+{
+  "$comment": "FAQ (optional O2). Add answers approved by B360 only. Each item: { \"id\": \"start-small\", \"questionKey\": \"faq.items.<id>.q\", \"answerKey\": \"faq.items.<id>.a\" } with texts in both locale files. When items is empty the FAQ section, its nav link and its JSON-LD are all omitted.",
+  "items": []
+}

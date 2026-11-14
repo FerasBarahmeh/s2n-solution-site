@@ -1,0 +1,151 @@
+/* Tabs and accordion — visual states only.
+   Behaviour (keyboard, ARIA updates) is added with their sections in JS;
+   JS toggles aria-selected / hidden / open and never sets styles. */
+
+@layer components {
+  /* ---- Tabs ------------------------------------------------------------- */
+  .tabs__list {
+    display: flex;
+    gap: var(--gap-2xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Vertical list (desktop showcase). */
+  .tabs__list--vertical {
+    flex-direction: column;
+  }
+
+  /* Horizontal scrolling chips (tablet / mobile). */
+  .tabs__list--scroll {
+    gap: var(--gap-xs);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block: var(--space-1);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black var(--scroll-fade),
+      black calc(100% - var(--scroll-fade)),
+      transparent
+    );
+    padding-inline: var(--scroll-fade);
+  }
+
+  .tabs__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-block-size: var(--tab-min-h);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-weight: var(--weight-semibold);
+    text-align: start;
+    transition: var(--transition-colors);
+  }
+
+  .tabs__tab:hover {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-heading);
+  }
+
+  .tabs__tab[aria-selected='true'] {
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+    box-shadow: var(--shadow-md);
+  }
+
+  .tabs__tab::before {
+    content: '';
+    position: absolute;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .tabs__tab[aria-selected='true']::before {
+    opacity: 1;
+  }
+
+  /* Indicator on the inline-start edge (vertical) … */
+  .tabs__list--vertical .tabs__tab::before {
+    inset-block: var(--space-3);
+    inset-inline-start: 0;
+    inline-size: var(--border-width-indicator);
+  }
+
+  /* … or the bottom edge (horizontal chips). */
+  .tabs__list--scroll .tabs__tab {
+    flex: none;
+    scroll-snap-align: start;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+    min-block-size: var(--tap-target);
+  }
+
+  .tabs__list--scroll .tabs__tab::before {
+    inset-inline: var(--space-4);
+    inset-block-end: 0;
+    block-size: var(--border-width-indicator);
+  }
+
+  .tabs__icon {
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    color: var(--color-icon);
+  }
+
+  .tabs__panel {
+    border-radius: var(--radius-xl);
+  }
+
+  /* ---- Accordion (native details/summary) ------------------------------- */
+  .accordion {
+    border-block-start: var(--border-width) solid var(--color-divider);
+  }
+
+  .accordion__item {
+    border-block-end: var(--border-width) solid var(--color-divider);
+  }
+
+  .accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-md);
+    padding-block: var(--space-5);
+    font-size: var(--text-h4-size);
+    line-height: calc(var(--text-h4-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+
+  .accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion__icon {
+    flex: none;
+    color: var(--color-icon);
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+
+  .accordion__item[open] .accordion__icon {
+    rotate: 180deg;
+  }
+
+  .accordion__content {
+    padding-block-end: var(--space-5);
+    max-inline-size: var(--measure);
+    color: var(--color-text-secondary);
+  }
+}

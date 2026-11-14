@@ -1,0 +1,68 @@
+/* Flow primitives
+   .l-stack   — vertical flow with consistent gaps
+   .l-cluster — wrapping inline group (buttons, chips, social links)
+   .l-split   — text + media side by side from `lg`, stacked below
+   Gaps always come from tokens; components never set outer margins. */
+
+@layer layout {
+  /* ---- Stack ------------------------------------------------------------- */
+  .l-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--gap-md));
+  }
+
+  .l-stack--xs { --stack-gap: var(--gap-xs); }
+  .l-stack--sm { --stack-gap: var(--gap-sm); }
+  .l-stack--lg { --stack-gap: var(--gap-lg); }
+  .l-stack--xl { --stack-gap: var(--gap-xl); }
+  .l-stack--2xl { --stack-gap: var(--gap-2xl); }
+
+  .l-stack--center {
+    align-items: center;
+  }
+
+  .l-stack--start {
+    align-items: flex-start;
+  }
+
+  /* ---- Cluster ----------------------------------------------------------- */
+  .l-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cluster-gap, var(--gap-sm));
+  }
+
+  .l-cluster--xs { --cluster-gap: var(--gap-xs); }
+  .l-cluster--lg { --cluster-gap: var(--gap-lg); }
+  .l-cluster--2xl { --cluster-gap: var(--gap-2xl); }
+
+  .l-cluster--between {
+    justify-content: space-between;
+  }
+
+  .l-cluster--nowrap {
+    flex-wrap: nowrap;
+  }
+
+  /* ---- Split ------------------------------------------------------------- */
+  .l-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-2xl);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .l-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap-3xl);
+    }
+
+    /* Media first in reading order: works the same in LTR and RTL. */
+    .l-split--reverse > :first-child {
+      order: 2;
+    }
+  }
+}

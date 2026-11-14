@@ -1,0 +1,192 @@
+/* Navigation pieces: logo, nav links, language switch, drawer. */
+
+@layer components {
+  /* ---- Logo ------------------------------------------------------------- */
+  .logo {
+    display: inline-block;
+    inline-size: var(--logo-md);
+    border-radius: var(--radius-sm);
+  }
+
+  .logo img,
+  .logo svg {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .logo--sm { inline-size: var(--logo-sm); }
+  .logo--lg { inline-size: var(--logo-lg); }
+
+  /* ---- Nav -------------------------------------------------------------- */
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap-target);
+    color: var(--color-text-secondary);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: var(--space-1);
+    block-size: var(--border-width-accent);
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+    scale: 0 1;
+    transition: scale var(--duration-base) var(--ease-out);
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current='true'] {
+    color: var(--color-text-heading);
+  }
+
+  .nav__link:hover::after,
+  .nav__link[aria-current='true']::after {
+    scale: 1 1;
+  }
+
+  /* Vertical variant (mobile drawer, footer columns). */
+  .nav--vertical .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav--vertical .nav__link {
+    min-block-size: var(--control-h-lg);
+    font-size: var(--text-h4-size);
+  }
+
+  .nav--vertical .nav__link::after {
+    display: none;
+  }
+
+  /* ---- Language switch -------------------------------------------------- */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .lang-switch__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--control-h-md);
+    min-inline-size: var(--tap-target);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    font-family: var(--font-text);
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transition: var(--transition-colors);
+  }
+
+  .lang-switch__link:hover {
+    background-color: var(--color-hover-overlay);
+    color: var(--color-text-heading);
+  }
+
+  .lang-switch__link[aria-current='true'] {
+    background-color: var(--color-surface-tint);
+    color: var(--color-text-heading);
+  }
+
+  /* ---- Drawer (mobile menu) --------------------------------------------
+     Slides in from the inline-end edge: right in LTR, left in RTL.
+     JS only toggles .is-open + ARIA; all visuals live here. */
+  .drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: var(--z-drawer);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-lg);
+    inline-size: var(--drawer-width);
+    padding: var(--space-5);
+    overflow-y: auto;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    translate: calc(100% * var(--dir)) 0;
+    visibility: hidden;
+    transition:
+      translate var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .drawer.is-open {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-md);
+  }
+
+  .drawer__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    margin-block-start: auto;
+  }
+
+  .drawer__footer > .lang-switch {
+    align-self: flex-start;
+  }
+
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background-color: var(--color-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .drawer-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  /* Square icon button (menu / close). */
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    border-radius: var(--radius-full);
+    color: var(--color-text-heading);
+    transition: var(--transition-colors);
+  }
+
+  .icon-btn:hover {
+    background-color: var(--color-hover-overlay);
+  }
+}

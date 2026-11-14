@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="l-container site-footer__grid">
+    <div class="site-footer__brand">
+      <img class="site-footer__logo" src="{{asset "logo-color"}}" alt="{{t "assets.alt.logo"}}" width="842" height="216" loading="lazy">
+      <p class="site-footer__tagline">{{t "footer.tagline"}}</p>
+      <p class="site-footer__text">{{t "footer.description"}}</p>
+{{#if hasSocial}}      <ul class="site-footer__social" role="list" aria-label="{{t "footer.follow"}}">
+{{#if site.social.linkedin}}        <li><a class="icon-btn" href="{{site.social.linkedin}}" rel="noopener" target="_blank" aria-label="{{t "footer.linkedin"}}">{{icon "linkedin"}}</a></li>
+{{/if}}{{#if site.social.instagram}}        <li><a class="icon-btn" href="{{site.social.instagram}}" rel="noopener" target="_blank" aria-label="{{t "footer.instagram"}}">{{icon "instagram"}}</a></li>
+{{/if}}{{#if site.social.facebook}}        <li><a class="icon-btn" href="{{site.social.facebook}}" rel="noopener" target="_blank" aria-label="{{t "footer.facebook"}}">{{icon "facebook"}}</a></li>
+{{/if}}      </ul>
+{{/if}}    </div>
+
+    <nav class="site-footer__col" id="footer-nav" aria-labelledby="footer-product">
+      <h2 class="site-footer__title" id="footer-product">{{t "footer.product"}}</h2>
+      <ul class="site-footer__links" role="list">
+{{#each nav}}        <li><a href="{{anchorBase}}{{this.href}}">{{t this.labelKey}}</a></li>
+{{/each}}        <li><a href="{{anchorBase}}#demo">{{t "cta.bookDemo"}}</a></li>
+      </ul>
+    </nav>
+
+{{#if hasLegal}}    <nav class="site-footer__col" aria-labelledby="footer-legal">
+      <h2 class="site-footer__title" id="footer-legal">{{t "footer.legal"}}</h2>
+      <ul class="site-footer__links" role="list">
+{{#if site.privacyUrl}}        <li><a href="{{site.privacyUrl}}">{{t "footer.privacy"}}</a></li>
+{{/if}}{{#if site.termsUrl}}        <li><a href="{{site.termsUrl}}">{{t "footer.terms"}}</a></li>
+{{/if}}      </ul>
+    </nav>
+
+{{/if}}    <div class="site-footer__col">
+      <h2 class="site-footer__title" id="footer-contact">{{t "footer.contact"}}</h2>
+      <ul class="site-footer__links" role="list" aria-labelledby="footer-contact">
+{{#if site.email}}        <li><a href="mailto:{{site.email}}">{{icon "mail" size="md"}}<span class="u-ltr">{{site.email}}</span><span class="u-visually-hidden"> ({{t "footer.email"}})</span></a></li>
+{{/if}}{{#if site.phone}}        <li><a href="tel:{{site.phone}}">{{icon "phone" size="md"}}<span class="u-ltr">{{site.phone}}</span><span class="u-visually-hidden"> ({{t "footer.phone"}})</span></a></li>
+{{/if}}{{#if site.whatsapp}}        <li><a href="https://wa.me/{{site.whatsapp}}" rel="noopener" target="_blank">{{icon "message-square" size="md"}}{{t "footer.whatsapp"}}</a></li>
+{{/if}}{{#if site.address}}        <li class="site-footer__address">{{icon "map-pin" size="md"}}<span>{{site.address}}</span></li>
+{{/if}}      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer__bar on-dark">
+    <div class="l-container site-footer__bar-inner">
+      <p>{{t "footer.copyright"}}</p>
+      {{> partials/lang-switch}}
+    </div>
+  </div>
+</footer>

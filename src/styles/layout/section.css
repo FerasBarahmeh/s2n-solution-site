@@ -1,0 +1,25 @@
+/* .l-section — vertical rhythm for page sections + background tones.
+   Sections are separated by spacing and background changes, never by lines. */
+
+@layer layout {
+  .l-section {
+    padding-block: var(--section-pad-block);
+  }
+
+  .l-section--alt {
+    background-color: var(--color-surface-alt);
+  }
+
+  .l-section--tint {
+    background-color: var(--color-surface-tint);
+  }
+
+  .l-section--flush-top {
+    padding-block-start: 0;
+  }
+
+  /* Space between a section header and the section content. */
+  .l-section__body {
+    margin-block-start: var(--section-header-gap);
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+{{> partials/head}}
+  <meta name="robots" content="noindex">
+</head>
+<body id="top">
+  <a class="u-skip-link" href="#content">{{t "a11y.skip"}}</a>
+  {{> partials/header}}
+
+  <main id="content" tabindex="-1" class="l-section">
+    <div class="l-container l-stack l-stack--lg l-stack--start">
+      <span class="badge badge--dot">404</span>
+      <h1>{{t "notFound.title"}}</h1>
+      <p class="text-lead">{{t "notFound.text"}}</p>
+      <a class="btn btn--primary btn--lg" href="{{paths.home}}">{{t "notFound.home"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+    </div>
+  </main>
+
+  {{> partials/footer}}
+  {{> partials/drawer}}
+</body>
+</html>

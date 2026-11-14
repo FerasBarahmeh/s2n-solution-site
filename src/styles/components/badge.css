@@ -1,0 +1,35 @@
+/* Badge / eyebrow pill. Optional leading dot: .badge--dot.
+   Dark variant: place inside .on-dark / .l-panel (or add .on-dark to the badge). */
+
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    padding-block: var(--badge-pad-block);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-tint);
+    color: var(--color-text-heading);
+    font-size: var(--text-eyebrow-size);
+    line-height: calc(var(--text-eyebrow-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: var(--eyebrow-transform);
+  }
+
+  .badge--dot::before {
+    content: '';
+    flex: none;
+    inline-size: var(--badge-dot-size);
+    block-size: var(--badge-dot-size);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
+
+  /* Plain (no background) — used for audience tags in lists. */
+  .badge--plain {
+    padding-inline: 0;
+    background-color: transparent;
+  }
+}

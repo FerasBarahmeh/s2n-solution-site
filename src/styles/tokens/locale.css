@@ -1,0 +1,51 @@
+/* ==========================================================================
+   LOCALE TOKENS
+   - Language (`lang`) controls fonts and typographic details.
+   - Direction (`dir`) controls mirroring helpers (--dir, glow position).
+   Layout itself mirrors automatically through CSS logical properties.
+   ========================================================================== */
+
+@layer tokens {
+  /* ---- English (default) --------------------------------------------------
+     Repeats the :root defaults so an English block inside an Arabic page
+     (or vice versa) gets its own fonts instead of inheriting the parent's. */
+  :lang(en) {
+    --font-text: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;
+    --font-display: 'Montserrat Alternates', 'Montserrat Alternates Fallback', system-ui, sans-serif;
+    --weight-display: var(--weight-semibold);
+    --eyebrow-transform: uppercase;
+    --tracking-display: -0.02em;
+    --tracking-tight: -0.015em;
+    --tracking-snug: -0.01em;
+    --tracking-eyebrow: 0.08em;
+    --lh-adjust: 0;
+  }
+
+  /* ---- Arabic ------------------------------------------------------------ */
+  :lang(ar) {
+    --font-text: 'Cairo', 'Cairo Fallback', system-ui, sans-serif;
+    --font-display: 'Cairo', 'Cairo Fallback', system-ui, sans-serif;
+    --weight-display: var(--weight-bold);
+
+    /* Arabic script: no uppercase, no letter-spacing, taller lines. */
+    --eyebrow-transform: none;
+    --tracking-display: 0;
+    --tracking-tight: 0;
+    --tracking-snug: 0;
+    --tracking-eyebrow: 0;
+    --lh-adjust: 0.1;
+  }
+
+  /* ---- Right-to-left ----------------------------------------------------- */
+  [dir='rtl'] {
+    --dir: -1;
+    --panel-glow-x: 15%;
+    --origin-inline-start: right;
+  }
+
+  [dir='ltr'] {
+    --dir: 1;
+    --panel-glow-x: 85%;
+    --origin-inline-start: left;
+  }
+}

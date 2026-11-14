@@ -1,0 +1,35 @@
+<section class="l-panel hero" aria-labelledby="hero-title">
+  <div class="l-container l-grid hero__grid">
+    <div class="l-span-6 hero__content">
+      <span class="badge badge--dot">{{t "hero.eyebrow"}}</span>
+      <h1 class="hero__title" id="hero-title">{{t "hero.title"}}</h1>
+      <p class="hero__lead">{{t "hero.lead"}}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="#demo">
+          {{t "hero.ctaPrimary"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
+        </a>
+        <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="#solutions">{{t "hero.ctaSecondary"}}</a>
+      </div>
+{{#if hero.showTrustLine}}      <p class="hero__trust">{{icon "shield-check" size="md"}}<span>{{t "hero.trust"}}</span></p>
+{{/if}}    </div>
+
+    <div class="l-span-6 hero__visual">
+      <div class="hero__media">
+        <span class="hero__circle" aria-hidden="true"></span>
+        {{picture "hero-boy" sizes=hero.sizes class="hero__boy" eager}}
+        <span class="hero__bracelet">
+          {{picture "product-bracelet" sizes="(min-width: 768px) 112px, 72px" class="hero__bracelet-img"}}
+        </span>
+        <!-- Illustrative UI notifications (decorative, not live data). -->
+        <div class="chip hero__chip hero__chip--1" aria-hidden="true">
+          <span class="chip__icon">{{icon "check" size="md"}}</span>
+          <span class="hero__chip-text"><span class="chip__title">{{t "hero.chip1Title"}}</span><span class="chip__meta">{{t "hero.chip1Meta"}}</span></span>
+        </div>
+        <div class="chip hero__chip hero__chip--2" aria-hidden="true">
+          <span class="chip__icon">{{icon "wallet" size="md"}}</span>
+          <span class="hero__chip-text"><span class="chip__title">{{t "hero.chip2Title"}}</span><span class="chip__meta">{{t "hero.chip2Meta"}}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

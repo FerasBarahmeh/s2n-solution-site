@@ -1,0 +1,140 @@
+<section class="l-panel demo-cta" id="demo" aria-labelledby="demo-title">
+  <div class="l-container l-grid demo-cta__grid">
+    <div class="l-span-5 demo-cta__intro">
+      <header class="section-header" data-reveal>
+        <span class="badge">{{t "demo.eyebrow"}}</span>
+        <h2 id="demo-title">{{t "demo.title"}}</h2>
+        <p class="section-header__lead">{{t "demo.lead"}}</p>
+      </header>
+
+      <div class="demo-cta__contact">
+        <p class="demo-cta__contact-title">{{t "demo.contactTitle"}}</p>
+        <ul class="demo-cta__contact-list" role="list">
+{{#if site.email}}          <li><a href="mailto:{{site.email}}">{{icon "mail" size="md"}}<span class="u-ltr">{{site.email}}</span></a></li>
+{{/if}}{{#if site.phone}}          <li><a href="tel:{{site.phone}}">{{icon "phone" size="md"}}<span class="u-ltr">{{site.phone}}</span></a></li>
+{{/if}}{{#if site.whatsapp}}          <li><a href="https://wa.me/{{site.whatsapp}}" rel="noopener" target="_blank">{{icon "message-square" size="md"}}{{t "footer.whatsapp"}}</a></li>
+{{/if}}        </ul>
+      </div>
+
+      <div class="demo-cta__kids u-hide-below-lg">
+        {{picture "cta-kids" sizes="420px" media="(min-width: 1024px)" class="demo-cta__kids-img"}}
+      </div>
+    </div>
+
+    <div class="l-span-6 l-start-7">
+      <div class="card card--elevated demo-form" data-js="demo-form" data-reveal>
+        <h3 class="demo-form__title" id="demo-form-title">{{t "form.title"}}</h3>
+        <p class="form__legal">{{t "form.requiredNote"}}</p>
+
+        <div class="alert alert--error" role="alert" tabindex="-1" data-js="form-summary" hidden>
+          {{icon "circle-alert" class="alert__icon"}}
+          <div>
+            <p class="alert__title">{{t "form.summary"}}</p>
+            <ul class="demo-form__summary-list" role="list" data-js="form-summary-list"></ul>
+          </div>
+        </div>
+
+        <div class="alert alert--error" role="alert" data-js="form-failure" hidden>
+          {{icon "circle-alert" class="alert__icon"}}
+          <p data-js="form-failure-text">{{t "form.failure"}} <a href="mailto:{{site.email}}" class="u-ltr">{{site.email}}</a></p>
+        </div>
+
+        <form class="form" action="/api/demo" method="post" novalidate aria-labelledby="demo-form-title">
+          <input type="hidden" name="lang" value="{{locale}}">
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="demo-name">{{t "form.name"}}<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__control" id="demo-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="demo-name-error">
+              <p class="field__error" id="demo-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="demo-school">{{t "form.school"}}<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__control" id="demo-school" name="school" type="text" autocomplete="organization" maxlength="150" required aria-required="true" aria-describedby="demo-school-error">
+              <p class="field__error" id="demo-school-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="demo-role">{{t "form.role"}}<span class="field__required" aria-hidden="true">*</span></label>
+            <span class="field__select">
+              <select class="field__control" id="demo-role" name="role" required aria-required="true" aria-describedby="demo-role-error">
+                <option value="">{{t "form.choose"}}</option>
+                <option value="owner">{{t "form.roles.owner"}}</option>
+                <option value="principal">{{t "form.roles.principal"}}</option>
+                <option value="administrator">{{t "form.roles.administrator"}}</option>
+                <option value="it">{{t "form.roles.it"}}</option>
+                <option value="teacher">{{t "form.roles.teacher"}}</option>
+                <option value="other">{{t "form.roles.other"}}</option>
+              </select>
+            </span>
+            <p class="field__error" id="demo-role-error" hidden></p>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="demo-phone">{{t "form.phone"}}<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__control" id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" required aria-required="true" aria-describedby="demo-phone-error">
+              <p class="field__error" id="demo-phone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="demo-email">{{t "form.email"}}<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__control" id="demo-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required aria-required="true" aria-describedby="demo-email-error">
+              <p class="field__error" id="demo-email-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="demo-students">{{t "form.students"}}</label>
+            <span class="field__select">
+              <select class="field__control" id="demo-students" name="students" aria-describedby="demo-students-error">
+                <option value="">{{t "form.choose"}}</option>
+                <option value="under-250">{{t "form.studentsOptions.under-250"}}</option>
+                <option value="250-500">{{t "form.studentsOptions.250-500"}}</option>
+                <option value="500-1000">{{t "form.studentsOptions.500-1000"}}</option>
+                <option value="over-1000">{{t "form.studentsOptions.over-1000"}}</option>
+              </select>
+            </span>
+            <p class="field__error" id="demo-students-error" hidden></p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">{{t "form.interests"}}</legend>
+            <div class="choice-group">
+{{#each solutions}}              <label class="choice-chip"><input class="choice-chip__input" type="checkbox" name="interests" value="{{this.id}}">{{t this.nameKey}}</label>
+{{/each}}            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="demo-message">{{t "form.message"}}</label>
+            <textarea class="field__control" id="demo-message" name="message" maxlength="2000" aria-describedby="demo-message-help demo-message-error"></textarea>
+            <p class="field__help" id="demo-message-help">{{t "form.messageHelp"}}</p>
+            <p class="field__error" id="demo-message-error" hidden></p>
+          </div>
+
+          <!-- Spam trap: hidden from people and screen readers; bots tend to fill it. -->
+          <div class="demo-form__trap" aria-hidden="true">
+            <label for="demo-website">Website</label>
+            <input id="demo-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" data-js="form-submit">
+            <span data-js="form-submit-label">{{t "form.submit"}}</span>{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
+          </button>
+          <p class="form__legal">{{t "form.consent"}}{{#if site.privacyUrl}} <a href="{{site.privacyUrl}}">{{t "form.consentPolicy"}}</a>{{/if}}</p>
+        </form>
+
+        <!-- Success state, inserted by demo-form.js (a <template> is inert: its image is not downloaded until used). -->
+        <template data-js="form-success-template">
+          <div class="demo-form__success">
+            {{picture "form-success" sizes="240px" class="demo-form__success-img"}}
+            <h3 class="demo-form__title" tabindex="-1" data-js="form-success-title">{{t "form.successTitle"}}</h3>
+            <p class="text-secondary">{{t "form.successText"}}</p>
+          </div>
+        </template>
+
+        <script type="application/json" data-js="form-messages">{{{formMessagesJson}}}</script>
+      </div>
+    </div>
+  </div>
+</section>

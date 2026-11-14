@@ -1,0 +1,37 @@
+/* .l-panel — inset deep-green panel (Hero, How it works, Final CTA).
+   Wider than the container, rounded on tablet/desktop, full-bleed on mobile.
+   Also creates the dark context: text, links, borders and focus ring
+   switch to their inverse values automatically (see semantic.css). */
+
+@layer layout {
+  .l-panel {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-surface-inverse);
+    background-image: var(--gradient-panel);
+    padding-block: var(--section-pad-block);
+  }
+
+  .l-panel--overflow {
+    overflow: visible;
+  }
+
+  .l-panel--clip {
+    overflow: clip;
+  }
+
+  @media (min-width: 768px) {
+    .l-panel {
+      max-inline-size: var(--panel-max);
+      margin-inline: var(--panel-inset);
+      border-radius: var(--radius-panel);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .l-panel {
+      margin-inline: auto;
+      inline-size: calc(100% - 2 * var(--panel-inset));
+    }
+  }
+}

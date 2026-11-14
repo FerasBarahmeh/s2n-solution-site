@@ -1,0 +1,6 @@
+{
+  "$comment": "Proof content (decision D6). ONLY verified, approved content — never sample numbers. Empty values hide the sections. logos: [{ \"name\": \"School name\", \"assetId\": \"logo-school-x\" }] (add each logo to src/assets/assets.json; shown only when there are at least 4). stats: [{ \"value\": \"40+\", \"labelKey\": \"proof.stats.<id>\" }]. testimonial: { \"quoteKey\": \"proof.testimonial.quote\", \"nameKey\": \"proof.testimonial.name\", \"roleKey\": \"proof.testimonial.role\" } — add the texts to both locale files.",
+  "logos": [],
+  "stats": [],
+  "testimonial": null
+}

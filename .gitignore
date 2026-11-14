@@ -1,0 +1,11 @@
+node_modules/
+public/
+.cache/
+.env
+.env.*
+!.env.example
+*.tar.gz
+*.log
+.DS_Store
+Thumbs.db
+public.tmp/

@@ -1,0 +1,165 @@
+/* Button — .btn + variant + size.
+   Variants: --primary, --secondary (outline), --ghost, --text
+   On dark panels add --on-dark (buttons change fill, not just text colour).
+   Sizes: --md (default), --lg. Full width: --block.
+   States: :hover, :active, :focus-visible, [disabled]/[aria-disabled], [aria-busy]. */
+
+@layer components {
+  .btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-text-heading);
+    --btn-border: transparent;
+    --btn-bg-hover: var(--color-hover-overlay);
+    --btn-fg-hover: var(--btn-fg);
+    --btn-border-hover: var(--btn-border);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-xs);
+    min-block-size: var(--control-h-md);
+    padding-inline: var(--control-pad-inline-md);
+    border: var(--border-width-strong) solid var(--btn-border);
+    border-radius: var(--radius-full);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--font-text);
+    font-size: var(--text-button-md-size);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--transition-colors), var(--transition-transform);
+  }
+
+  .btn:hover {
+    background-color: var(--btn-bg-hover);
+    color: var(--btn-fg-hover);
+    border-color: var(--btn-border-hover);
+  }
+
+  .btn:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .btn__icon {
+    flex: none;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  /* Arrow nudges toward the reading direction on hover. */
+  .btn:hover .btn__icon--nudge {
+    translate: calc(var(--nudge-distance) * var(--dir)) 0;
+  }
+
+  /* ---- Variants --------------------------------------------------------- */
+  .btn--primary {
+    --btn-bg: var(--color-primary);
+    --btn-fg: var(--color-on-primary);
+    --btn-bg-hover: var(--color-primary-hover);
+  }
+
+  .btn--primary:active {
+    --btn-bg-hover: var(--color-primary-active);
+  }
+
+  .btn--secondary {
+    --btn-fg: var(--color-fixed-heading);
+    --btn-border: var(--color-primary);
+    --btn-bg-hover: var(--color-fixed-tint);
+  }
+
+  .btn--ghost {
+    --btn-fg: var(--color-text-heading);
+  }
+
+  .btn--text {
+    --btn-fg: var(--color-link);
+    --btn-fg-hover: var(--color-link-hover);
+    --btn-bg-hover: transparent;
+    min-block-size: auto;
+    padding-inline: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .btn--text:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--feature-icon-offset);
+  }
+
+  /* ---- On dark panels --------------------------------------------------- */
+  .btn--primary.btn--on-dark {
+    --btn-bg: var(--color-fixed-surface);
+    --btn-fg: var(--color-fixed-heading);
+    --btn-bg-hover: var(--color-fixed-tint);
+  }
+
+  .btn--secondary.btn--on-dark {
+    --btn-fg: var(--color-text-inverse);
+    --btn-border: var(--color-border-inverse-strong);
+    --btn-bg-hover: var(--color-hover-overlay-inverse);
+  }
+
+  .btn--ghost.btn--on-dark {
+    --btn-fg: var(--color-text-inverse);
+    --btn-bg-hover: var(--color-hover-overlay-inverse);
+  }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .btn--lg {
+    min-block-size: var(--control-h-lg);
+    padding-inline: var(--control-pad-inline-lg);
+    font-size: var(--text-button-lg-size);
+  }
+
+  .btn--block {
+    inline-size: 100%;
+  }
+
+  /* Full width on small phones only (hero and CTA buttons). */
+  .btn--block-mobile {
+    inline-size: 100%;
+  }
+
+  @media (min-width: 480px) {
+    .btn--block-mobile {
+      inline-size: auto;
+    }
+  }
+
+  /* ---- Disabled & busy -------------------------------------------------- */
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn[aria-busy='true'] {
+    cursor: progress;
+  }
+
+  .btn[aria-busy='true'] .btn__icon {
+    display: none;
+  }
+
+  .btn[aria-busy='true']::after {
+    content: '';
+    inline-size: var(--spinner-size);
+    block-size: var(--spinner-size);
+    border: var(--border-width-accent) solid currentColor;
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    animation: btn-spin var(--duration-spin) linear infinite;
+  }
+
+  @keyframes btn-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+}

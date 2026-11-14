@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>B360 Styleguide</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+  </head>
+  <body>
+    <a class="u-skip-link" href="#sg-main">Skip to content</a>
+
+    <!-- Toolbar: styleguide only, never shipped. -->
+    <header class="sg-toolbar" aria-label="Styleguide controls">
+      <div class="l-container sg-toolbar__inner">
+        <strong class="sg-toolbar__title">B360 · Design System</strong>
+        <div class="l-cluster l-cluster--xs" role="group" aria-label="View options">
+          <button class="sg-toggle" type="button" data-sg="dir" aria-pressed="false">RTL</button>
+          <button class="sg-toggle" type="button" data-sg="lang" aria-pressed="false">العربية</button>
+          <button class="sg-toggle" type="button" data-sg="outline" aria-pressed="false">Outlines</button>
+          <button class="sg-toggle" type="button" data-sg="motion" aria-pressed="false">Reduce motion</button>
+        </div>
+        <span class="sg-toolbar__status" data-sg-status aria-live="polite"></span>
+      </div>
+      <nav class="l-container sg-toc" aria-label="Styleguide sections">
+        <a href="#colors">Colours</a>
+        <a href="#contrast">Contrast</a>
+        <a href="#type">Typography</a>
+        <a href="#space">Spacing</a>
+        <a href="#effects">Radius · Shadow · Motion · Z</a>
+        <a href="#layout">Layout</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#badges">Badges & icons</a>
+        <a href="#cards">Cards</a>
+        <a href="#navigation">Navigation</a>
+        <a href="#forms">Forms</a>
+        <a href="#disclosure">Tabs & accordion</a>
+        <a href="#content">Steps · Stats · Chip · Media</a>
+        <a href="#assets">Assets</a>
+        <a href="#utilities">Utilities</a>
+      </nav>
+    </header>
+
+    <main id="sg-main">
+      <!-- ================================================================ -->
+      <section class="l-section">
+        <div class="l-container l-stack l-stack--lg">
+          <div class="section-header">
+            <span class="badge badge--dot" data-i18n="eyebrow">Sprint 01 · Design foundation</span>
+            <h1 class="text-h2" data-i18n="title">Every token and component, in both directions</h1>
+            <p class="section-header__lead" data-i18n="lead">
+              Use the toolbar to switch direction (LTR/RTL) and language (EN/AR) live. Nothing on this page
+              is hard-coded: every colour, size and space comes from the tokens in
+              <code>src/styles/tokens/</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ COLOURS -->
+      <section class="l-section l-section--alt" id="colors" aria-labelledby="colors-title">
+        <div class="l-container">
+          <h2 class="text-h3" id="colors-title">Colours — semantic tokens</h2>
+          <p class="text-muted sg-note">Components only use these role-based tokens. Values resolve live from CSS.</p>
+          <div class="sg-swatch-groups" data-sg-swatches></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ CONTRAST -->
+      <section class="l-section" id="contrast" aria-labelledby="contrast-title">
+        <div class="l-container">
+          <h2 class="text-h3" id="contrast-title">Contrast — every text/background pair in use</h2>
+          <p class="text-muted sg-note">Computed in the browser (WCAG 2.2). Minimum 4.5 : 1 for text, 3 : 1 for large text and UI boundaries.</p>
+          <div class="sg-table-wrap">
+            <table class="sg-table" data-sg-contrast>
+              <thead>
+                <tr><th scope="col">Sample</th><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">Required</th><th scope="col">Result</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ TYPE -->
+      <section class="l-section l-section--alt" id="type" aria-labelledby="type-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="type-title">Typography</h2>
+          <div class="sg-type-grid">
+            <div class="l-stack l-stack--lg" lang="en" dir="ltr">
+              <span class="badge">English — Montserrat / Alternates</span>
+              <p class="text-display">Run your whole school from one platform.</p>
+              <p class="text-h2">One wristband. Every part of the day.</p>
+              <p class="text-h3">B360 Attend</p>
+              <p class="text-h4">Scattered administration</p>
+              <p class="text-lead">Attendance, canteen payments and parent communication — connected.</p>
+              <p class="text-body">Body text, 16/26. Information lives in spreadsheets, paper files and separate systems.</p>
+              <p class="text-small">Small text, 14/22 — labels, captions, footer links.</p>
+              <p class="text-eyebrow">Eyebrow · uppercase · tracked</p>
+            </div>
+            <div class="l-stack l-stack--lg" lang="ar" dir="rtl">
+              <span class="badge">العربية — Cairo (نص تجريبي)</span>
+              <p class="text-display">أدِر مدرستك بالكامل من منصة واحدة.</p>
+              <p class="text-h2">سوار واحد لكل تفاصيل اليوم الدراسي.</p>
+              <p class="text-h3">B360 Attend</p>
+              <p class="text-h4">إدارة متفرقة</p>
+              <p class="text-lead">الحضور ومدفوعات المقصف والتواصل مع أولياء الأمور — في منظومة واحدة.</p>
+              <p class="text-body">نص المحتوى. المعلومات موزعة بين جداول البيانات والملفات الورقية والأنظمة المنفصلة.</p>
+              <p class="text-small">نص صغير — التسميات والتعليقات وروابط التذييل.</p>
+              <p class="text-eyebrow">عنوان علوي صغير بدون أحرف كبيرة</p>
+            </div>
+          </div>
+          <div class="sg-table-wrap">
+            <table class="sg-table" data-sg-type>
+              <thead><tr><th scope="col">Style</th><th scope="col">Size (now)</th><th scope="col">Line height</th><th scope="col">Weight</th><th scope="col">Family</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ SPACING -->
+      <section class="l-section" id="space" aria-labelledby="space-title">
+        <div class="l-container l-stack l-stack--lg">
+          <h2 class="text-h3" id="space-title">Spacing & layout tokens</h2>
+          <div class="sg-ruler" data-sg-space></div>
+          <div class="sg-table-wrap">
+            <table class="sg-table" data-sg-layout-tokens>
+              <thead><tr><th scope="col">Token</th><th scope="col">Value (now)</th><th scope="col">Role</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="text-small text-muted">Breakpoints (mobile-first, <code>min-width</code>): sm 480 · md 768 · lg 1024 · xl 1280. Current viewport: <strong data-sg-viewport></strong></p>
+        </div>
+      </section>
+
+      <!-- ================================================================ EFFECTS -->
+      <section class="l-section l-section--alt" id="effects" aria-labelledby="effects-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="effects-title">Radius · Shadows · Motion · Z-index</h2>
+          <div class="sg-demo-row" data-sg-radius></div>
+          <div class="sg-demo-row" data-sg-shadow></div>
+          <div class="sg-table-wrap">
+            <table class="sg-table" data-sg-misc>
+              <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ LAYOUT -->
+      <section class="l-section" id="layout" aria-labelledby="layout-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="layout-title">Layout primitives</h2>
+
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">.l-grid — 4 / 8 / 12 columns (spans from lg)</h3>
+            <div class="l-grid sg-show">
+              <div class="l-span-6 sg-box">l-span-6 (start)</div>
+              <div class="l-span-6 sg-box">l-span-6 (end)</div>
+              <div class="l-span-4 sg-box">l-span-4</div>
+              <div class="l-span-8 sg-box">l-span-8</div>
+              <div class="l-span-5 sg-box">l-span-5</div>
+              <div class="l-span-6 l-start-7 sg-box">l-span-6 l-start-7</div>
+            </div>
+          </div>
+
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">.l-grid--cards — 1 → 2 → 3 columns</h3>
+            <div class="l-grid--cards sg-show">
+              <div class="sg-box">1</div><div class="sg-box">2</div><div class="sg-box">3</div>
+              <div class="sg-box">4</div><div class="sg-box">5</div>
+            </div>
+          </div>
+
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">.l-split and .l-split--reverse</h3>
+            <div class="l-split sg-show">
+              <div class="sg-box">Text (first in reading order)</div>
+              <div class="sg-box sg-box--media">Media</div>
+            </div>
+            <div class="l-split l-split--reverse sg-show">
+              <div class="sg-box">Text (first in source)</div>
+              <div class="sg-box sg-box--media">Media (shown first from lg)</div>
+            </div>
+          </div>
+
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">.l-stack and .l-cluster</h3>
+            <div class="sg-type-grid">
+              <div class="l-stack sg-show"><div class="sg-box">stack</div><div class="sg-box">gap md</div><div class="sg-box">items</div></div>
+              <div class="l-cluster sg-show"><div class="sg-box">cluster</div><div class="sg-box">wraps</div><div class="sg-box">inline</div><div class="sg-box">items</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="l-panel" aria-labelledby="panel-title">
+        <div class="l-container l-stack l-stack--lg">
+          <div class="section-header">
+            <span class="badge badge--dot">.l-panel · dark context</span>
+            <h2 id="panel-title">Inset panel with automatic dark context</h2>
+            <p class="section-header__lead">Text, links, borders and the focus ring switch to their inverse values automatically inside the panel. Full-bleed on mobile, rounded and inset from md.</p>
+          </div>
+          <div class="l-cluster">
+            <a class="btn btn--primary btn--on-dark btn--lg" href="#panel-title">Book a Demo
+              <svg class="icon btn__icon btn__icon--nudge icon--dir" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg></a>
+            <a class="btn btn--secondary btn--on-dark btn--lg" href="#panel-title">See the solutions</a>
+            <a class="link" href="#panel-title">A text link on dark
+              <svg class="icon link__icon icon--dir" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ BUTTONS -->
+      <section class="l-section" id="buttons" aria-labelledby="buttons-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="buttons-title">Buttons</h2>
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">Variants (md)</h3>
+            <div class="l-cluster">
+              <button class="btn btn--primary" type="button">Book a Demo
+                <svg class="icon btn__icon btn__icon--nudge icon--dir" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg></button>
+              <button class="btn btn--secondary" type="button">Secondary</button>
+              <button class="btn btn--ghost" type="button">Ghost</button>
+              <button class="btn btn--text" type="button">Text button</button>
+            </div>
+          </div>
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">Large · disabled · busy</h3>
+            <div class="l-cluster">
+              <button class="btn btn--primary btn--lg" type="button">Request a demo</button>
+              <button class="btn btn--secondary btn--lg" type="button">See the solutions</button>
+              <button class="btn btn--primary" type="button" disabled>Disabled</button>
+              <button class="btn btn--secondary" type="button" aria-disabled="true">aria-disabled</button>
+              <button class="btn btn--primary" type="button" aria-busy="true">Sending
+                <svg class="icon btn__icon" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg></button>
+            </div>
+          </div>
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">Full width on phones (.btn--block-mobile)</h3>
+            <div class="l-cluster">
+              <button class="btn btn--primary btn--lg btn--block-mobile" type="button">Book a Demo</button>
+            </div>
+          </div>
+          <div class="sg-dark-sample on-dark">
+            <div class="l-cluster">
+              <button class="btn btn--primary btn--on-dark" type="button">Primary on dark</button>
+              <button class="btn btn--secondary btn--on-dark" type="button">Secondary on dark</button>
+              <button class="btn btn--ghost btn--on-dark" type="button">Ghost on dark</button>
+              <button class="btn btn--primary btn--on-dark" type="button" aria-busy="true">Busy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ BADGES & ICONS -->
+      <section class="l-section l-section--alt" id="badges" aria-labelledby="badges-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="badges-title">Badges, icons & icon tiles</h2>
+          <div class="l-cluster">
+            <span class="badge">The challenge</span>
+            <span class="badge badge--dot">Smart school wristband platform</span>
+            <span class="badge badge--plain">For parents</span>
+          </div>
+          <div class="l-cluster l-cluster--lg sg-icons" data-sg-icons></div>
+          <div class="l-cluster">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#wallet" /></svg></span>
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#bus" /></svg></span>
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#shield-check" /></svg></span>
+            <span class="sg-dark-sample on-dark l-cluster">
+              <span class="badge badge--dot">On dark</span>
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#heart-pulse" /></svg></span>
+            </span>
+          </div>
+          <p class="text-small text-muted">Directional icon (mirrors in RTL): <svg class="icon icon--md icon--dir sg-inline-icon" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg> · non-directional: <svg class="icon icon--md sg-inline-icon" aria-hidden="true"><use href="../icons/sprite.svg#check" /></svg></p>
+        </div>
+      </section>
+
+      <!-- ================================================================ CARDS -->
+      <section class="l-section" id="cards" aria-labelledby="cards-title">
+        <div class="l-container l-stack l-stack--xl">
+          <div class="section-header">
+            <span class="badge">The challenge</span>
+            <h2 id="cards-title">Running a school means managing many moving parts</h2>
+            <p class="section-header__lead">Section header (eyebrow → title → lead) above a card grid.</p>
+          </div>
+          <div class="l-grid--cards">
+            <article class="card">
+              <span class="icon-tile card__icon"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#layout-dashboard" /></svg></span>
+              <h3 class="card__title">Scattered administration</h3>
+              <p class="card__text">Information lives in spreadsheets, paper files and separate systems.</p>
+            </article>
+            <article class="card">
+              <span class="icon-tile card__icon"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#wallet" /></svg></span>
+              <h3 class="card__title">Cash at the canteen</h3>
+              <p class="card__text">Lost money, slow queues and no visibility for parents.</p>
+            </article>
+            <a class="card card--interactive" href="#cards-title">
+              <span class="icon-tile card__icon"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#clipboard-check" /></svg></span>
+              <span class="card__title">Interactive card</span>
+              <span class="card__text">The whole card is one link. Hover or focus it.</span>
+              <span class="card__footer link">See the solution
+                <svg class="icon link__icon icon--dir" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg></span>
+            </a>
+          </div>
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">Feature list & link</h3>
+            <ul class="feature-list" role="list">
+              <li class="feature-list__item">Tap-in with smart wristbands at attendance devices</li>
+              <li class="feature-list__item">Optional AI-camera face recognition</li>
+              <li class="feature-list__item">Attendance and departure records for every student</li>
+            </ul>
+            <a class="link" href="#cards-title">Book a demo of Attend
+              <svg class="icon link__icon icon--dir" aria-hidden="true"><use href="../icons/sprite.svg#arrow-right" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ NAVIGATION -->
+      <section class="l-section l-section--alt" id="navigation" aria-labelledby="nav-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="nav-title">Navigation — logo, nav, language switch, drawer</h2>
+          <div class="sg-bar">
+            <a class="logo" href="#navigation"><img src="../assets/brand/logo-b360-color.svg" alt="B360 home" width="842" height="216" loading="eager" data-above-fold /></a>
+            <nav class="nav u-hide-below-lg" aria-label="Sample navigation">
+              <ul class="nav__list" role="list">
+                <li><a class="nav__link" href="#navigation" aria-current="true">Solutions</a></li>
+                <li><a class="nav__link" href="#navigation">How it works</a></li>
+                <li><a class="nav__link" href="#navigation">Security</a></li>
+                <li><a class="nav__link" href="#navigation">FAQ</a></li>
+              </ul>
+            </nav>
+            <div class="l-cluster l-cluster--xs">
+              <div class="lang-switch u-hide-below-md">
+                <a class="lang-switch__link" href="#navigation" lang="en" hreflang="en" aria-current="true">EN</a>
+                <a class="lang-switch__link" href="#navigation" lang="ar" hreflang="ar">العربية</a>
+              </div>
+              <button class="icon-btn u-hide-from-lg" type="button" aria-expanded="false" aria-controls="sg-drawer" data-sg-drawer-open>
+                <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#menu" /></svg>
+                <span class="u-visually-hidden">Open menu</span>
+              </button>
+            </div>
+          </div>
+          <p class="text-small text-muted">Below 1024 px the nav moves into the drawer (menu button). It slides from the inline-end edge — right in LTR, left in RTL. <button class="btn btn--text" type="button" data-sg-drawer-open aria-controls="sg-drawer" aria-expanded="false">Open the drawer</button></p>
+        </div>
+      </section>
+
+      <div class="drawer-overlay" data-sg-drawer-overlay></div>
+      <div class="drawer" id="sg-drawer" role="dialog" aria-modal="true" aria-label="Menu" data-sg-drawer>
+        <div class="drawer__header">
+          <span class="logo logo--sm"><img src="../assets/brand/logo-b360-color.svg" alt="B360" width="842" height="216" loading="lazy" /></span>
+          <button class="icon-btn" type="button" data-sg-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#x" /></svg>
+            <span class="u-visually-hidden">Close menu</span>
+          </button>
+        </div>
+        <nav class="nav nav--vertical" aria-label="Sample mobile navigation">
+          <ul class="nav__list" role="list">
+            <li><a class="nav__link" href="#navigation">Solutions</a></li>
+            <li><a class="nav__link" href="#navigation">How it works</a></li>
+            <li><a class="nav__link" href="#navigation">Security</a></li>
+            <li><a class="nav__link" href="#navigation">FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="drawer__footer">
+          <div class="lang-switch">
+            <a class="lang-switch__link" href="#navigation" lang="en" hreflang="en" aria-current="true">EN</a>
+            <a class="lang-switch__link" href="#navigation" lang="ar" hreflang="ar">العربية</a>
+          </div>
+          <a class="btn btn--primary btn--lg btn--block" href="#navigation">Book a Demo</a>
+        </div>
+      </div>
+
+      <!-- ================================================================ FORMS -->
+      <section class="l-section" id="forms" aria-labelledby="forms-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="forms-title">Forms & alerts</h2>
+          <div class="l-grid">
+            <div class="l-span-6">
+              <form class="form" novalidate>
+                <div class="form__row">
+                  <div class="field">
+                    <label class="field__label" for="sg-name">Full name<span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="sg-name" name="name" autocomplete="name" aria-required="true" placeholder="Your name" />
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="sg-school">School name<span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="sg-school" name="school" aria-required="true" aria-invalid="true" aria-describedby="sg-school-error" />
+                    <p class="field__error" id="sg-school-error"><svg class="icon icon--sm" aria-hidden="true"><use href="../icons/sprite.svg#circle-alert" /></svg>Please enter your school's name.</p>
+                  </div>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label class="field__label" for="sg-phone">Phone<span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="sg-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" aria-required="true" placeholder="+962 7X XXX XXXX" />
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="sg-role">Your role</label>
+                    <span class="field__select">
+                      <select class="field__control" id="sg-role">
+                        <option>Principal</option><option>Owner</option><option>Administrator</option><option>IT</option>
+                      </select>
+                    </span>
+                  </div>
+                </div>
+                <fieldset class="field">
+                  <legend class="field__label">Interested in</legend>
+                  <div class="choice-group">
+                    <label class="choice-chip"><input class="choice-chip__input" type="checkbox" checked />Attend</label>
+                    <label class="choice-chip"><input class="choice-chip__input" type="checkbox" />Pay</label>
+                    <label class="choice-chip"><input class="choice-chip__input" type="checkbox" />Parents App</label>
+                    <label class="choice-chip"><input class="choice-chip__input" type="checkbox" disabled />Bus (disabled)</label>
+                  </div>
+                </fieldset>
+                <div class="field">
+                  <label class="field__label" for="sg-msg">Message</label>
+                  <textarea class="field__control" id="sg-msg" aria-describedby="sg-msg-help"></textarea>
+                  <p class="field__help" id="sg-msg-help">Optional — tell us about your school.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="sg-disabled">Disabled field</label>
+                  <input class="field__control" id="sg-disabled" disabled value="Not editable" />
+                </div>
+                <button class="btn btn--primary btn--lg btn--block" type="button">Request a demo</button>
+                <p class="form__legal">By submitting, you agree to our <a href="#forms">Privacy Policy</a>.</p>
+              </form>
+            </div>
+            <div class="l-span-6 l-stack">
+              <div class="alert alert--success" role="status"><svg class="icon alert__icon" aria-hidden="true"><use href="../icons/sprite.svg#circle-check" /></svg><div><p class="alert__title">Success</p><p>Thanks — we'll be in touch soon.</p></div></div>
+              <div class="alert alert--warning"><svg class="icon alert__icon" aria-hidden="true"><use href="../icons/sprite.svg#triangle-alert" /></svg><div><p class="alert__title">Warning</p><p>Interim asset — replace before release.</p></div></div>
+              <div class="alert alert--error" role="alert"><svg class="icon alert__icon" aria-hidden="true"><use href="../icons/sprite.svg#circle-alert" /></svg><div><p class="alert__title">Error</p><p>Something went wrong. Please try again.</p></div></div>
+              <div class="alert alert--info"><svg class="icon alert__icon" aria-hidden="true"><use href="../icons/sprite.svg#info" /></svg><div><p class="alert__title">Info</p><p>We usually reply within one business day.</p></div></div>
+              <div class="sg-dark-sample on-dark">
+                <div class="card card--elevated">
+                  <h3 class="text-h3">Form card on a dark panel</h3>
+                  <div class="field">
+                    <label class="field__label" for="sg-email">Email<span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="sg-email" type="email" dir="ltr" autocomplete="email" />
+                  </div>
+                  <a class="link" href="#forms">Link inside the card</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ TABS & ACCORDION -->
+      <section class="l-section l-section--alt" id="disclosure" aria-labelledby="disc-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="disc-title">Tabs & accordion (visual states)</h2>
+          <div class="l-grid">
+            <div class="l-span-4">
+              <div class="tabs__list tabs__list--vertical" role="tablist" aria-orientation="vertical" aria-label="Vertical tabs sample">
+                <button class="tabs__tab" role="tab" type="button" aria-selected="true" tabindex="0"><svg class="icon tabs__icon" aria-hidden="true"><use href="../icons/sprite.svg#layout-dashboard" /></svg>Console</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1"><svg class="icon tabs__icon" aria-hidden="true"><use href="../icons/sprite.svg#clipboard-check" /></svg>Attend</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1"><svg class="icon tabs__icon" aria-hidden="true"><use href="../icons/sprite.svg#smartphone" /></svg>Parents App</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1"><svg class="icon tabs__icon" aria-hidden="true"><use href="../icons/sprite.svg#credit-card" /></svg>Pay</button>
+              </div>
+            </div>
+            <div class="l-span-8 l-stack">
+              <div class="tabs__list tabs__list--scroll" role="tablist" aria-label="Scrolling tabs sample">
+                <button class="tabs__tab" role="tab" type="button" aria-selected="true" tabindex="0">Console</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1">Attend</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1">Parents App</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1">Teachers App</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1">Pay</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1">AI Cam</button>
+                <button class="tabs__tab" role="tab" type="button" aria-selected="false" tabindex="-1">Bus</button>
+              </div>
+              <div class="accordion">
+                <details class="accordion__item" open>
+                  <summary class="accordion__summary">Can we start with just one solution?<svg class="icon accordion__icon" aria-hidden="true"><use href="../icons/sprite.svg#chevron-down" /></svg></summary>
+                  <div class="accordion__content"><p>Sample answer text. Real answers come from B360 (content-gated FAQ).</p></div>
+                </details>
+                <details class="accordion__item">
+                  <summary class="accordion__summary">Is face recognition optional?<svg class="icon accordion__icon" aria-hidden="true"><use href="../icons/sprite.svg#chevron-down" /></svg></summary>
+                  <div class="accordion__content"><p>Sample answer text.</p></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ CONTENT BLOCKS -->
+      <section class="l-section" id="content" aria-labelledby="content-title">
+        <div class="l-container l-stack l-stack--xl">
+          <h2 class="text-h3" id="content-title">Steps, stats, chip, media stage</h2>
+        </div>
+      </section>
+      <div class="l-panel">
+        <div class="l-container l-stack l-stack--xl">
+          <div class="section-header">
+            <span class="badge">How it works</span>
+            <h2>Get started in four steps</h2>
+          </div>
+          <ol class="steps" role="list">
+            <li class="step"><span class="step__marker">1</span><h3 class="step__title">Tell us about your school</h3><p class="step__text">Share your needs, current processes and priorities.</p></li>
+            <li class="step"><span class="step__marker">2</span><h3 class="step__title">Define your requirements</h3><p class="step__text">Agree on the workflows, tools and implementation needs.</p></li>
+            <li class="step"><span class="step__marker">3</span><h3 class="step__title">Get a tailored plan</h3><p class="step__text">We recommend the B360 solutions that fit your school.</p></li>
+            <li class="step"><span class="step__marker">4</span><h3 class="step__title">Launch together</h3><p class="step__text">Work with the B360 team to roll out the next stage.</p></li>
+          </ol>
+          <div class="l-cluster l-cluster--lg">
+            <div class="chip">
+              <span class="chip__icon"><svg class="icon icon--md" aria-hidden="true"><use href="../icons/sprite.svg#check" /></svg></span>
+              <span><span class="chip__title">Attendance recorded</span><br /><span class="chip__meta">Grade 4 · 7:42 AM</span></span>
+            </div>
+            <div class="chip">
+              <span class="chip__icon"><svg class="icon icon--md" aria-hidden="true"><use href="../icons/sprite.svg#wallet" /></svg></span>
+              <span><span class="chip__title">Canteen purchase</span><br /><span class="chip__meta">Balance updated in the Parents App</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="l-section">
+        <div class="l-container l-stack l-stack--xl">
+          <div class="l-grid--cards l-grid--cols-4">
+            <div class="stat"><span class="stat__value text-numeric">40+</span><span class="stat__label">Sample stat (never shipped)</span></div>
+            <div class="stat"><span class="stat__value text-numeric">2 s</span><span class="stat__label">Sample stat</span></div>
+            <div class="stat"><span class="stat__value text-numeric">−80%</span><span class="stat__label">Sample stat</span></div>
+          </div>
+          <div class="l-grid--cards l-grid--cols-2">
+            <div class="media-stage"><div class="sg-device">Product image · 16:10 stage</div></div>
+            <div class="media-stage media-stage--4x3 media-stage--placeholder"><p>Console dashboard screenshot<br />— asset missing (requested) —</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ ASSETS -->
+      <section class="l-section" id="assets" aria-labelledby="assets-title">
+        <div class="l-container l-stack l-stack--xl">
+          <div class="section-header">
+            <span class="badge">Sprint 02</span>
+            <h2 class="text-h3" id="assets-title">Assets — renamed, imported, optimised</h2>
+            <p class="section-header__lead">Every asset by id, rendered through the real picture helper (AVIF/WebP, lazy-loaded). The original files are never modified.</p>
+          </div>
+          <div class="l-stack l-stack--sm">
+            <h3 class="text-h4">Logos (cleaned SVG)</h3>
+            <div class="l-grid--cards l-grid--cols-2">
+              <div class="sg-logo-stage l-cluster l-cluster--lg">
+                <img class="logo--sm" src="../assets/brand/logo-b360-color.svg" alt="B360 (112 px)" loading="lazy" width="112" height="29" />
+                <img class="logo--md" src="../assets/brand/logo-b360-color.svg" alt="B360 (132 px)" loading="lazy" width="132" height="34" />
+                <img class="logo--lg" src="../assets/brand/logo-b360-color.svg" alt="B360 (140 px)" loading="lazy" width="140" height="36" />
+              </div>
+              <div class="sg-logo-stage sg-dark-sample on-dark l-cluster l-cluster--lg">
+                <img src="../assets/brand/logo-b360-white.svg" alt="B360 white (112 px)" loading="lazy" width="112" height="29" />
+                <img src="../assets/brand/logo-b360-white.svg" alt="B360 white (140 px)" loading="lazy" width="140" height="36" />
+              </div>
+            </div>
+          </div>
+          <div class="l-grid--cards" data-sg-assets></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ UTILITIES -->
+      <section class="l-section l-section--alt" id="utilities" aria-labelledby="util-title">
+        <div class="l-container l-stack l-stack--lg">
+          <h2 class="text-h3" id="util-title">Utilities</h2>
+          <ul class="feature-list" role="list">
+            <li class="feature-list__item"><span><code>.u-visually-hidden</code> — this sentence has hidden text after it:<span class="u-visually-hidden"> (only screen readers hear this)</span></span></li>
+            <li class="feature-list__item"><span><code>.u-ltr</code> — inside Arabic: <span lang="ar" dir="rtl">اتصل بنا على <span class="u-ltr">+962 79 000 0000</span> أو <span class="u-ltr">info@b360bracelet.com</span></span></span></li>
+            <li class="feature-list__item"><span><code>.u-hide-below-md</code>: <span class="u-hide-below-md badge">visible from 768</span> · <code>.u-hide-below-lg</code>: <span class="u-hide-below-lg badge">visible from 1024</span> · <code>.u-hide-from-lg</code>: <span class="u-hide-from-lg badge">hidden from 1024</span></span></li>
+            <li class="feature-list__item"><span><code>.u-skip-link</code> — press Tab at the top of the page.</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="styleguide.js"></script>
+  </body>
+</html>

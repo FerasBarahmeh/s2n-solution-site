@@ -1,0 +1,51 @@
+/* How it works — dark inset panel, 4 steps, CTA row.
+   Steps: timeline (< md) → 2 × 2 (md) → one row with connectors (≥ lg); see components/content.css.
+   Desktop: the thumbs-up character sits at the inline-end of the header row and rises
+   above the panel's top edge. It is in normal flow, so the steps always start below it. */
+
+@layer sections {
+  .how {
+    margin-block: var(--space-9);
+  }
+
+  .how__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: var(--gap-lg);
+  }
+
+  @media (min-width: 1024px) {
+    .how__top {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    /* Pull the character up through the panel padding and past the top edge. */
+    .how__character {
+      margin-block-start: calc(-1 * (var(--section-pad-block) + var(--how-boy-rise)));
+    }
+  }
+
+  .how__character picture {
+    display: contents;
+  }
+
+  .how__boy {
+    inline-size: var(--how-boy-width);
+    block-size: auto;
+  }
+
+  .how__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-md) var(--gap-lg);
+    margin-block-start: var(--section-header-gap);
+  }
+
+  .how__note {
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    color: var(--color-text-secondary);
+  }
+}

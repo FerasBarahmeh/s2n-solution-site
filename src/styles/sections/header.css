@@ -1,0 +1,68 @@
+/* Site header — sticky, shrinks after scrolling (JS adds .is-scrolled).
+   Mobile: logo · CTA (from 480px) · menu button. Desktop (lg): logo · centred nav · language + CTA. */
+
+@layer sections {
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+    background-color: var(--color-surface);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    min-block-size: var(--header-height);
+    transition: min-block-size var(--duration-base) var(--ease-out);
+  }
+
+  .site-header__logo {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    inline-size: var(--logo-sm);
+    min-block-size: var(--tap-target);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    margin-inline-start: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--gap-xl);
+    }
+
+    .site-header__logo {
+      inline-size: var(--logo-md);
+    }
+
+    .site-header__actions {
+      justify-self: end;
+    }
+  }
+
+  .site-header.is-scrolled {
+    background-color: var(--color-header-scrolled);
+    backdrop-filter: blur(var(--header-blur));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .site-header.is-scrolled .site-header__inner {
+    min-block-size: var(--header-height-scrolled);
+  }
+
+  /* Page scroll is locked while the drawer is open (JS toggles the class on <html>). */
+  .is-scroll-locked {
+    overflow: hidden;
+  }
+}

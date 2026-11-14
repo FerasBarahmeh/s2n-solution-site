@@ -1,0 +1,21 @@
+# systemd service for B360 — copy to /etc/systemd/system/b360.service
+[Unit]
+Description=B360 landing page
+After=network.target
+
+[Service]
+Type=simple
+User=b360
+WorkingDirectory=/srv/b360
+EnvironmentFile=/srv/b360/.env
+ExecStart=/usr/bin/env node server/index.js
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/b360
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

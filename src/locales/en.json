@@ -1,0 +1,281 @@
+{
+  "_meta": {
+    "lang": "en",
+    "dir": "ltr",
+    "ogLocale": "en_US",
+    "draft": false
+  },
+  "meta": {
+    "title": "B360 — Smart School Management Platform",
+    "description": "Attendance, canteen payments, parent communication and more — connected through one smart wristband and one dashboard.",
+    "siteName": "B360",
+    "ogImageAlt": "B360 — Run your whole school from one connected platform."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "home": "B360 home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "langSwitch": "Choose language"
+  },
+  "lang": {
+    "en": "EN",
+    "ar": "العربية"
+  },
+  "nav": {
+    "solutions": "Solutions",
+    "howItWorks": "How it works",
+    "security": "Security",
+    "faq": "FAQ"
+  },
+  "cta": {
+    "bookDemo": "Book a Demo"
+  },
+  "footer": {
+    "tagline": "Full Digital Transformation.",
+    "description": "Connected digital solutions for school administration, communication, payments, attendance and transportation.",
+    "product": "Product",
+    "legal": "Legal",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "follow": "Follow B360",
+    "linkedin": "B360 on LinkedIn",
+    "instagram": "B360 on Instagram",
+    "facebook": "B360 on Facebook",
+    "copyright": "© {year} B360. All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn't exist or has moved.",
+    "home": "Back to the home page"
+  },
+  "assets": {
+    "alt": {
+      "logo": "B360",
+      "productBracelet": "B360 smart wristband",
+      "productAttend": "B360 Attend kiosk tablet with the “Scan here” screen",
+      "productParents": "B360 Parents App screens",
+      "productTeachers": "B360 Teachers App screens",
+      "productPay": "B360 Pay handheld payment devices",
+      "productAiCam": "B360 AI camera",
+      "productBus": "Illustration of children on a school bus",
+      "productConsole": "B360 Console dashboard"
+    }
+  },
+  "hero": {
+    "eyebrow": "Smart school wristband platform",
+    "title": "Run your whole school from one connected platform.",
+    "lead": "Attendance, canteen payments, parent communication and bus tracking — connected through one smart wristband and one dashboard.",
+    "ctaPrimary": "Book a Demo",
+    "ctaSecondary": "See the solutions",
+    "trust": "",
+    "chip1Title": "Attendance recorded",
+    "chip1Meta": "Grade 4 · 7:42 AM",
+    "chip2Title": "Canteen purchase",
+    "chip2Meta": "Balance updated in the Parents App"
+  },
+  "challenges": {
+    "eyebrow": "The challenge",
+    "title": "Running a school means managing many moving parts",
+    "lead": "Disconnected tools, paper and cash cost staff time and leave parents out of the loop.",
+    "items": {
+      "admin": {
+        "title": "Scattered administration",
+        "text": "Information lives in spreadsheets, paper files and separate systems."
+      },
+      "communication": {
+        "title": "Patchy parent communication",
+        "text": "Updates get lost between calls, notes and group chats."
+      },
+      "health": {
+        "title": "Health information out of reach",
+        "text": "Allergies and health alerts aren’t at hand when staff need them."
+      },
+      "canteen": {
+        "title": "Cash at the canteen",
+        "text": "Lost money, slow queues and no visibility for parents."
+      },
+      "attendance": {
+        "title": "Manual attendance",
+        "text": "Roll calls take class time and departures are hard to verify."
+      },
+      "bus": {
+        "title": "No view of the school bus",
+        "text": "Parents and staff can’t see where the bus is."
+      }
+    },
+    "seeSolution": "See the solution"
+  },
+  "solutions": {
+    "eyebrow": "The B360 platform",
+    "title": "One wristband. Every part of the school day.",
+    "lead": "Start with the solutions you need. They all work together.",
+    "tabsLabel": "B360 solutions",
+    "demoLinkPrefix": "Book a demo of",
+    "placeholderLabel": "Product screenshot coming soon",
+    "items": {
+      "console": {
+        "name": "B360 Console",
+        "audience": "For school administration",
+        "description": "A central dashboard for school management and operational oversight.",
+        "b1": "School management information in one place",
+        "b2": "Oversight of attendance, payments and communication"
+      },
+      "attend": {
+        "name": "B360 Attend",
+        "audience": "For administration & staff",
+        "description": "Record attendance and departure with smart wristbands or AI cameras.",
+        "b1": "Tap-in with smart wristbands at attendance devices",
+        "b2": "Optional AI-camera face recognition",
+        "b3": "Attendance and departure records for every student"
+      },
+      "parents": {
+        "name": "B360 Parents App",
+        "audience": "For parents",
+        "description": "Follow school updates and top up the wristband through the E-Wallet.",
+        "b1": "School updates in one app",
+        "b2": "E-Wallet top-ups for canteen spending"
+      },
+      "teachers": {
+        "name": "B360 Teachers App",
+        "audience": "For teachers",
+        "description": "Communicate with parents and share grades and assessments.",
+        "b1": "Teacher-to-parent messaging",
+        "b2": "Grades and assessments",
+        "b3": "Classroom overview"
+      },
+      "pay": {
+        "name": "B360 Pay",
+        "audience": "For the canteen",
+        "description": "Cashless canteen payments with the smart wristband.",
+        "b1": "Tap-to-pay at the canteen",
+        "b2": "Balances topped up via the Parents App E-Wallet",
+        "b3": "No cash handling for students"
+      },
+      "aicam": {
+        "name": "B360 AI Cam",
+        "audience": "For administration & security",
+        "description": "AI cameras with face recognition for attendance and departure.",
+        "b1": "Automatic recognition at entrances",
+        "b2": "Works alongside wristband attendance"
+      },
+      "bus": {
+        "name": "B360 Bus",
+        "audience": "For parents & transport staff",
+        "description": "See where the school bus is."
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Get started in four steps",
+    "note": "No commitment — we’ll start with a conversation.",
+    "steps": {
+      "tell": {
+        "title": "Tell us about your school",
+        "text": "Share your needs, current processes and priorities."
+      },
+      "define": {
+        "title": "Define your requirements",
+        "text": "Agree on the workflows, tools and implementation needs that matter to you."
+      },
+      "plan": {
+        "title": "Get a tailored plan",
+        "text": "We recommend the B360 solutions that fit your school."
+      },
+      "launch": {
+        "title": "Launch together",
+        "text": "Work with the B360 team to roll out the next stage."
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Security & privacy",
+    "title": "Built to protect student data",
+    "lead": "Student and school information deserves careful handling — including health details, attendance records and face recognition data.",
+    "policyText": "Read how B360 collects, uses and protects school and student information.",
+    "policyLink": "Read our privacy policy"
+  },
+  "demo": {
+    "eyebrow": "Book a demo",
+    "title": "Ready to modernise your school?",
+    "lead": "Tell us about your school and the B360 team will get back to you to arrange a demo.",
+    "contactTitle": "Prefer to talk to us directly?"
+  },
+  "form": {
+    "title": "Book a demo",
+    "requiredNote": "Fields marked * are required.",
+    "name": "Full name",
+    "school": "School name",
+    "role": "Your role",
+    "phone": "Phone",
+    "email": "Email",
+    "students": "Number of students",
+    "interests": "Interested in",
+    "message": "Message",
+    "messageHelp": "Optional — tell us about your school.",
+    "choose": "Choose…",
+    "roles": {
+      "owner": "Owner",
+      "principal": "Principal",
+      "administrator": "Administrator",
+      "it": "IT",
+      "teacher": "Teacher",
+      "other": "Other"
+    },
+    "studentsOptions": {
+      "under-250": "Under 250",
+      "250-500": "250–500",
+      "500-1000": "500–1,000",
+      "over-1000": "Over 1,000"
+    },
+    "submit": "Request a demo",
+    "sending": "Sending…",
+    "consent": "We use your details only to arrange your demo.",
+    "consentPolicy": "Read our Privacy Policy.",
+    "summary": "Please check the highlighted fields:",
+    "errors": {
+      "nameRequired": "Please enter your full name.",
+      "nameLength": "Your name should be 2–100 characters.",
+      "schoolRequired": "Please enter your school’s name.",
+      "schoolLength": "The school name should be 2–150 characters.",
+      "roleRequired": "Please choose your role.",
+      "phoneRequired": "Please enter a phone number.",
+      "phoneInvalid": "Please enter a valid phone number, e.g. +962 79 123 4567.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address, e.g. name@school.edu.",
+      "messageLength": "The message should be under 2,000 characters.",
+      "invalidChoice": "Please choose one of the options."
+    },
+    "failure": "Something went wrong and your request was not sent. Please try again or email us at",
+    "timeout": "The request took too long. Please check your connection and try again.",
+    "successTitle": "Thanks — we’ll be in touch soon.",
+    "successText": "We usually reply within one business day.",
+    "rateLimited": "Too many requests from this connection. Please wait a few minutes and try again.",
+    "reference": "Reference:"
+  },
+  "result": {
+    "sentTitle": "Thanks — your request was sent.",
+    "sentText": "The B360 team will contact you to arrange your demo. We usually reply within one business day.",
+    "errorTitle": "Your request was not sent",
+    "errorText": "Some required details were missing or invalid. Please go back and check the form.",
+    "back": "Back to the home page",
+    "backToForm": "Back to the form"
+  },
+  "proof": {
+    "caption": "Trusted by schools including",
+    "eyebrow": "Results",
+    "title": "What schools achieve with B360"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions schools ask"
+  }
+}

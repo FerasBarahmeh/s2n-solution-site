@@ -1,0 +1,39 @@
+/* Security & privacy.
+   Minimal variant (default): header + policy link (when a privacy URL exists).
+   Full variant: up to 4 verified statements as cards — 4 in a row from 1280 px,
+   2 × 2 from 768 px, stacked on phones. No characters here: the tone stays serious. */
+
+@layer sections {
+  .security__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .security__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .security__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .security__policy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-xs);
+    margin-block-start: var(--section-header-gap);
+  }
+
+  .security__policy-text {
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+  }
+}

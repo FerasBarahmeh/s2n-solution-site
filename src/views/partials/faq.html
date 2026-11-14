@@ -1,0 +1,21 @@
+<section class="l-section faq" id="faq" aria-labelledby="faq-title">
+  <div class="l-container l-grid">
+    <div class="l-span-4 faq__intro">
+      <header class="section-header" data-reveal>
+        <span class="badge">{{t "faq.eyebrow"}}</span>
+        <h2 id="faq-title">{{t "faq.title"}}</h2>
+      </header>
+      <div class="faq__character u-hide-below-lg">
+        {{picture "faq-boy" sizes="220px" media="(min-width: 1024px)" class="faq__boy"}}
+      </div>
+    </div>
+
+    <div class="l-span-8 accordion">
+{{#each faq}}      <details class="accordion__item">
+        <summary class="accordion__summary">{{t this.questionKey}}{{icon "chevron-down" class="accordion__icon"}}</summary>
+        <div class="accordion__content"><p>{{t this.answerKey}}</p></div>
+      </details>
+{{/each}}    </div>
+  </div>
+  <script type="application/ld+json">{{{faqJsonLd}}}</script>
+</section>

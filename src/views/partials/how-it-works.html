@@ -1,0 +1,29 @@
+<section class="l-panel how" id="how-it-works" aria-labelledby="how-title">
+  <div class="l-container">
+    <div class="how__top">
+      <header class="section-header" data-reveal>
+        <span class="badge">{{t "how.eyebrow"}}</span>
+        <h2 id="how-title">{{t "how.title"}}</h2>
+      </header>
+      <!-- Decorative character, desktop only; it rises above the panel's top edge. -->
+      <div class="how__character u-hide-below-lg">
+        {{picture "steps-boy" sizes="220px" media="(min-width: 1024px)" class="how__boy"}}
+      </div>
+    </div>
+
+    <ol class="steps l-section__body" role="list" data-reveal="group">
+{{#each steps}}      <li class="step">
+        <span class="step__marker" aria-hidden="true">{{@number}}</span>
+        <h3 class="step__title">{{t this.titleKey}}</h3>
+        <p class="step__text">{{t this.textKey}}</p>
+      </li>
+{{/each}}    </ol>
+
+    <div class="how__cta">
+      <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="#demo">
+        {{t "cta.bookDemo"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
+      </a>
+      <p class="how__note">{{t "how.note"}}</p>
+    </div>
+  </div>
+</section>

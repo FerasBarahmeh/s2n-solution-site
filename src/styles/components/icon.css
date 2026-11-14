@@ -1,0 +1,49 @@
+/* Icon (inline SVG, Lucide style: 24 grid, 1.75 stroke, currentColor)
+   and Icon tile (icon on a tinted rounded square).
+   Directional icons (arrows, chevrons pointing "forward") get .icon--dir and
+   are mirrored in RTL. Mirroring uses `scale` so `translate` stays free for
+   hover nudges. */
+
+@layer components {
+  .icon {
+    flex: none;
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon--sm {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+
+  .icon--md {
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+  }
+
+  .icon--lg {
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
+  }
+
+  [dir='rtl'] .icon--dir {
+    scale: -1 1;
+  }
+
+  /* ---- Icon tile -------------------------------------------------------- */
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--icon-tile-size);
+    block-size: var(--icon-tile-size);
+    border-radius: var(--radius-tile);
+    background-color: var(--color-surface-tint);
+    color: var(--color-icon);
+  }
+}

@@ -1,0 +1,350 @@
+/* ==========================================================================
+   SEMANTIC TOKENS — the only tokens components may use.
+   Each token names a ROLE, not a value. Change a value here (or in
+   primitives.css) and every component follows.
+
+   BREAKPOINTS (custom properties cannot be used inside @media):
+     sm  480px   large phones
+     md  768px   tablets
+     lg  1024px  small laptops / desktop layout starts
+     xl  1280px  wide desktop
+   Mobile-first: use `@media (min-width: …)` with these four values only.
+   `npm run check` rejects any other value and any max-width query.
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* ---- Brand & actions ------------------------------------------------- */
+    --color-primary: var(--green-600); /* buttons, active states; 5.4:1 with white */
+    --color-primary-hover: var(--green-800);
+    --color-primary-active: var(--green-900);
+    --color-on-primary: var(--white);
+    --color-secondary: var(--green-800); /* deep brand: headings, panels */
+    --color-secondary-hover: var(--green-900);
+    --color-accent: var(--green-500); /* icons, decoration, large display only */
+
+    /* ---- Surfaces -------------------------------------------------------- */
+    --color-bg: var(--white);
+    --color-surface: var(--white);
+    --color-surface-alt: var(--grey-50);
+    --color-surface-tint: var(--green-50);
+    --color-surface-tint-strong: var(--green-100);
+    --color-surface-raised: var(--white);
+    --color-surface-inverse: var(--green-800);
+    --color-surface-inverse-strong: var(--green-900);
+    --color-surface-on-inverse: var(--white-a12);
+    --color-overlay: var(--overlay-ink-a48);
+    --color-header-scrolled: var(--white-a88);
+
+    /* ---- Text ------------------------------------------------------------ */
+    --color-text: var(--ink-900);
+    --color-text-secondary: var(--ink-700);
+    --color-text-muted: var(--ink-500);
+    --color-text-heading: var(--green-800);
+    --color-text-inverse: var(--white);
+    --color-text-inverse-muted: var(--white-a78);
+    --color-link: var(--green-600);
+    --color-link-hover: var(--green-800);
+    --color-icon: var(--green-600);
+    --color-icon-decorative: var(--green-500);
+
+    /* ---- Hero composition (section-specific sizes and positions) -------- */
+    --hero-media-max: 18.75rem; /* 300 mobile → 420 tablet → 560 desktop */
+    --hero-circle-size: 78%;
+    --hero-boy-width: 62%; /* boy image is portrait (0.62): 62% wide = full box height */
+    --hero-bracelet-img-h: 72%;
+    --hero-chip-max: 72%;
+    --hero-bracelet-size: 6.5rem; /* 104 → 160 from md */
+    --hero-bracelet-start: 2%;
+    --hero-bracelet-end: 4%;
+    --hero-chip-1-top: 14%;
+    --hero-chip-2-top: 58%;
+    --hero-text-max: 36rem;
+    --color-hero-circle: var(--white-a06);
+
+    /* ---- How it works ----------------------------------------------------- */
+    --how-boy-width: 13.75rem; /* 220 */
+    --how-boy-rise: var(--space-9); /* how far the character pokes above the panel */
+
+    /* ---- Demo CTA --------------------------------------------------------- */
+    --demo-kids-width: 26.25rem; /* 420 */
+    --demo-success-img: 15rem; /* 240 */
+
+    /* ---- Solutions ---------------------------------------------------------- */
+    --solutions-body-min-h: 27rem; /* longest panel text, EN + AR (measured): 425 px at 360 px wide; 320 from md */
+
+    /* ---- Borders --------------------------------------------------------- */
+    --color-border: var(--grey-200);
+    --color-border-strong: var(--grey-300);
+    --color-border-input: var(--grey-400); /* ≥ 3:1 on white (WCAG 1.4.11) */
+    --color-border-inverse: var(--white-a18);
+    --color-border-inverse-strong: var(--white-a50);
+    --color-divider: var(--grey-200);
+
+    /* ---- Fixed light-surface colours --------------------------------------
+       NOT re-mapped inside .on-dark. Used by elements that stay white on a
+       dark panel (white buttons, notification chips, form cards). */
+    --color-fixed-surface: var(--white);
+    --color-fixed-text: var(--ink-900);
+    --color-fixed-text-muted: var(--ink-500);
+    --color-fixed-heading: var(--green-800);
+    --color-fixed-tint: var(--green-50);
+    --color-fixed-icon: var(--green-600);
+    --color-fixed-hover: var(--green-800-a06);
+
+    /* ---- Status ---------------------------------------------------------- */
+    --color-success: var(--emerald-700);
+    --color-success-bg: var(--emerald-50);
+    --color-success-border: var(--emerald-200);
+    --color-warning: var(--amber-700);
+    --color-warning-bg: var(--amber-50);
+    --color-warning-border: var(--amber-200);
+    --color-error: var(--red-700);
+    --color-error-bg: var(--red-50);
+    --color-error-border: var(--red-200);
+    --color-info: var(--blue-700);
+    --color-info-bg: var(--blue-50);
+    --color-info-border: var(--blue-200);
+
+    /* ---- Interaction states ---------------------------------------------- */
+    --color-focus-ring: var(--green-500);
+    --color-focus-ring-inverse: var(--white);
+    --color-focus-glow: var(--green-500-a18);
+    --color-hover-overlay: var(--green-800-a06);
+    --color-hover-overlay-inverse: var(--white-a08);
+    --color-disabled-bg: var(--grey-100);
+    --color-disabled-text: var(--grey-400);
+    --color-disabled-border: var(--grey-200);
+    --opacity-disabled: 0.6;
+
+    /* ---- Typography: families (overridden per language in locale.css) ---- */
+    --font-text: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;
+    --font-display: 'Montserrat Alternates', 'Montserrat Alternates Fallback', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+    /* ---- Typography: weights --------------------------------------------- */
+    --weight-regular: var(--weight-400);
+    --weight-medium: var(--weight-500);
+    --weight-semibold: var(--weight-600);
+    --weight-bold: var(--weight-700);
+    --weight-display: var(--weight-600);
+
+    /* ---- Typography: scale (fluid between 375px and 1440px) -------------- */
+    --text-display-size: clamp(var(--size-36), 1.81rem + 1.878vw, var(--size-56)); /* 36 → 56 */
+    --text-display-lh: 1.15;
+    --text-h2-size: clamp(var(--size-28), 1.486rem + 1.127vw, var(--size-40)); /* 28 → 40 */
+    --text-h2-lh: 1.2;
+    --text-h3-size: clamp(var(--size-20), 1.162rem + 0.376vw, var(--size-24)); /* 20 → 24 */
+    --text-h3-lh: 1.35;
+    --text-h4-size: clamp(var(--size-18), 1.081rem + 0.188vw, var(--size-20)); /* 18 → 20 */
+    --text-h4-lh: 1.4;
+    --text-lead-size: clamp(var(--size-18), 1.081rem + 0.188vw, var(--size-20)); /* 18 → 20 */
+    --text-lead-lh: 1.6;
+    --text-body-size: var(--size-16);
+    --text-body-lh: 1.625;
+    --text-small-size: var(--size-14);
+    --text-small-lh: 1.57;
+    --text-eyebrow-size: var(--size-13);
+    --text-eyebrow-lh: 1.54;
+    --text-button-md-size: var(--size-16);
+    --text-button-lg-size: var(--size-17);
+    --text-stat-size: var(--text-display-size);
+
+    /* ---- Typography: tracking & case ------------------------------------- */
+    --tracking-display: -0.02em;
+    --tracking-tight: -0.015em;
+    --tracking-snug: -0.01em;
+    --tracking-normal: 0;
+    --tracking-eyebrow: 0.08em;
+    --eyebrow-transform: uppercase;
+    --lh-adjust: 0; /* added to line-heights; Arabic raises it */
+
+    /* ---- Spacing --------------------------------------------------------- */
+    /* 4-pt spacing scale: the only spacing values components may use. */
+    --space-1: var(--spacing-4);
+    --space-2: var(--spacing-8);
+    --space-3: var(--spacing-12);
+    --space-4: var(--spacing-16);
+    --space-5: var(--spacing-24);
+    --space-6: var(--spacing-32);
+    --space-7: var(--spacing-40);
+    --space-8: var(--spacing-48);
+    --space-9: var(--spacing-64);
+    --space-10: var(--spacing-80);
+    --space-11: var(--spacing-96);
+    --space-12: var(--spacing-128);
+    --gap-2xs: var(--space-1);
+    --gap-xs: var(--space-2);
+    --gap-sm: var(--space-3);
+    --gap-md: var(--space-4);
+    --gap-lg: var(--space-5);
+    --gap-xl: var(--space-6);
+    --gap-2xl: var(--space-8);
+    --gap-3xl: var(--space-9);
+    --section-pad-block: clamp(var(--space-9), 3.296rem + 3.005vw, var(--space-11)); /* 64 → 96 */
+    --section-header-gap: clamp(var(--space-6), 1.648rem + 1.502vw, var(--space-8)); /* 32 → 48 */
+    --gutter: var(--space-4);
+    --page-pad-inline: 1.25rem; /* 20 */
+
+    /* ---- Layout ---------------------------------------------------------- */
+    --container-max: 77.5rem; /* 1240 */
+    --container-narrow: 45rem; /* 720 */
+    --panel-max: 87.5rem; /* 1400 */
+    --panel-inset: var(--space-4);
+    --measure: 65ch;
+    --measure-heading: 28ch;
+    --measure-display: 22ch;
+    --header-height: var(--space-9); /* 64, 80 from lg */
+    --header-height-scrolled: var(--space-9);
+    --tap-target: 2.75rem; /* 44 */
+    --grid-min-card: 17.5rem; /* 280 */
+    --hero-min-h: min(calc(100svh - var(--header-height) - var(--space-4)), 47.5rem); /* ≤ 760 */
+    --hero-min-h-floor: 40rem; /* 640 */
+    --drawer-width: min(24rem, 100%);
+
+    /* ---- Component sizing ------------------------------------------------ */
+    --control-h-md: var(--space-8); /* 48 */
+    --control-h-lg: 3.5rem; /* 56 */
+    --control-h-input: 3.25rem; /* 52 */
+    --control-pad-inline-md: var(--space-5);
+    --control-pad-inline-lg: 1.75rem; /* 28 */
+    --textarea-min-h: 7rem; /* 112 */
+    --icon-sm: var(--space-4); /* 16 */
+    --icon-md: var(--size-20); /* 20 */
+    --icon-lg: var(--space-5); /* 24 */
+    --icon-tile-size: var(--space-8); /* 48 */
+    --step-marker-size: var(--space-8); /* 48 */
+    --badge-pad-block: 0.375rem; /* 6 */
+    --badge-dot-size: 0.375rem; /* 6 */
+    --tab-min-h: 3.5rem; /* 56 */
+    --logo-sm: 7rem; /* 112 */
+    --logo-md: 8.25rem; /* 132 */
+    --logo-lg: 8.75rem; /* 140 */
+    --spinner-size: 1.125rem; /* 18 */
+    --chip-icon-size: var(--space-6); /* 32 */
+    --text-marker-size: var(--size-18);
+    --text-caption-size: var(--size-13);
+    --feature-icon-offset: 0.2em; /* aligns check icons with the first text line */
+    --select-icon-space: calc(var(--space-4) + var(--icon-md) + var(--space-2));
+    --scroll-fade: var(--space-5);
+
+    /* ---- Borders --------------------------------------------------------- */
+    --border-width: 1px;
+    --border-width-strong: 1.5px;
+    --border-width-indicator: 3px;
+    --border-width-accent: 2px;
+    --focus-ring-width: 3px;
+    --focus-ring-offset: 2px;
+    --focus-glow-width: 4px;
+
+    /* ---- Radius ---------------------------------------------------------- */
+    --radius-sm: var(--radius-8);
+    --radius-md: var(--radius-12);
+    --radius-tile: var(--radius-14);
+    --radius-lg: var(--radius-16);
+    --radius-xl: var(--radius-24);
+    --radius-2xl: var(--radius-32);
+    --radius-full: var(--radius-999);
+    --radius-panel: var(--radius-2xl);
+
+    /* ---- Shadows (green-tinted) ------------------------------------------ */
+    --shadow-sm: 0 1px 2px var(--shadow-ink-a06);
+    --shadow-md: 0 0.5rem 1.5rem -0.5rem var(--shadow-ink-a14);
+    --shadow-lg: 0 1.5rem 3rem -1rem var(--shadow-ink-a22);
+    --shadow-focus: 0 0 0 var(--focus-glow-width) var(--color-focus-glow);
+    --shadow-focus-error: 0 0 0 var(--focus-glow-width) var(--red-200);
+    --drop-shadow-lg: drop-shadow(0 1.25rem 1.25rem var(--shadow-ink-a22));
+
+    /* ---- Effects --------------------------------------------------------- */
+    --panel-glow-x: 85%; /* mirrored to 15% in RTL (locale.css) */
+    --gradient-panel: radial-gradient(60% 80% at var(--panel-glow-x) 0%, var(--green-500-a35), transparent 70%);
+    --header-blur: 12px;
+
+    /* ---- Motion ---------------------------------------------------------- */
+    --duration-fast: var(--ms-150);
+    --duration-tab: var(--ms-200);
+    --duration-base: var(--ms-250);
+    --duration-slow: var(--ms-400);
+    --duration-draw: var(--ms-600);
+    --duration-spin: var(--ms-800);
+    --ease-out: var(--ease-out-quint);
+    --ease-in-out: var(--ease-in-out-sine);
+    --transition-colors:
+      color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+    --transition-transform: transform var(--duration-base) var(--ease-out);
+    --nudge-distance: 4px;
+    --reveal-distance: var(--space-4);
+    --press-scale: 0.98;
+    --reveal-stagger: 60ms;
+    --duration-float: 6s; /* hero notification chips */
+    --duration-ripple: 4s; /* NFC ripple on the bracelet */
+    --duration-count: 1.2s; /* stat count-up */
+    --float-distance: 6px;
+    --ripple-scale: 1.6;
+    --ripple-opacity: 0.6;
+    --origin-inline-start: left; /* transform-origin on the reading-start side (mirrored in RTL) */
+
+    /* ---- Z-index --------------------------------------------------------- */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-drawer: 400;
+    --z-modal: 500;
+    --z-toast: 600;
+    --z-skip-link: 700;
+
+    /* ---- Direction (1 = LTR, -1 = RTL; set in locale.css) ---------------- */
+    --dir: 1;
+
+    /* ---- Icon masks (shapes only; colour comes from background-color) ---- */
+    --mask-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --mask-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
+  /* Responsive token values (mobile-first). */
+  @media (min-width: 768px) {
+    :root {
+      --gutter: var(--space-5);
+      --page-pad-inline: var(--space-6);
+      --hero-media-max: 26.25rem; /* 420 */
+      --hero-bracelet-size: 10rem; /* 160 */
+      --solutions-body-min-h: 20rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --page-pad-inline: var(--space-7);
+      --header-height: var(--space-10);
+      /* 560 max, but shrinks on short screens so the whole hero fits the viewport. */
+      --hero-media-max: min(35rem, calc(100svh - var(--header-height) - 9rem));
+      --solutions-body-min-h: 20rem;
+    }
+  }
+
+  /* ---- Dark context ------------------------------------------------------
+     Any element with .on-dark (and every .l-panel) re-maps the text, border,
+     link, icon and focus roles, so components placed inside adapt
+     automatically. Components with a different look on dark (e.g. buttons)
+     also offer an explicit --on-dark modifier. */
+  :where(.on-dark, .l-panel) {
+    --color-text: var(--color-text-inverse);
+    --color-text-secondary: var(--color-text-inverse-muted);
+    --color-text-muted: var(--color-text-inverse-muted);
+    --color-text-heading: var(--color-text-inverse);
+    --color-link: var(--color-text-inverse);
+    --color-link-hover: var(--color-text-inverse-muted);
+    --color-icon: var(--color-text-inverse);
+    --color-border: var(--color-border-inverse);
+    --color-divider: var(--color-border-inverse);
+    --color-surface-tint: var(--color-surface-on-inverse);
+    --color-hover-overlay: var(--color-hover-overlay-inverse);
+    --color-focus-ring: var(--color-focus-ring-inverse);
+    /* Re-declared here so it resolves with the element's own --panel-glow-x (RTL mirror). */
+    --gradient-panel: radial-gradient(60% 80% at var(--panel-glow-x) 0%, var(--green-500-a35), transparent 70%);
+    color: var(--color-text);
+  }
+}

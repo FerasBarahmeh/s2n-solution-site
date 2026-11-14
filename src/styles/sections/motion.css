@@ -1,0 +1,116 @@
+/* Motion layer (Sprint 09). Only transform / opacity are animated (no layout shift).
+   - Reveal on scroll: hidden start states apply only when JS added .reveal-ready to <html>,
+     which it does only if the user allows motion. Without JS everything is visible.
+   - Everything here is neutralised by prefers-reduced-motion (base/accessibility.css). */
+
+@layer sections {
+  /* ---- Reveal on scroll ------------------------------------------------- */
+  .reveal-ready [data-reveal]:not([data-reveal='group']),
+  .reveal-ready [data-reveal='group'] > * {
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      translate var(--duration-slow) var(--ease-out);
+  }
+
+  .reveal-ready [data-reveal]:not([data-reveal='group']):not(.is-visible),
+  .reveal-ready [data-reveal='group']:not(.is-visible) > * {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+
+  /* Stagger children of a group by 60 ms each. */
+  .reveal-ready [data-reveal='group'] > :nth-child(2) { transition-delay: calc(var(--reveal-stagger) * 1); }
+  .reveal-ready [data-reveal='group'] > :nth-child(3) { transition-delay: calc(var(--reveal-stagger) * 2); }
+  .reveal-ready [data-reveal='group'] > :nth-child(4) { transition-delay: calc(var(--reveal-stagger) * 3); }
+  .reveal-ready [data-reveal='group'] > :nth-child(5) { transition-delay: calc(var(--reveal-stagger) * 4); }
+  .reveal-ready [data-reveal='group'] > :nth-child(6) { transition-delay: calc(var(--reveal-stagger) * 5); }
+  .reveal-ready [data-reveal='group'] > :nth-child(n + 7) { transition-delay: calc(var(--reveal-stagger) * 6); }
+
+  /* ---- Steps: connectors draw in the reading direction (desktop) -------- */
+  @media (min-width: 1024px) {
+    .reveal-ready .steps[data-reveal] .step::after {
+      transform-origin: var(--origin-inline-start);
+      transition: scale var(--duration-draw) var(--ease-out);
+    }
+
+    .reveal-ready .steps[data-reveal]:not(.is-visible) .step::after {
+      scale: 0 1;
+    }
+
+    .reveal-ready .steps[data-reveal] .step:nth-child(2)::after { transition-delay: calc(var(--reveal-stagger) * 4); }
+    .reveal-ready .steps[data-reveal] .step:nth-child(3)::after { transition-delay: calc(var(--reveal-stagger) * 8); }
+  }
+
+  /* ---- Tab panels: short crossfade when a panel is shown ----------------- */
+  .is-enhanced .solutions__panel:not([hidden]) {
+    animation: panel-in var(--duration-tab) var(--ease-out);
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--space-2);
+    }
+  }
+
+  /* ---- Hero: floating notification chips --------------------------------- */
+  .hero__chip--1 {
+    animation: hero-float var(--duration-float) var(--ease-in-out) infinite;
+  }
+
+  .hero__chip--2 {
+    animation: hero-float var(--duration-float) var(--ease-in-out) infinite;
+    animation-delay: calc(var(--duration-float) / -2);
+  }
+
+  @keyframes hero-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: 0 calc(-1 * var(--float-distance));
+    }
+  }
+
+  /* ---- Hero: NFC "tap" ripple around the bracelet ---------------------------- */
+  .hero__bracelet::before,
+  .hero__bracelet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: var(--border-width-accent) solid var(--color-border-inverse-strong);
+    border-radius: 50%;
+    opacity: 0;
+    animation: hero-ripple var(--duration-ripple) var(--ease-out) infinite;
+  }
+
+  .hero__bracelet::after {
+    animation-delay: calc(var(--duration-ripple) / 2);
+  }
+
+  @keyframes hero-ripple {
+    0% {
+      scale: 1;
+      opacity: var(--ripple-opacity);
+    }
+
+    100% {
+      scale: var(--ripple-scale);
+      opacity: 0;
+    }
+  }
+}
+
+/* Printing never waits for scroll: show everything in its final state. */
+@media print {
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal] > *,
+  .reveal-ready .steps[data-reveal] .step::after {
+    opacity: 1 !important; /* check-allow: important — print must override the reveal start state */
+    translate: none !important; /* check-allow: important — print must override the reveal start state */
+    scale: none !important; /* check-allow: important — print must override the reveal start state */
+  }
+}

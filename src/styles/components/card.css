@@ -1,0 +1,86 @@
+/* Card — bordered content block.
+   Default: static (no hover lift). --interactive: the whole card is one link.
+   --elevated: shadow instead of border (form card). */
+
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      padding: var(--space-6);
+    }
+  }
+
+  .card__icon {
+    margin-block-end: var(--space-1);
+  }
+
+  .card__title {
+    font-size: var(--text-h4-size);
+    line-height: calc(var(--text-h4-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
+  }
+
+  .card__text {
+    color: var(--color-text-secondary);
+  }
+
+  .card__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--space-2);
+  }
+
+  /* ---- Interactive ------------------------------------------------------ */
+  .card--interactive {
+    text-decoration: none;
+    transition: var(--transition-colors), var(--transition-transform);
+  }
+
+  .card--interactive:hover,
+  .card--interactive:focus-visible {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ---- Elevated (white card on any surface, e.g. form on a dark panel) -- */
+  .card--elevated {
+    border-color: transparent;
+    background-color: var(--color-fixed-surface);
+    color: var(--color-fixed-text);
+    box-shadow: var(--shadow-md);
+
+    /* Restore light-surface roles if placed inside a dark panel. */
+    --color-text: var(--color-fixed-text);
+    --color-text-secondary: var(--color-fixed-text-muted);
+    --color-text-muted: var(--color-fixed-text-muted);
+    --color-text-heading: var(--color-fixed-heading);
+    --color-link: var(--color-primary);
+    --color-link-hover: var(--color-primary-hover);
+    --color-icon: var(--color-fixed-icon);
+    --color-border: var(--color-border-strong);
+    --color-surface-tint: var(--color-fixed-tint);
+    --color-hover-overlay: var(--color-fixed-hover);
+    --color-focus-ring: var(--color-accent);
+  }
+
+  @media (min-width: 768px) {
+    .card--elevated {
+      padding: var(--space-7);
+    }
+  }
+
+  /* Equal-height cards in a grid row. */
+  .card--fill {
+    block-size: 100%;
+  }
+}

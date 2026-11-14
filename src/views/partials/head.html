@@ -1,0 +1,27 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{t "meta.title"}}</title>
+  <meta name="description" content="{{t "meta.description"}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="en" href="{{alternates.en}}">
+  <link rel="alternate" hreflang="ar" href="{{alternates.ar}}">
+  <link rel="alternate" hreflang="x-default" href="{{alternates.en}}">
+  <meta name="theme-color" content="{{site.themeColor}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{t "meta.siteName"}}">
+  <meta property="og:title" content="{{t "meta.title"}}">
+  <meta property="og:description" content="{{t "meta.description"}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:locale" content="{{t "_meta.ogLocale"}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{t "meta.ogImageAlt"}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ogImage}}">
+  <script type="application/ld+json">{{{organizationJsonLd}}}</script>
+{{#each fontPreloads}}  <link rel="preload" href="{{@root.urls.fonts}}{{this}}" as="font" type="font/woff2" crossorigin>
+{{/each}}{{#if preloadImage}}  <link rel="preload" as="image" type="image/avif" imagesrcset="{{preloadImage.srcset}}" imagesizes="{{preloadImage.sizes}}" fetchpriority="high">
+{{/if}}  <link rel="stylesheet" href="{{urls.css}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="{{urls.js}}main.js"></script>

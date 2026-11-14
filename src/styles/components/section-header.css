@@ -1,0 +1,20 @@
+/* Section header — eyebrow (badge) → title → lead. Start-aligned.
+   On dark panels it adapts automatically through the dark context. */
+
+@layer components {
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    max-inline-size: var(--container-narrow);
+  }
+
+  .section-header__lead {
+    margin-block-start: var(--space-1); /* 12 + 4 = 16 between title and lead */
+    font-size: var(--text-lead-size);
+    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+  }
+}

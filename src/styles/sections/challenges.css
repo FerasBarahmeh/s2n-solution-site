@@ -1,0 +1,41 @@
+/* Challenges — card grid that adapts to the number of enabled cards.
+   1 column (mobile) → 2 (tablet) → 3 (desktop).
+   4 cards → 2 × 2 on desktop; 5 cards → 3 + 2 centred. Equal heights per row. */
+
+@layer sections {
+  .challenges__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .challenges__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .challenges__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .challenges__grid > * {
+      grid-column: auto / span 2;
+    }
+
+    .challenges__grid--4 > * {
+      grid-column: auto / span 3;
+    }
+
+    .challenges__grid--5 > :nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .challenges__grid--5 > :nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+  }
+}

@@ -1,0 +1,119 @@
+/* Proof (content-gated, Sprint 08): logo strip under the hero, results (stats +
+   testimonial) and FAQ. Each section only renders when B360 supplies verified content. */
+
+@layer sections {
+  /* ---- Logo strip ------------------------------------------------------- */
+  .proof-strip {
+    padding-block: var(--space-8);
+  }
+
+  .proof-strip__inner {
+    display: grid;
+    gap: var(--gap-lg);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .proof-strip__caption {
+    font-size: var(--text-small-size);
+    color: var(--color-text-muted);
+  }
+
+  .proof-strip__logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    inline-size: 100%;
+    justify-items: center;
+    align-items: center;
+    gap: var(--gap-xl) var(--gap-2xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .proof-strip__logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  .proof-strip__logo picture {
+    display: contents;
+  }
+
+  .proof-strip__img {
+    max-block-size: var(--space-7);
+    inline-size: auto;
+    filter: grayscale(1);
+    opacity: var(--opacity-disabled);
+    transition: filter var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+  }
+
+  .proof-strip__logo:hover .proof-strip__img {
+    filter: none;
+    opacity: 1;
+  }
+
+  /* ---- Results ---------------------------------------------------------- */
+  .results__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  @media (min-width: 1024px) {
+    .results__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* <dl> needs the label (dt) before the value (dd); show the value on top. */
+  .results__stats .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .results__stats dd {
+    margin: 0;
+  }
+
+  .results__quote {
+    margin-block-start: var(--section-header-gap);
+    gap: var(--gap-lg);
+  }
+
+  .results__quote-text {
+    font-size: var(--text-h3-size);
+    line-height: calc(var(--text-h3-lh) + var(--lh-adjust));
+    font-weight: var(--weight-medium);
+    color: var(--color-text-heading);
+    margin: 0;
+  }
+
+  .results__quote-author {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .results__quote-name {
+    font-weight: var(--weight-semibold);
+  }
+
+  /* ---- FAQ -------------------------------------------------------------- */
+  .faq__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+  }
+
+  .faq__character picture {
+    display: contents;
+  }
+
+  .faq__boy {
+    inline-size: var(--how-boy-width);
+    block-size: auto;
+  }
+}

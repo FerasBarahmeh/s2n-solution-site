@@ -1,0 +1,23 @@
+<section class="l-section l-section--alt results" id="results" aria-labelledby="results-title">
+  <div class="l-container">
+    <header class="section-header" data-reveal>
+      <span class="badge">{{t "proof.eyebrow"}}</span>
+      <h2 id="results-title">{{t "proof.title"}}</h2>
+    </header>
+
+{{#if proof.stats}}    <dl class="l-section__body results__stats" data-reveal="group">
+{{#each proof.stats}}      <div class="stat">
+        <dt class="stat__label">{{t this.labelKey}}</dt>
+        <dd class="stat__value" data-count-to="{{this.value}}">{{this.value}}</dd>
+      </div>
+{{/each}}    </dl>
+{{/if}}
+{{#if proof.testimonial}}    <figure class="card results__quote">
+      <blockquote class="results__quote-text"><p>{{t proof.testimonial.quoteKey}}</p></blockquote>
+      <figcaption class="results__quote-author">
+        <span class="results__quote-name">{{t proof.testimonial.nameKey}}</span>
+        <span class="text-secondary">{{t proof.testimonial.roleKey}}</span>
+      </figcaption>
+    </figure>
+{{/if}}  </div>
+</section>

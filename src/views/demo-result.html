@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+{{> partials/head}}
+  <meta name="robots" content="noindex">
+</head>
+<body id="top">
+  <a class="u-skip-link" href="#content">{{t "a11y.skip"}}</a>
+  {{> partials/header}}
+
+  <!-- Shown after a form submitted without JavaScript (server redirect). -->
+  <main id="content" tabindex="-1" class="l-section">
+    <div class="l-container l-stack l-stack--lg l-stack--start">
+{{#if resultSent}}      <span class="badge badge--dot">{{t "demo.eyebrow"}}</span>
+      <h1>{{t "result.sentTitle"}}</h1>
+      <p class="text-lead">{{t "result.sentText"}}</p>
+      <a class="btn btn--primary btn--lg" href="{{paths.home}}">{{t "result.back"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+{{else}}      <span class="badge badge--dot">{{t "demo.eyebrow"}}</span>
+      <h1>{{t "result.errorTitle"}}</h1>
+      <p class="text-lead">{{t "result.errorText"}}</p>
+      <a class="btn btn--primary btn--lg" href="{{paths.home}}#demo">{{t "result.backToForm"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+{{/if}}    </div>
+  </main>
+
+  {{> partials/footer}}
+  {{> partials/drawer}}
+</body>
+</html>

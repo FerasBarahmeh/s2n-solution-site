@@ -1,0 +1,4 @@
+{
+  "$comment": "Security & privacy cards (decision D7). Leave `items` empty until B360 confirms every statement in writing: the section then shows its minimal variant (heading, lead, privacy-policy link). Each item: { \"icon\": \"user-check|lock|shield-check|database\", \"titleKey\": \"security.items.<id>.title\", \"textKey\": \"security.items.<id>.text\" } with the texts added to both locale files.",
+  "items": []
+}

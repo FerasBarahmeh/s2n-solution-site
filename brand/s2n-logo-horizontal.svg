@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62" width="840" height="186" role="img" aria-label="S2N Solution">
+  <g fill="none" stroke="#0B1F3A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 6H18A12 12 0 0 0 18 30H22A12 12 0 0 1 22 54H8"/>
+    <path d="M53 19A13 13 0 0 1 79 19C79 36 64 46 53 54H81"/>
+    <path d="M100 54V6L128 54V6"/>
+  </g>
+  <circle cx="53" cy="19" r="6" fill="#2457E6"/>
+  <circle cx="81" cy="54" r="6" fill="#0E9AA7"/>
+  <text x="150" y="57" font-family="Sora, sans-serif" font-weight="600" font-size="24" fill="#0B1F3A" textLength="126" lengthAdjust="spacing">SOLUTION</text>
+</svg>

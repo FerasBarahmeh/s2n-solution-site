@@ -1,0 +1,85 @@
+/* .l-grid — 4 / 8 / 12 column grid (mobile / tablet / desktop).
+   Children span the full width until `lg`; span helpers apply from `lg`.
+   Column order follows the writing direction, so layouts mirror in RTL. */
+
+@layer layout {
+  .l-grid {
+    --grid-cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .l-grid > * {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .l-grid {
+      --grid-cols: 8;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .l-grid {
+      --grid-cols: 12;
+    }
+
+    .l-grid > .l-span-3 { grid-column: auto / span 3; }
+    .l-grid > .l-span-4 { grid-column: auto / span 4; }
+    .l-grid > .l-span-5 { grid-column: auto / span 5; }
+    .l-grid > .l-span-6 { grid-column: auto / span 6; }
+    .l-grid > .l-span-7 { grid-column: auto / span 7; }
+    .l-grid > .l-span-8 { grid-column: auto / span 8; }
+    .l-grid > .l-span-12 { grid-column: 1 / -1; }
+
+    /* Start positions (combine with a span): e.g. form in columns 7–12. */
+    .l-grid > .l-start-5 { grid-column-start: 5; }
+    .l-grid > .l-start-6 { grid-column-start: 6; }
+    .l-grid > .l-start-7 { grid-column-start: 7; }
+  }
+
+  /* Card grids: 1 → 2 (md) → 3 (lg) → 4 (lg, --cols-4) columns. */
+  .l-grid--cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  .l-grid--cards > * {
+    grid-column: auto;
+  }
+
+  @media (min-width: 768px) {
+    .l-grid--cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .l-grid--cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .l-grid--cards.l-grid--cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .l-grid--cards.l-grid--cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* Intrinsic grid: as many columns as fit, each at least --grid-min. */
+  .l-grid--auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, var(--grid-min-card)), 100%), 1fr));
+    gap: var(--gutter);
+  }
+
+  .l-grid--auto > * {
+    grid-column: auto;
+  }
+}

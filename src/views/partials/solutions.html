@@ -1,0 +1,40 @@
+<section class="l-section l-section--alt solutions" id="solutions" aria-labelledby="solutions-title">
+  <div class="l-container">
+    <header class="section-header" data-reveal>
+      <span class="badge">{{t "solutions.eyebrow"}}</span>
+      <h2 id="solutions-title">{{t "solutions.title"}}</h2>
+      <p class="section-header__lead">{{t "solutions.lead"}}</p>
+    </header>
+
+    <!-- Progressive enhancement: without JS the tab list stays hidden and every panel
+         is shown in order. src/js/tabs.js reveals the tabs and hides inactive panels. -->
+    <div data-reveal class="l-section__body solutions__layout" data-js="tabs" data-default-tab="{{defaultSolution}}">
+      <div class="tabs__list tabs__list--vertical solutions__tabs" role="tablist" aria-label="{{t "solutions.tabsLabel"}}" aria-orientation="vertical" hidden>
+{{#each solutions}}        <button class="tabs__tab" type="button" role="tab" id="tab-{{this.id}}" aria-controls="panel-{{this.id}}" aria-selected="false" tabindex="-1" data-tab="{{this.id}}">
+          {{icon this.icon class="tabs__icon"}}<span>{{t this.nameKey}}</span>
+        </button>
+{{/each}}      </div>
+
+      <div class="solutions__panels">
+{{#each solutions}}        <article class="tabs__panel solutions__panel" role="tabpanel" id="panel-{{this.id}}" aria-labelledby="tab-{{this.id}} panel-title-{{this.id}}" tabindex="0" data-panel="{{this.id}}">
+          <div class="media-stage solutions__stage">
+{{#if this.hasImage}}            {{picture this.assetId sizes="(min-width: 1024px) 640px, (min-width: 768px) 600px, 90vw" class="solutions__img"}}
+{{else}}            <div class="solutions__placeholder">
+              <span class="icon-tile solutions__placeholder-icon">{{icon this.icon}}</span>
+              <span class="text-small text-muted">{{t "solutions.placeholderLabel"}}</span>
+            </div>
+{{/if}}          </div>
+          <div class="solutions__body">
+            <span class="badge badge--plain solutions__audience">{{t this.audienceKey}}</span>
+            <h3 class="solutions__name" id="panel-title-{{this.id}}">{{t this.nameKey}}</h3>
+            <p class="solutions__description">{{t this.descriptionKey}}</p>
+{{#if this.bulletKeys}}            <ul class="feature-list" role="list">
+{{#each this.bulletKeys}}              <li class="feature-list__item">{{t this}}</li>
+{{/each}}            </ul>
+{{/if}}            <a class="link" href="#demo" data-product="{{this.id}}">{{t "solutions.demoLinkPrefix"}} {{t this.nameKey}}{{icon "arrow-right" dir class="link__icon"}}</a>
+          </div>
+        </article>
+{{/each}}      </div>
+    </div>
+  </div>
+</section>

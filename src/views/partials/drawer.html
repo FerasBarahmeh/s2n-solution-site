@@ -1,0 +1,22 @@
+<div class="drawer-overlay" data-js="drawer-overlay" hidden></div>
+<div class="drawer" id="site-drawer" role="dialog" aria-modal="true" aria-label="{{t "a11y.menu"}}" data-js="drawer" hidden>
+  <div class="drawer__header">
+    <span class="logo logo--sm">
+      <img src="{{asset "logo-color"}}" alt="{{t "assets.alt.logo"}}" width="842" height="216" loading="lazy">
+    </span>
+    <button class="icon-btn" type="button" data-js="drawer-close">
+      {{icon "x"}}<span class="u-visually-hidden">{{t "a11y.closeMenu"}}</span>
+    </button>
+  </div>
+
+  <nav class="nav nav--vertical" aria-label="{{t "a11y.mobileNav"}}">
+    <ul class="nav__list" role="list">
+{{#each nav}}      <li><a class="nav__link" href="{{anchorBase}}{{this.href}}" data-js-nav-link>{{t this.labelKey}}</a></li>
+{{/each}}    </ul>
+  </nav>
+
+  <div class="drawer__footer">
+    {{> partials/lang-switch}}
+    <a class="btn btn--primary btn--lg btn--block" href="{{anchorBase}}#demo">{{t "cta.bookDemo"}}</a>
+  </div>
+</div>

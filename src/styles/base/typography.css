@@ -1,0 +1,137 @@
+/* ==========================================================================
+   TYPOGRAPHY — element defaults + reusable text styles.
+   Text-style classes let the visual style differ from the heading level
+   (e.g. an <h3> that looks like .text-h4) without breaking document order.
+   Rule: never justify text — use start alignment (works in LTR and RTL).
+   ========================================================================== */
+
+@layer base {
+  body {
+    font-family: var(--font-text);
+    font-size: var(--text-body-size);
+    line-height: calc(var(--text-body-lh) + var(--lh-adjust));
+    font-weight: var(--weight-regular);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    text-align: start;
+  }
+
+  /* Elements that switch language mid-page (e.g. "العربية" in the
+     language switch) pick up that language's font. */
+  :where([lang]:not(html)) {
+    font-family: var(--font-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-text-heading);
+    text-wrap: balance;
+  }
+
+  h1,
+  .text-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display-size);
+    line-height: calc(var(--text-display-lh) + var(--lh-adjust));
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-display);
+    max-inline-size: var(--measure-display);
+  }
+
+  h2,
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2-size);
+    line-height: calc(var(--text-h2-lh) + var(--lh-adjust));
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-tight);
+    max-inline-size: var(--measure-heading);
+  }
+
+  h3,
+  .text-h3 {
+    font-family: var(--font-text);
+    font-size: var(--text-h3-size);
+    line-height: calc(var(--text-h3-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  h4,
+  .text-h4 {
+    font-family: var(--font-text);
+    font-size: var(--text-h4-size);
+    line-height: calc(var(--text-h4-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .text-lead {
+    font-size: var(--text-lead-size);
+    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+  }
+
+  .text-body {
+    font-size: var(--text-body-size);
+    line-height: calc(var(--text-body-lh) + var(--lh-adjust));
+  }
+
+  .text-small {
+    font-size: var(--text-small-size);
+    line-height: calc(var(--text-small-lh) + var(--lh-adjust));
+    font-weight: var(--weight-medium);
+  }
+
+  .text-eyebrow {
+    font-size: var(--text-eyebrow-size);
+    line-height: calc(var(--text-eyebrow-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: var(--eyebrow-transform);
+  }
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .text-numeric {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    transition: var(--transition-colors);
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  strong,
+  b {
+    font-weight: var(--weight-semibold);
+  }
+
+  /* Long-form text blocks (policy pages, FAQ answers). */
+  .prose > * + * {
+    margin-block-start: var(--gap-md);
+  }
+
+  .prose :where(ul, ol) {
+    padding-inline-start: var(--gap-lg);
+  }
+}

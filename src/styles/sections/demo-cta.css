@@ -1,0 +1,113 @@
+/* Final CTA + demo form — dark inset panel.
+   Desktop: intro (cols 1–5, kids illustration at the bottom) | form card (cols 7–12).
+   Tablet / mobile: intro then form; kids illustration hidden.
+   The form card is .card--elevated, so it keeps light colours inside the dark panel. */
+
+@layer sections {
+  .demo-cta {
+    margin-block: var(--space-9);
+  }
+
+  .demo-cta__grid {
+    row-gap: var(--gap-2xl);
+  }
+
+  @media (min-width: 1024px) {
+    .demo-cta__grid {
+      align-items: stretch;
+    }
+  }
+
+  /* ---- Intro column ----------------------------------------------------- */
+  .demo-cta__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+  }
+
+  .demo-cta__contact-title {
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
+  }
+
+  .demo-cta__contact-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    list-style: none;
+  }
+
+  .demo-cta__contact-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    min-block-size: var(--tap-target);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .demo-cta__contact-list a:hover {
+    text-decoration: underline;
+  }
+
+  .demo-cta__kids {
+    margin-block-start: auto;
+  }
+
+  .demo-cta__kids picture {
+    display: contents;
+  }
+
+  .demo-cta__kids-img {
+    inline-size: var(--demo-kids-width);
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* ---- Form card -------------------------------------------------------- */
+  .demo-form {
+    gap: var(--gap-lg);
+  }
+
+  .demo-form__title {
+    font-size: var(--text-h3-size);
+    line-height: calc(var(--text-h3-lh) + var(--lh-adjust));
+    color: var(--color-text-heading);
+  }
+
+  .demo-form__summary-list {
+    margin-block-start: var(--space-1);
+    padding-inline-start: var(--gap-lg);
+  }
+
+  .demo-form__summary-list a {
+    color: var(--color-error);
+  }
+
+  /* Spam trap: present in the form, invisible to people and assistive tech. */
+  .demo-form__trap {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .demo-form__success {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-md);
+    padding-block: var(--space-6);
+    text-align: center;
+  }
+
+  .demo-form__success picture {
+    display: contents;
+  }
+
+  .demo-form__success-img {
+    inline-size: var(--demo-success-img);
+    block-size: auto;
+  }
+}

@@ -1,0 +1,62 @@
+/* S2N Solution design tokens v1.0 */
+:root {
+  /* Brand */
+  --s2n-navy: #0B1F3A;
+  --s2n-blue: #2457E6;
+  --s2n-teal: #0E9AA7;
+  --s2n-cyan: #1CC8DB;
+  --s2n-sky: #6D93FF;
+  --s2n-teal-ink: #0B7F86;
+
+  /* Neutrals */
+  --s2n-white: #FFFFFF;
+  --s2n-mist: #F3F6FB;
+  --s2n-cloud: #E8EEF7;
+  --s2n-line: #D5DDEA;
+  --s2n-muted: #5F6F86;
+  --s2n-slate: #44546A;
+  --s2n-ink: #0B1F3A;
+
+  /* Dark surfaces */
+  --s2n-dark-surface: #0B1F3A;
+  --s2n-dark-raised: #12294A;
+  --s2n-dark-border: #1F3B66;
+  --s2n-dark-text: #EAF0FA;
+  --s2n-dark-text-dim: #A9B8D0;
+
+  /* States */
+  --s2n-success: #12805C;
+  --s2n-warning: #B25E09;
+  --s2n-error: #C42B3A;
+  --s2n-info: #2457E6;
+  --s2n-focus: #2457E6;
+  --s2n-hover: #1B46C2;
+
+  /* Gradient: decorative fields only, always with a flat fallback */
+  --s2n-gradient-journey: linear-gradient(90deg, #0B1F3A 0%, #2457E6 45%, #0E9AA7 80%, #1CC8DB 100%);
+
+  /* Type */
+  --s2n-font-display: "Sora", sans-serif;
+  --s2n-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --s2n-font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --s2n-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Shape and depth */
+  --s2n-radius-sm: 4px;
+  --s2n-radius-md: 8px;
+  --s2n-radius-control: 10px;
+  --s2n-radius-lg: 16px;
+  --s2n-radius-xl: 24px;
+  --s2n-shadow-raised: 0 8px 24px rgba(11, 31, 58, 0.12);
+
+  /* Spacing (8px base) */
+  --s2n-space-1: 4px;
+  --s2n-space-2: 8px;
+  --s2n-space-3: 12px;
+  --s2n-space-4: 16px;
+  --s2n-space-5: 24px;
+  --s2n-space-6: 32px;
+  --s2n-space-7: 48px;
+  --s2n-space-8: 64px;
+  --s2n-space-9: 96px;
+}

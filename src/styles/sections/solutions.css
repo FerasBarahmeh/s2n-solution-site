@@ -1,0 +1,97 @@
+/* Solutions — tabbed product showcase.
+   Desktop (≥ 1024): vertical tab list (4 cols) | panel (8 cols).
+   Smaller: horizontal scrolling chips (sticky under the header) above the panel.
+   Without JS (.is-enhanced absent): no tab list, every panel shown in order.
+   Each panel = fixed-ratio image stage + text body with a minimum height, so
+   switching tabs does not make the page below jump. */
+
+@layer sections {
+  .solutions__layout {
+    display: grid;
+    gap: var(--gap-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .solutions__layout.is-enhanced {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: start;
+      gap: var(--gap-2xl);
+    }
+  }
+
+  /* ---- Tab list ---------------------------------------------------------- */
+  .solutions__tabs.tabs__list--scroll {
+    position: sticky;
+    inset-block-start: var(--header-height-scrolled);
+    z-index: var(--z-raised);
+    margin-inline: calc(-1 * var(--page-pad-inline));
+    padding-block: var(--space-2);
+    background-color: var(--color-surface-alt);
+  }
+
+  /* ---- Panels ------------------------------------------------------------ */
+  .solutions__panels {
+    display: grid;
+    gap: var(--gap-3xl);
+  }
+
+  .solutions__panel {
+    display: grid;
+    gap: var(--gap-xl);
+    align-content: start;
+  }
+
+  .solutions__panel:focus-visible {
+    outline-offset: var(--space-2);
+  }
+
+  .solutions__stage {
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-surface);
+  }
+
+  @media (min-width: 768px) {
+    .solutions__stage {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .solutions__placeholder {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-sm);
+    text-align: center;
+  }
+
+  .solutions__placeholder-icon {
+    inline-size: var(--step-marker-size);
+    block-size: var(--step-marker-size);
+  }
+
+  .solutions__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+  }
+
+  /* Reserve room for the longest panel only when one panel is shown at a time. */
+  .is-enhanced .solutions__body {
+    min-block-size: var(--solutions-body-min-h);
+  }
+
+  .solutions__audience {
+    color: var(--color-text-heading);
+  }
+
+  .solutions__description {
+    font-size: var(--text-lead-size);
+    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+  }
+
+  .solutions__body .feature-list {
+    margin-block: var(--space-1);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$comment": "Main navigation. `requires` names a build flag that must be true for the item to show (hasFaq: the FAQ has items).",
+  "items": [
+    { "id": "solutions", "href": "#solutions", "labelKey": "nav.solutions" },
+    { "id": "how-it-works", "href": "#how-it-works", "labelKey": "nav.howItWorks" },
+    { "id": "security", "href": "#security", "labelKey": "nav.security" },
+    { "id": "faq", "href": "#faq", "labelKey": "nav.faq", "requires": "hasFaq" }
+  ]
+}
