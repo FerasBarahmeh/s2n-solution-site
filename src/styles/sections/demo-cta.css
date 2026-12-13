@@ -1,6 +1,6 @@
-/* Final CTA + demo form — dark inset panel.
-   Desktop: intro (cols 1–5, kids illustration at the bottom) | form card (cols 7–12).
-   Tablet / mobile: intro then form; kids illustration hidden.
+/* Start a project — dark inset panel.
+   Desktop: intro (cols 1–5) with the "what happens next" route | form card (cols 7–12).
+   Tablet / mobile: intro then form.
    The form card is .card--elevated, so it keeps light colours inside the dark panel. */
 
 @layer sections {
@@ -50,18 +50,46 @@
     text-decoration: underline;
   }
 
-  .demo-cta__kids {
-    margin-block-start: auto;
+  /* What happens next: three dots on a short route (Start → … → Next). */
+  .demo-cta__next {
+    display: grid;
+    gap: var(--gap-md);
+    padding: 0;
+    list-style: none;
   }
 
-  .demo-cta__kids picture {
-    display: contents;
+  .demo-cta__next li {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: var(--gap-sm);
+    color: var(--color-text-secondary);
   }
 
-  .demo-cta__kids-img {
-    inline-size: var(--demo-kids-width);
-    max-inline-size: 100%;
-    block-size: auto;
+  .demo-cta__next li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-block-end: calc(-1 * var(--gap-md));
+    inset-inline-start: calc((var(--demo-next-dot) - var(--border-width-accent)) / 2);
+    inline-size: var(--border-width-accent);
+    background-color: var(--color-border-inverse-strong);
+  }
+
+  .demo-cta__next-dot {
+    flex: none;
+    inline-size: var(--demo-next-dot);
+    block-size: var(--demo-next-dot);
+    border-radius: 50%;
+    background-color: var(--color-text-inverse-muted);
+  }
+
+  .demo-cta__next-dot--start {
+    background-color: var(--color-route-start);
+  }
+
+  .demo-cta__next-dot--next {
+    background-color: var(--color-route-next);
   }
 
   /* ---- Form card -------------------------------------------------------- */
@@ -102,12 +130,18 @@
     text-align: center;
   }
 
-  .demo-form__success picture {
-    display: contents;
+  .demo-form__success-mark {
+    display: grid;
+    place-items: center;
+    inline-size: var(--demo-success-mark);
+    block-size: var(--demo-success-mark);
+    border-radius: 50%;
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
   }
 
-  .demo-form__success-img {
-    inline-size: var(--demo-success-img);
-    block-size: auto;
+  .demo-form__success-mark .icon {
+    inline-size: 50%;
+    block-size: 50%;
   }
 }

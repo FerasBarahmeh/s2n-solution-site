@@ -1,0 +1,20 @@
+/* Route mark — the S2N symbol drawn inline (hero). Strokes and dots take their colour from
+   role tokens, so the mark adapts to light and dark (.on-dark / .l-panel) contexts.
+   The paths use pathLength="1", so the draw-in animation (motion.css) needs no measuring. */
+
+@layer components {
+  .route-mark__strokes {
+    fill: none;
+    stroke: var(--color-route-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .route-mark__dot--start {
+    fill: var(--color-route-start);
+  }
+
+  .route-mark__dot--next {
+    fill: var(--color-route-next);
+  }
+}

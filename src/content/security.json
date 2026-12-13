@@ -1,4 +1,9 @@
 {
-  "$comment": "Security & privacy cards (decision D7). Leave `items` empty until B360 confirms every statement in writing: the section then shows its minimal variant (heading, lead, privacy-policy link). Each item: { \"icon\": \"user-check|lock|shield-check|database\", \"titleKey\": \"security.items.<id>.title\", \"textKey\": \"security.items.<id>.text\" } with the texts added to both locale files.",
-  "items": []
+  "$comment": "Engineering principles: how S2N builds. Each item: { icon, titleKey, textKey } with texts in both locale files.",
+  "items": [
+    { "icon": "trending-up", "titleKey": "security.items.scalable.title", "textKey": "security.items.scalable.text" },
+    { "icon": "wrench", "titleKey": "security.items.maintainable.title", "textKey": "security.items.maintainable.text" },
+    { "icon": "circle-check", "titleKey": "security.items.practical.title", "textKey": "security.items.practical.text" },
+    { "icon": "shield-check", "titleKey": "security.items.secure.title", "textKey": "security.items.secure.text" }
+  ]
 }

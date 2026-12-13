@@ -1,24 +1,24 @@
-// Sends a validated demo request to the B360 team by e-mail.
+// Sends a validated project request to the S2N team by e-mail.
 
 import { config, mailConfigured } from '../config.js';
 import { sendMail } from './smtp.js';
 
-const ROLE_LABELS = { owner: 'Owner', principal: 'Principal', administrator: 'Administrator', it: 'IT', teacher: 'Teacher', other: 'Other' };
-const STUDENT_LABELS = { 'under-250': 'Under 250', '250-500': '250–500', '500-1000': '500–1,000', 'over-1000': 'Over 1,000' };
+const ROLE_LABELS = { founder: 'Founder / owner', manager: 'Manager', it: 'IT / engineering', product: 'Product', operations: 'Operations', other: 'Other' };
+const STAGE_LABELS = { idea: 'Just an idea', requirements: 'Requirements ready', replace: 'Replacing an existing system', extend: 'Extending an existing system' };
 
 export const isConfigured = mailConfigured;
 
 /** Plain-text e-mail body (English labels; the request language is included). */
 export function formatDemoEmail(data, { id }) {
   const lines = [
-    'New demo request from the B360 website',
+    'New project request from the S2N Solution website',
     '',
     `Name:            ${data.name}`,
-    `School:          ${data.school}`,
+    `Company:         ${data.company}`,
     `Role:            ${ROLE_LABELS[data.role] ?? data.role}`,
     `Phone:           ${data.phone}`,
     `Email:           ${data.email}`,
-    `Students:        ${STUDENT_LABELS[data.students] ?? '—'}`,
+    `Starting point:  ${STAGE_LABELS[data.stage] ?? '—'}`,
     `Interested in:   ${data.interests.length ? data.interests.join(', ') : '—'}`,
     `Page language:   ${data.lang === 'ar' ? 'Arabic' : 'English'}`,
     '',
@@ -30,7 +30,7 @@ export function formatDemoEmail(data, { id }) {
     '',
     'Reply to this e-mail to answer the requester directly.',
   ];
-  return { subject: `Demo request — ${data.school}`, text: lines.join('\n') };
+  return { subject: `Project request — ${data.company}`, text: lines.join('\n') };
 }
 
 /** Deliver one request. Throws on failure (caller logs the reference id). */

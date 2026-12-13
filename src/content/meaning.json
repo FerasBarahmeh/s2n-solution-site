@@ -1,0 +1,9 @@
+{
+  "$comment": "What S2N means: the three parts of the name, in order. glyph is the letter shown large; tone picks the colour of its route dot (start = Blue, between = journey gradient, next = Teal). stages are the parts of the 2.",
+  "parts": [
+    { "id": "start", "glyph": "S", "tone": "start", "icon": "lightbulb", "titleKey": "meaning.parts.start.title", "labelKey": "meaning.parts.start.label", "textKey": "meaning.parts.start.text" },
+    { "id": "between", "glyph": "2", "tone": "between", "icon": "workflow", "titleKey": "meaning.parts.between.title", "labelKey": "meaning.parts.between.label", "textKey": "meaning.parts.between.text" },
+    { "id": "next", "glyph": "N", "tone": "next", "icon": "rocket", "titleKey": "meaning.parts.next.title", "labelKey": "meaning.parts.next.label", "textKey": "meaning.parts.next.text" }
+  ],
+  "stages": ["meaning.stages.analysis", "meaning.stages.architecture", "meaning.stages.development", "meaning.stages.testing", "meaning.stages.deployment"]
+}

@@ -7,7 +7,7 @@
         <p class="section-header__lead">{{t "demo.lead"}}</p>
       </header>
 
-      <div class="demo-cta__contact">
+{{#if hasContact}}      <div class="demo-cta__contact">
         <p class="demo-cta__contact-title">{{t "demo.contactTitle"}}</p>
         <ul class="demo-cta__contact-list" role="list">
 {{#if site.email}}          <li><a href="mailto:{{site.email}}">{{icon "mail" size="md"}}<span class="u-ltr">{{site.email}}</span></a></li>
@@ -15,10 +15,13 @@
 {{/if}}{{#if site.whatsapp}}          <li><a href="https://wa.me/{{site.whatsapp}}" rel="noopener" target="_blank">{{icon "message-square" size="md"}}{{t "footer.whatsapp"}}</a></li>
 {{/if}}        </ul>
       </div>
-
-      <div class="demo-cta__kids u-hide-below-lg">
-        {{picture "cta-kids" sizes="420px" media="(min-width: 1024px)" class="demo-cta__kids-img"}}
-      </div>
+{{/if}}
+      <!-- Route summary: what happens after the form is sent. -->
+      <ol class="demo-cta__next" role="list">
+        <li><span class="demo-cta__next-dot demo-cta__next-dot--start" aria-hidden="true"></span>{{t "demo.next1"}}</li>
+        <li><span class="demo-cta__next-dot" aria-hidden="true"></span>{{t "demo.next2"}}</li>
+        <li><span class="demo-cta__next-dot demo-cta__next-dot--next" aria-hidden="true"></span>{{t "demo.next3"}}</li>
+      </ol>
     </div>
 
     <div class="l-span-6 l-start-7">
@@ -36,7 +39,7 @@
 
         <div class="alert alert--error" role="alert" data-js="form-failure" hidden>
           {{icon "circle-alert" class="alert__icon"}}
-          <p data-js="form-failure-text">{{t "form.failure"}} <a href="mailto:{{site.email}}" class="u-ltr">{{site.email}}</a></p>
+          <p data-js="form-failure-text">{{t "form.failure"}}{{#if site.email}} <a href="mailto:{{site.email}}" class="u-ltr">{{site.email}}</a>{{/if}}</p>
         </div>
 
         <form class="form" action="/api/demo" method="post" novalidate aria-labelledby="demo-form-title">
@@ -49,9 +52,9 @@
               <p class="field__error" id="demo-name-error" hidden></p>
             </div>
             <div class="field">
-              <label class="field__label" for="demo-school">{{t "form.school"}}<span class="field__required" aria-hidden="true">*</span></label>
-              <input class="field__control" id="demo-school" name="school" type="text" autocomplete="organization" maxlength="150" required aria-required="true" aria-describedby="demo-school-error">
-              <p class="field__error" id="demo-school-error" hidden></p>
+              <label class="field__label" for="demo-company">{{t "form.company"}}<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__control" id="demo-company" name="company" type="text" autocomplete="organization" maxlength="150" required aria-required="true" aria-describedby="demo-company-error">
+              <p class="field__error" id="demo-company-error" hidden></p>
             </div>
           </div>
 
@@ -60,11 +63,11 @@
             <span class="field__select">
               <select class="field__control" id="demo-role" name="role" required aria-required="true" aria-describedby="demo-role-error">
                 <option value="">{{t "form.choose"}}</option>
-                <option value="owner">{{t "form.roles.owner"}}</option>
-                <option value="principal">{{t "form.roles.principal"}}</option>
-                <option value="administrator">{{t "form.roles.administrator"}}</option>
+                <option value="founder">{{t "form.roles.founder"}}</option>
+                <option value="manager">{{t "form.roles.manager"}}</option>
                 <option value="it">{{t "form.roles.it"}}</option>
-                <option value="teacher">{{t "form.roles.teacher"}}</option>
+                <option value="product">{{t "form.roles.product"}}</option>
+                <option value="operations">{{t "form.roles.operations"}}</option>
                 <option value="other">{{t "form.roles.other"}}</option>
               </select>
             </span>
@@ -85,17 +88,17 @@
           </div>
 
           <div class="field">
-            <label class="field__label" for="demo-students">{{t "form.students"}}</label>
+            <label class="field__label" for="demo-stage">{{t "form.stage"}}</label>
             <span class="field__select">
-              <select class="field__control" id="demo-students" name="students" aria-describedby="demo-students-error">
+              <select class="field__control" id="demo-stage" name="stage" aria-describedby="demo-stage-error">
                 <option value="">{{t "form.choose"}}</option>
-                <option value="under-250">{{t "form.studentsOptions.under-250"}}</option>
-                <option value="250-500">{{t "form.studentsOptions.250-500"}}</option>
-                <option value="500-1000">{{t "form.studentsOptions.500-1000"}}</option>
-                <option value="over-1000">{{t "form.studentsOptions.over-1000"}}</option>
+                <option value="idea">{{t "form.stageOptions.idea"}}</option>
+                <option value="requirements">{{t "form.stageOptions.requirements"}}</option>
+                <option value="replace">{{t "form.stageOptions.replace"}}</option>
+                <option value="extend">{{t "form.stageOptions.extend"}}</option>
               </select>
             </span>
-            <p class="field__error" id="demo-students-error" hidden></p>
+            <p class="field__error" id="demo-stage-error" hidden></p>
           </div>
 
           <fieldset class="field">
@@ -127,7 +130,7 @@
         <!-- Success state, inserted by demo-form.js (a <template> is inert: its image is not downloaded until used). -->
         <template data-js="form-success-template">
           <div class="demo-form__success">
-            {{picture "form-success" sizes="240px" class="demo-form__success-img"}}
+            <span class="demo-form__success-mark" aria-hidden="true">{{icon "circle-check"}}</span>
             <h3 class="demo-form__title" tabindex="-1" data-js="form-success-title">{{t "form.successTitle"}}</h3>
             <p class="text-secondary">{{t "form.successText"}}</p>
           </div>

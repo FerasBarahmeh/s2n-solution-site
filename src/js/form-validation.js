@@ -1,9 +1,9 @@
-// Demo-request validation — pure functions shared by the browser (demo-form.js)
+// Project-request validation — pure functions shared by the browser (demo-form.js)
 // and the Node server (server/routes/demo.js). Returns translation keys, never text.
 
-export const ROLES = ['owner', 'principal', 'administrator', 'it', 'teacher', 'other'];
-export const STUDENT_RANGES = ['under-250', '250-500', '500-1000', 'over-1000'];
-export const LIMITS = { name: 100, school: 150, phone: 20, email: 254, message: 2000, interests: 10 };
+export const ROLES = ['founder', 'manager', 'it', 'product', 'operations', 'other'];
+export const STAGES = ['idea', 'requirements', 'replace', 'extend'];
+export const LIMITS = { name: 100, company: 150, phone: 20, email: 254, message: 2000, interests: 10 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS = /^\+?[0-9\s().-]+$/;
@@ -20,11 +20,11 @@ export function validateDemoRequest(input = {}) {
   const errors = {};
   const data = {
     name: clean(input.name),
-    school: clean(input.school),
+    company: clean(input.company),
     role: clean(input.role),
     phone: clean(input.phone),
     email: clean(input.email).toLowerCase(),
-    students: clean(input.students),
+    stage: clean(input.stage),
     interests: (Array.isArray(input.interests) ? input.interests : input.interests ? [input.interests] : [])
       .map(clean)
       .filter(Boolean),
@@ -38,8 +38,8 @@ export function validateDemoRequest(input = {}) {
   if (!data.name) errors.name = 'nameRequired';
   else if (data.name.length < 2 || data.name.length > LIMITS.name) errors.name = 'nameLength';
 
-  if (!data.school) errors.school = 'schoolRequired';
-  else if (data.school.length < 2 || data.school.length > LIMITS.school) errors.school = 'schoolLength';
+  if (!data.company) errors.company = 'companyRequired';
+  else if (data.company.length < 2 || data.company.length > LIMITS.company) errors.company = 'companyLength';
 
   if (!data.role) errors.role = 'roleRequired';
   else if (!ROLES.includes(data.role)) errors.role = 'invalidChoice';
@@ -53,7 +53,7 @@ export function validateDemoRequest(input = {}) {
   if (!data.email) errors.email = 'emailRequired';
   else if (data.email.length > LIMITS.email || !EMAIL.test(data.email)) errors.email = 'emailInvalid';
 
-  if (data.students && !STUDENT_RANGES.includes(data.students)) errors.students = 'invalidChoice';
+  if (data.stage && !STAGES.includes(data.stage)) errors.stage = 'invalidChoice';
 
   if (data.interests.length > LIMITS.interests || data.interests.some((id) => !/^[a-z0-9-]{1,30}$/.test(id))) {
     errors.interests = 'invalidChoice';

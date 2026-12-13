@@ -1,9 +1,11 @@
 {
-  "$comment": "How it works steps, in order. Order follows the implementation plan §3.7 (requirements before the tailored plan).",
+  "$comment": "The delivery route, in order: the 2 in S2N. icon is shown in the step marker.",
   "items": [
-    { "id": "tell", "titleKey": "how.steps.tell.title", "textKey": "how.steps.tell.text" },
-    { "id": "define", "titleKey": "how.steps.define.title", "textKey": "how.steps.define.text" },
-    { "id": "plan", "titleKey": "how.steps.plan.title", "textKey": "how.steps.plan.text" },
-    { "id": "launch", "titleKey": "how.steps.launch.title", "textKey": "how.steps.launch.text" }
+    { "id": "discover", "icon": "search", "titleKey": "how.steps.discover.title", "textKey": "how.steps.discover.text" },
+    { "id": "analyse", "icon": "file-text", "titleKey": "how.steps.analyse.title", "textKey": "how.steps.analyse.text" },
+    { "id": "architect", "icon": "layers", "titleKey": "how.steps.architect.title", "textKey": "how.steps.architect.text" },
+    { "id": "develop", "icon": "code", "titleKey": "how.steps.develop.title", "textKey": "how.steps.develop.text" },
+    { "id": "test", "icon": "flask", "titleKey": "how.steps.test.title", "textKey": "how.steps.test.text" },
+    { "id": "deploy", "icon": "rocket", "titleKey": "how.steps.deploy.title", "textKey": "how.steps.deploy.text" }
   ]
 }

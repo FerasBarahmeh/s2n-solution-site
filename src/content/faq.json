@@ -1,4 +1,9 @@
 {
-  "$comment": "FAQ (optional O2). Add answers approved by B360 only. Each item: { \"id\": \"start-small\", \"questionKey\": \"faq.items.<id>.q\", \"answerKey\": \"faq.items.<id>.a\" } with texts in both locale files. When items is empty the FAQ section, its nav link and its JSON-LD are all omitted.",
-  "items": []
+  "$comment": "FAQ. Each item: { id, questionKey, answerKey } with texts in both locale files. Empty items hides the section, its nav link and its JSON-LD.",
+  "items": [
+    { "id": "name", "questionKey": "faq.items.name.q", "answerKey": "faq.items.name.a" },
+    { "id": "idea", "questionKey": "faq.items.idea.q", "answerKey": "faq.items.idea.a" },
+    { "id": "existing", "questionKey": "faq.items.existing.q", "answerKey": "faq.items.existing.a" },
+    { "id": "after", "questionKey": "faq.items.after.q", "answerKey": "faq.items.after.a" }
+  ]
 }

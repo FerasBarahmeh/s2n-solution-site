@@ -1,7 +1,7 @@
-/* How it works — dark inset panel, 4 steps, CTA row.
-   Steps: timeline (< md) → 2 × 2 (md) → one row with connectors (≥ lg); see components/content.css.
-   Desktop: the thumbs-up character sits at the inline-end of the header row and rises
-   above the panel's top edge. It is in normal flow, so the steps always start below it. */
+/* Process — dark inset panel: the 2 in S2N as six steps, then the CTA row.
+   Steps: timeline (< md) → 2 columns (md) → 3 (lg) → one row of six with connectors (xl);
+   base step styles live in components/content.css.
+   The header row ends with an S → N track drawn in the route colours. */
 
 @layer sections {
   .how {
@@ -15,24 +15,100 @@
     gap: var(--gap-lg);
   }
 
+  /* ---- S ──── N track ---------------------------------------------------- */
+  .how__ends {
+    display: none;
+  }
+
   @media (min-width: 1024px) {
     .how__top {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) minmax(var(--how-track-min), var(--how-track-max));
     }
 
-    /* Pull the character up through the panel padding and past the top edge. */
-    .how__character {
-      margin-block-start: calc(-1 * (var(--section-pad-block) + var(--how-boy-rise)));
+    .how__ends {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-sm);
+      margin-block-end: var(--space-2);
     }
   }
 
-  .how__character picture {
-    display: contents;
+  .how__end {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--how-end-size);
+    block-size: var(--how-end-size);
+    border: var(--border-width-accent) solid var(--color-route-start);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: var(--text-h4-size);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
   }
 
-  .how__boy {
-    inline-size: var(--how-boy-width);
-    block-size: auto;
+  .how__end--next {
+    border-color: var(--color-route-next);
+  }
+
+  .how__track {
+    flex: 1;
+    block-size: var(--border-width-indicator);
+    border-radius: var(--radius-full);
+    background-color: var(--color-route-start);
+    background-image: linear-gradient(to right, var(--color-route-start), var(--color-route-next));
+  }
+
+  [dir='rtl'] .how__track {
+    background-image: linear-gradient(to left, var(--color-route-start), var(--color-route-next));
+  }
+
+  /* ---- Six steps ----------------------------------------------------------- */
+  .how .step__marker {
+    grid-row: span 3;
+    color: var(--color-fixed-icon);
+  }
+
+  .how .step:last-child .step__marker {
+    background-color: var(--color-route-next);
+    color: var(--color-on-primary);
+  }
+
+  .step__num {
+    font-size: var(--text-caption-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: var(--eyebrow-transform);
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .how .step__marker {
+      grid-row: auto;
+    }
+  }
+
+  /* lg: 3 columns, no connectors (rows wrap). */
+  @media (min-width: 1024px) {
+    .steps--6 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--gap-2xl);
+    }
+
+    .steps--6 .step:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  /* xl: the whole route in one row, connectors on. */
+  @media (min-width: 1280px) {
+    .steps--6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .steps--6 .step:not(:last-child)::after {
+      display: block;
+    }
   }
 
   .how__cta {

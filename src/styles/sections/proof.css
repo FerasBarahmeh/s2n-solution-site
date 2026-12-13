@@ -1,5 +1,5 @@
 /* Proof (content-gated, Sprint 08): logo strip under the hero, results (stats +
-   testimonial) and FAQ. Each section only renders when B360 supplies verified content. */
+   testimonial) and FAQ. Each section only renders when S2N supplies verified content. */
 
 @layer sections {
   /* ---- Logo strip ------------------------------------------------------- */
@@ -108,12 +108,4 @@
     gap: var(--gap-xl);
   }
 
-  .faq__character picture {
-    display: contents;
-  }
-
-  .faq__boy {
-    inline-size: var(--how-boy-width);
-    block-size: auto;
-  }
 }

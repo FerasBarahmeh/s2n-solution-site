@@ -1,0 +1,222 @@
+/* What S2N means — S · 2 · N on one route.
+   Mobile / tablet: the three parts stack, joined by a vertical track through their dots.
+   Desktop (lg): three columns joined by a horizontal track running through the dots.
+   The track goes from the Start colour (Blue) to the Next colour (Teal). */
+
+@layer sections {
+  .meaning__route {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-2xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .meaning__part {
+    position: relative;
+    display: grid;
+    gap: var(--gap-xs);
+    align-content: start;
+    padding-inline-start: calc(var(--meaning-dot-size) + var(--gap-lg));
+  }
+
+  /* Vertical track (mobile): from this part's dot down to the next one. */
+  .meaning__part:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-block-end: calc(-1 * var(--gap-2xl) - var(--space-4));
+    inset-inline-start: calc((var(--meaning-dot-size) - var(--meaning-track-width)) / 2);
+    inline-size: var(--meaning-track-width);
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    background-image: linear-gradient(to bottom, var(--color-route-start), var(--color-route-next));
+  }
+
+  .meaning__head {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+  }
+
+  .meaning__glyph {
+    font-family: var(--font-display);
+    font-size: var(--meaning-glyph-size);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text-heading);
+  }
+
+  /* The 2 carries the journey gradient (flat Blue where background-clip: text is unsupported). */
+  .meaning__part--between .meaning__glyph {
+    color: var(--color-primary);
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .meaning__part--between .meaning__glyph {
+      background-image: var(--gradient-journey);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  .meaning__dot {
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-inline-start: 0;
+    z-index: var(--z-raised);
+    inline-size: var(--meaning-dot-size);
+    block-size: var(--meaning-dot-size);
+    border-radius: 50%;
+    background-color: var(--color-route-start);
+    box-shadow: 0 0 0 var(--focus-glow-width) var(--color-focus-glow);
+  }
+
+  .meaning__part--between .meaning__dot {
+    background-image: var(--gradient-journey);
+  }
+
+  .meaning__part--next .meaning__dot {
+    background-color: var(--color-route-next);
+  }
+
+  .meaning__label {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-eyebrow-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: var(--eyebrow-transform);
+    color: var(--color-primary);
+  }
+
+  .meaning__part--next .meaning__label {
+    color: var(--color-accent-text);
+  }
+
+  .meaning__title {
+    font-size: var(--text-h3-size);
+    line-height: calc(var(--text-h3-lh) + var(--lh-adjust));
+    color: var(--color-text-heading);
+  }
+
+  .meaning__text {
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+  }
+
+  @media (min-width: 1024px) {
+    .meaning__route {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .meaning__part {
+      padding-inline-start: 0;
+    }
+
+    .meaning__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--gap-lg);
+    }
+
+    .meaning__dot {
+      position: relative;
+      inset: auto;
+    }
+
+    /* Horizontal track: from this dot to the next column's dot. */
+    .meaning__part:not(:last-child)::before {
+      inset-block-start: calc(var(--meaning-glyph-size) + var(--gap-lg) + (var(--meaning-dot-size) - var(--meaning-track-width)) / 2);
+      inset-block-end: auto;
+      inset-inline-start: calc(var(--meaning-dot-size) + var(--space-3));
+      inset-inline-end: calc(var(--space-3) - var(--gutter));
+      inline-size: auto;
+      block-size: var(--meaning-track-width);
+      background-image: linear-gradient(to right, var(--color-route-start), var(--color-route-next));
+    }
+
+    [dir='rtl'] .meaning__part:not(:last-child)::before {
+      background-image: linear-gradient(to left, var(--color-route-start), var(--color-route-next));
+    }
+  }
+
+  /* ---- The 2: lifecycle stages ------------------------------------------ */
+  .meaning__between {
+    display: grid;
+    gap: var(--gap-md);
+    margin-block-start: var(--section-header-gap);
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface-alt);
+  }
+
+  .meaning__between-label {
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
+  }
+
+  .meaning__stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-sm);
+    padding: 0;
+    list-style: none;
+  }
+
+  .meaning__stage {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-1) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+  }
+
+  .meaning__stage-num {
+    display: grid;
+    place-items: center;
+    inline-size: var(--chip-icon-size);
+    block-size: var(--chip-icon-size);
+    border-radius: 50%;
+    background-color: var(--color-surface-tint);
+    color: var(--color-primary);
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (min-width: 1024px) {
+    .meaning__between {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--gap-xl);
+      padding-inline: var(--space-6);
+    }
+
+  }
+
+  @media (min-width: 1280px) {
+    .meaning__stages {
+      justify-content: space-between;
+    }
+  }
+
+  .meaning__slogan {
+    margin-block-start: var(--section-header-gap);
+    font-family: var(--font-display);
+    font-size: var(--text-h2-size);
+    line-height: calc(var(--text-h2-lh) + var(--lh-adjust));
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-tight);
+    text-align: center;
+    color: var(--color-text-heading);
+  }
+}

@@ -26,6 +26,48 @@
   .reveal-ready [data-reveal='group'] > :nth-child(6) { transition-delay: calc(var(--reveal-stagger) * 5); }
   .reveal-ready [data-reveal='group'] > :nth-child(n + 7) { transition-delay: calc(var(--reveal-stagger) * 6); }
 
+  /* ---- Route mark: strokes draw S → 2 → N, then the dots appear ------- */
+  /* Dashes exist only while animating (fill-mode backwards): the resting state is a plain
+     solid stroke, so a renderer that mis-scales pathLength can never leave the mark half drawn. */
+  @keyframes route-draw {
+    from {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes route-dot {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .reveal-ready .route-mark__path {
+    animation: route-draw var(--duration-draw) var(--ease-out) backwards;
+  }
+
+  .reveal-ready .route-mark__path--2 { animation-delay: var(--route-draw-delay); }
+  .reveal-ready .route-mark__path--n { animation-delay: calc(var(--route-draw-delay) * 2); }
+
+  .reveal-ready .route-mark__dot {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: route-dot var(--duration-slow) var(--ease-out) forwards;
+    animation-delay: calc(var(--route-draw-delay) * 3);
+  }
+
+  .reveal-ready .route-mark__dot--next { animation-delay: calc(var(--route-draw-delay) * 4); }
+
   /* ---- Steps: connectors draw in the reading direction (desktop) -------- */
   @media (min-width: 1024px) {
     .reveal-ready .steps[data-reveal] .step::after {

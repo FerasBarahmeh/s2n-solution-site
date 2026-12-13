@@ -14,7 +14,7 @@
 // Asset rules (src/assets/assets.json)
 //   assets-manifest         valid manifest: unique ids, known status, files present, alt keys
 //   assets-unlisted         every file in src/assets/{images,brand} is in the manifest
-//   assets-originals        every file in ../Assets is listed (as asset or ignored)
+//   assets-originals        every file in brand/ (S2N kit) is listed (as asset or ignored)
 //   assets-hash-name        no hash-named files in src/
 //   assets-path             no ../Assets paths in src/ — reference assets by id
 //   assets-unknown-id       {{picture "id"}} / data-asset="id" point to a known id
@@ -287,12 +287,12 @@ async function checkAssets() {
   }
 
   // Every original in ../Assets is listed (only when the originals folder is available).
-  const originalsDir = join(ROOT, '..', 'Assets');
+  const originalsDir = join(ROOT, 'brand'); // S2N brand kit
   if (existsSync(originalsDir)) {
     const listed = new Set([...(manifest.assets ?? []).map((a) => a.source), ...(manifest.ignored ?? []).map((i) => i.source)]);
     for (const full of await listAll(originalsDir)) {
       const rel = relative(originalsDir, full).split(sep).join('/');
-      if (!listed.has(rel)) report(manifestPath, 1, 'assets-originals', `Original not in manifest: ../Assets/${rel}`);
+      if (!listed.has(rel)) report(manifestPath, 1, 'assets-originals', `Original not in manifest: brand/${rel}`);
     }
   }
 

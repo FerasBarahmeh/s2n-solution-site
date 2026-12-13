@@ -1,20 +1,20 @@
-# systemd service for B360 — copy to /etc/systemd/system/b360.service
+# systemd service for S2N — copy to /etc/systemd/system/s2n.service
 [Unit]
-Description=B360 landing page
+Description=S2N landing page
 After=network.target
 
 [Service]
 Type=simple
-User=b360
-WorkingDirectory=/srv/b360
-EnvironmentFile=/srv/b360/.env
+User=s2n
+WorkingDirectory=/srv/s2n
+EnvironmentFile=/srv/s2n/.env
 ExecStart=/usr/bin/env node server/index.js
 Restart=always
 RestartSec=3
 # Hardening
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/srv/b360
+ReadWritePaths=/srv/s2n
 PrivateTmp=true
 
 [Install]

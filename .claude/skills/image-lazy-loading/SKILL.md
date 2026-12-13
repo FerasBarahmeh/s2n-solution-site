@@ -1,11 +1,11 @@
 ---
 name: image-lazy-loading
-description: Rules for adding or changing any image, picture, iframe or background image in the B360 landing page. Use whenever markup, templates, CSS or JS in this project adds or edits an <img>, <picture>, <iframe>, {{picture}} tag, asset id or image-based background — images must be lazy-loaded by default, with only the single LCP image loaded eagerly.
+description: Rules for adding or changing any image, picture, iframe or background image in the S2N Solution landing page. Use whenever markup, templates, CSS or JS in this project adds or edits an <img>, <picture>, <iframe>, {{picture}} tag, asset id or image-based background — images must be lazy-loaded by default, with only the single LCP image loaded eagerly.
 ---
 
-# Image lazy loading (B360)
+# Image lazy loading (S2N)
 
-Every image on the B360 page is **lazy-loaded by default**. Only the one image that is the Largest Contentful Paint (the hero character) loads eagerly. `npm run check` enforces this (rule `img-loading`).
+Every image on the S2N page is **lazy-loaded by default**. Only the one image that is the Largest Contentful Paint (the hero character) loads eagerly. `npm run check` enforces this (rule `img-loading`).
 
 ## Rules
 
@@ -46,5 +46,5 @@ Every image on the B360 page is **lazy-loaded by default**. Only the one image t
 {{picture "product-pay" sizes="(min-width: 1024px) 640px, 90vw"}}
 
 <!-- Small above-the-fold SVG -->
-<img src="/assets/brand/logo-b360-color.svg" alt="B360" width="132" height="34" loading="eager" data-above-fold>
+<img src="/assets/brand/logo-s2n-color.svg" alt="S2N Solution" width="132" height="29" loading="eager" data-above-fold>
 ```

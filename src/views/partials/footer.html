@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="l-container site-footer__grid">
     <div class="site-footer__brand">
-      <img class="site-footer__logo" src="{{asset "logo-color"}}" alt="{{t "assets.alt.logo"}}" width="842" height="216" loading="lazy">
+      <img class="site-footer__logo" src="{{asset "logo-color"}}" alt="{{t "assets.alt.logo"}}" width="840" height="186" loading="lazy">
       <p class="site-footer__tagline">{{t "footer.tagline"}}</p>
       <p class="site-footer__text">{{t "footer.description"}}</p>
 {{#if hasSocial}}      <ul class="site-footer__social" role="list" aria-label="{{t "footer.follow"}}">
@@ -11,8 +11,8 @@
 {{/if}}      </ul>
 {{/if}}    </div>
 
-    <nav class="site-footer__col" id="footer-nav" aria-labelledby="footer-product">
-      <h2 class="site-footer__title" id="footer-product">{{t "footer.product"}}</h2>
+    <nav class="site-footer__col" id="footer-nav" aria-labelledby="footer-company">
+      <h2 class="site-footer__title" id="footer-company">{{t "footer.company"}}</h2>
       <ul class="site-footer__links" role="list">
 {{#each nav}}        <li><a href="{{anchorBase}}{{this.href}}">{{t this.labelKey}}</a></li>
 {{/each}}        <li><a href="{{anchorBase}}#demo">{{t "cta.bookDemo"}}</a></li>

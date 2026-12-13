@@ -9,13 +9,15 @@
 
   <main id="content" tabindex="-1">
     {{> partials/hero}}
+    {{> partials/meaning}}
 {{#if hasLogos}}    {{> partials/proof-strip}}
 {{/if}}    {{> partials/challenges}}
 
     {{> partials/solutions}}
+    {{> partials/how-it-works}}
+    {{> partials/projects}}
 {{#if hasResults}}    {{> partials/results}}
 {{/if}}
-    {{> partials/how-it-works}}
     {{> partials/security}}
 {{#if hasFaq}}    {{> partials/faq}}
 {{/if}}

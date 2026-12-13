@@ -1,0 +1,25 @@
+{
+  "$comment": "Products built by S2N. mock picks the decorative interface illustration drawn in partials/projects.html (no screenshots yet; swap in real ones through assets.json when they exist). url null hides the link.",
+  "items": [
+    {
+      "id": "assetflow",
+      "name": "AssetFlow",
+      "icon": "calendar-check",
+      "isAssetflow": true,
+      "categoryKey": "projects.items.assetflow.category",
+      "descriptionKey": "projects.items.assetflow.description",
+      "bulletKeys": ["projects.items.assetflow.b1", "projects.items.assetflow.b2", "projects.items.assetflow.b3"],
+      "url": null
+    },
+    {
+      "id": "hesbatuk",
+      "name": "Hesbatuk",
+      "icon": "receipt",
+      "isHesbatuk": true,
+      "categoryKey": "projects.items.hesbatuk.category",
+      "descriptionKey": "projects.items.hesbatuk.description",
+      "bulletKeys": ["projects.items.hesbatuk.b1", "projects.items.hesbatuk.b2", "projects.items.hesbatuk.b3"],
+      "url": null
+    }
+  ]
+}

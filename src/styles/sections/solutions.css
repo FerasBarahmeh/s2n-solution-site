@@ -1,97 +1,63 @@
-/* Solutions — tabbed product showcase.
-   Desktop (≥ 1024): vertical tab list (4 cols) | panel (8 cols).
-   Smaller: horizontal scrolling chips (sticky under the header) above the panel.
-   Without JS (.is-enhanced absent): no tab list, every panel shown in order.
-   Each panel = fixed-ratio image stage + text body with a minimum height, so
-   switching tabs does not make the page below jump. */
+/* Services — four service-area cards on the alt surface.
+   1 column (mobile) → 2 (tablet) → 4 (wide desktop). Equal heights per row.
+   A note underneath states the one-team promise. */
 
 @layer sections {
-  .solutions__layout {
+  .services__grid {
     display: grid;
-    gap: var(--gap-xl);
-  }
-
-  @media (min-width: 1024px) {
-    .solutions__layout.is-enhanced {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      align-items: start;
-      gap: var(--gap-2xl);
-    }
-  }
-
-  /* ---- Tab list ---------------------------------------------------------- */
-  .solutions__tabs.tabs__list--scroll {
-    position: sticky;
-    inset-block-start: var(--header-height-scrolled);
-    z-index: var(--z-raised);
-    margin-inline: calc(-1 * var(--page-pad-inline));
-    padding-block: var(--space-2);
-    background-color: var(--color-surface-alt);
-  }
-
-  /* ---- Panels ------------------------------------------------------------ */
-  .solutions__panels {
-    display: grid;
-    gap: var(--gap-3xl);
-  }
-
-  .solutions__panel {
-    display: grid;
-    gap: var(--gap-xl);
-    align-content: start;
-  }
-
-  .solutions__panel:focus-visible {
-    outline-offset: var(--space-2);
-  }
-
-  .solutions__stage {
-    aspect-ratio: 4 / 3;
-    background-color: var(--color-surface);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    padding: 0;
+    list-style: none;
   }
 
   @media (min-width: 768px) {
-    .solutions__stage {
-      aspect-ratio: 16 / 10;
+    .services__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .solutions__placeholder {
-    display: grid;
-    justify-items: center;
-    gap: var(--gap-sm);
-    text-align: center;
+  @media (min-width: 1280px) {
+    .services__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  .solutions__placeholder-icon {
-    inline-size: var(--step-marker-size);
-    block-size: var(--step-marker-size);
+  /* Accent bar on the reading-start edge of each card: Blue → Teal, the route colours. */
+  .services__card {
+    position: relative;
+    overflow: hidden;
   }
 
-  .solutions__body {
+  .services__card::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--border-width-indicator);
+    background-color: var(--color-primary);
+    background-image: linear-gradient(to bottom, var(--color-route-start), var(--color-route-next));
+  }
+
+  .services__list {
+    margin-block-start: var(--space-2);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-width) solid var(--color-divider);
+  }
+
+  .services__note {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--gap-sm);
-  }
-
-  /* Reserve room for the longest panel only when one panel is shown at a time. */
-  .is-enhanced .solutions__body {
-    min-block-size: var(--solutions-body-min-h);
-  }
-
-  .solutions__audience {
-    color: var(--color-text-heading);
-  }
-
-  .solutions__description {
-    font-size: var(--text-lead-size);
-    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-xs);
+    margin-block-start: var(--section-header-gap);
+    font-weight: var(--weight-medium);
+    text-align: center;
     color: var(--color-text-secondary);
-    max-inline-size: var(--measure);
   }
 
-  .solutions__body .feature-list {
-    margin-block: var(--space-1);
+  .services__note .icon {
+    flex: none;
+    color: var(--color-icon);
   }
 }

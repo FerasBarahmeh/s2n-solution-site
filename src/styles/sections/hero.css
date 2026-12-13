@@ -1,6 +1,7 @@
-/* Hero — inset dark panel, text + media composition.
-   Desktop: text (cols 1–6) | media (cols 7–12), whole hero within the viewport.
-   Tablet: stacked, media 420 px. Mobile: full-bleed panel, media 300 px, one chip.
+/* Hero — inset navy panel, text + route-mark composition.
+   Desktop: text (cols 1–6) | the S2N route mark (cols 7–12), whole hero within the viewport.
+   The mark is the logo symbol drawn large: Blue dot = Start, Teal dot = Next (the working
+   solution), the 2 = every stage in between (stage pills underneath).
    Positions use logical properties, so the composition mirrors in RTL. */
 
 @layer sections {
@@ -59,22 +60,20 @@
     color: var(--color-text-secondary);
   }
 
-  /* ---- Media composition ------------------------------------------------ */
+  /* ---- Route mark composition ----------------------------------------- */
   .hero__visual {
     display: grid;
     justify-items: center;
+    gap: var(--gap-md);
   }
 
   .hero__media {
     position: relative;
+    display: grid;
+    place-items: center;
     inline-size: 100%;
     max-inline-size: var(--hero-media-max);
     aspect-ratio: 1;
-  }
-
-  .hero__media picture,
-  .hero__bracelet picture {
-    display: contents;
   }
 
   .hero__circle {
@@ -87,32 +86,11 @@
     background-color: var(--color-hero-circle);
   }
 
-  .hero__boy {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0;
-    inline-size: var(--hero-boy-width);
+  .hero__mark {
+    position: relative;
+    inline-size: var(--hero-mark-width);
     block-size: auto;
-  }
-
-  /* Mobile: bracelet top-start (chip uses the bottom); from md: bottom-start. */
-  .hero__bracelet {
-    position: absolute;
-    inset-block-start: var(--hero-bracelet-end);
-    inset-inline-start: var(--hero-bracelet-start);
-    z-index: var(--z-raised);
-    display: grid;
-    place-items: center;
-    inline-size: var(--hero-bracelet-size);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background-color: var(--color-fixed-surface);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .hero__bracelet-img {
-    block-size: var(--hero-bracelet-img-h);
-    inline-size: auto;
+    overflow: visible;
   }
 
   .hero__chip {
@@ -126,33 +104,43 @@
     flex-direction: column;
   }
 
-  /* Mobile: one chip, over the legs (end side), never over the face. */
+  /* Chip 1 sits by the Start dot (top), chip 2 by the Next dot (bottom). */
   .hero__chip--1 {
-    inset-block-end: var(--hero-bracelet-end);
-    inset-inline-end: 0;
+    inset-block-start: var(--hero-chip-1-top);
+    inset-inline-start: 0;
   }
 
   .hero__chip--2 {
-    display: none;
+    inset-block-start: var(--hero-chip-2-top);
+    inset-inline-end: 0;
   }
 
-  @media (min-width: 768px) {
-    .hero__bracelet {
-      inset-block-start: auto;
-      inset-block-end: var(--hero-bracelet-end);
-    }
+  /* The 2 is everything in between: the lifecycle as a row of stage pills. */
+  .hero__stages {
+    display: flex;
+    max-inline-size: var(--hero-media-max);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap-xs);
+    padding: 0;
+    list-style: none;
+  }
 
-    .hero__chip--1 {
-      inset-block-start: var(--hero-chip-1-top);
-      inset-block-end: auto;
-      inset-inline-start: 0;
-      inset-inline-end: auto;
-    }
+  .hero__stage {
+    padding-block: var(--space-1);
+    padding-inline: var(--space-3);
+    border: var(--border-width) solid var(--color-border-inverse);
+    border-radius: var(--radius-full);
+    font-size: var(--text-caption-size);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
 
-    .hero__chip--2 {
-      display: inline-flex;
-      inset-block-start: var(--hero-chip-2-top);
-      inset-inline-end: 0;
-    }
+  .hero__stage:first-child {
+    border-color: var(--color-route-start);
+  }
+
+  .hero__stage:last-child {
+    border-color: var(--color-route-next);
   }
 }

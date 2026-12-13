@@ -1,4 +1,4 @@
-# B360 Landing Page
+# S2N Solution Landing Page
 
 HTML, CSS, vanilla JavaScript and Node.js. No frontend framework.
 
@@ -15,7 +15,7 @@ Node.js 20 or newer.
 | `npm run release` | Release checks (blocks drafts, placeholders, missing URLs, unapproved images) + production build |
 | `npm run smoke -- <url>` | Post-deployment smoke test (pages, headers, 404, sitemap, API validation) |
 | `npm run og` | Regenerate the social-sharing images (`src/assets/brand/og-*.png`) |
-| `npm run assets:import` | Copy originals from `../Assets` into `src/assets/` under descriptive names (`--dry-run` to preview) |
+| `npm run assets:import` | Copy originals from `brand/` (S2N brand kit) into `src/assets/` under descriptive names (`--dry-run` to preview) |
 | `npm run assets:build` | Generate AVIF/WebP image sizes into `.cache/img/` (`--force` to rebuild) |
 
 First time: `npm install`, then `npm run assets:build`.
@@ -37,4 +37,4 @@ docs/       Inventory, decisions, sprint validation notes
 Read `src/styles/README.md` before writing CSS.
 
 ## Source assets
-Originals live in `../Assets` and are never modified. They are copied into `src/assets/` under descriptive names in Sprint 02.
+Originals live in `brand/` (the S2N brand kit v1.0) and are never modified. They are copied into `src/assets/` under descriptive names.

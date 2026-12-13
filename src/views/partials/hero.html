@@ -8,28 +8,38 @@
         <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="#demo">
           {{t "hero.ctaPrimary"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
         </a>
-        <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="#solutions">{{t "hero.ctaSecondary"}}</a>
+        <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="#meaning">{{t "hero.ctaSecondary"}}</a>
       </div>
-{{#if hero.showTrustLine}}      <p class="hero__trust">{{icon "shield-check" size="md"}}<span>{{t "hero.trust"}}</span></p>
-{{/if}}    </div>
+    </div>
 
-    <div class="l-span-6 hero__visual">
+    <!-- The route mark: S is where it starts (Blue dot), N is where it works (Teal dot),
+         the 2 is everything in between. Decorative; the same story is told in text below. -->
+    <div class="l-span-6 hero__visual" aria-hidden="true">
       <div class="hero__media">
-        <span class="hero__circle" aria-hidden="true"></span>
-        {{picture "hero-boy" sizes=hero.sizes class="hero__boy" eager}}
-        <span class="hero__bracelet">
-          {{picture "product-bracelet" sizes="(min-width: 768px) 112px, 72px" class="hero__bracelet-img"}}
-        </span>
-        <!-- Illustrative UI notifications (decorative, not live data). -->
-        <div class="chip hero__chip hero__chip--1" aria-hidden="true">
-          <span class="chip__icon">{{icon "check" size="md"}}</span>
+        <span class="hero__circle"></span>
+        <svg class="route-mark hero__mark" viewBox="0 0 136 62" focusable="false">
+          <g class="route-mark__strokes" stroke-width="7">
+            <path class="route-mark__path route-mark__path--s" pathLength="1" d="M30 6H18A12 12 0 0 0 18 30H22A12 12 0 0 1 22 54H8"/>
+            <path class="route-mark__path route-mark__path--2" pathLength="1" d="M53 19A13 13 0 0 1 79 19C79 36 64 46 53 54H81"/>
+            <path class="route-mark__path route-mark__path--n" pathLength="1" d="M100 54V6L128 54V6"/>
+          </g>
+          <circle class="route-mark__dot route-mark__dot--start" cx="53" cy="19" r="6"/>
+          <circle class="route-mark__dot route-mark__dot--next" cx="81" cy="54" r="6"/>
+        </svg>
+
+        <div class="chip hero__chip hero__chip--1">
+          <span class="chip__icon">{{icon "lightbulb" size="md"}}</span>
           <span class="hero__chip-text"><span class="chip__title">{{t "hero.chip1Title"}}</span><span class="chip__meta">{{t "hero.chip1Meta"}}</span></span>
         </div>
-        <div class="chip hero__chip hero__chip--2" aria-hidden="true">
-          <span class="chip__icon">{{icon "wallet" size="md"}}</span>
+        <div class="chip hero__chip hero__chip--2">
+          <span class="chip__icon chip__icon--next">{{icon "rocket" size="md"}}</span>
           <span class="hero__chip-text"><span class="chip__title">{{t "hero.chip2Title"}}</span><span class="chip__meta">{{t "hero.chip2Meta"}}</span></span>
         </div>
+
       </div>
+      <ol class="hero__stages" role="list">
+{{#each meaning.stages}}        <li class="hero__stage">{{t this}}</li>
+{{/each}}      </ol>
     </div>
   </div>
 </section>

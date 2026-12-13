@@ -10,8 +10,8 @@
      Repeats the :root defaults so an English block inside an Arabic page
      (or vice versa) gets its own fonts instead of inheriting the parent's. */
   :lang(en) {
-    --font-text: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;
-    --font-display: 'Montserrat Alternates', 'Montserrat Alternates Fallback', system-ui, sans-serif;
+    --font-text: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, sans-serif;
+    --font-display: 'Sora', 'Sora Fallback', system-ui, sans-serif;
     --weight-display: var(--weight-semibold);
     --eyebrow-transform: uppercase;
     --tracking-display: -0.02em;
@@ -23,8 +23,8 @@
 
   /* ---- Arabic ------------------------------------------------------------ */
   :lang(ar) {
-    --font-text: 'Cairo', 'Cairo Fallback', system-ui, sans-serif;
-    --font-display: 'Cairo', 'Cairo Fallback', system-ui, sans-serif;
+    --font-text: 'IBM Plex Sans Arabic', 'IBM Plex Sans Arabic Fallback', 'IBM Plex Sans', system-ui, sans-serif;
+    --font-display: 'IBM Plex Sans Arabic', 'IBM Plex Sans Arabic Fallback', 'IBM Plex Sans', system-ui, sans-serif;
     --weight-display: var(--weight-bold);
 
     /* Arabic script: no uppercase, no letter-spacing, taller lines. */

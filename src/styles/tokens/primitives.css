@@ -2,52 +2,54 @@
    PRIMITIVE TOKENS — raw values only.
    Never use these directly in layout/components/sections/utilities:
    map them to a role in semantic.css first (enforced by `npm run check`).
-   Brand values come from Frame 1.pdf (#089A44, #005430, #00492A).
+   Brand values come from the S2N kit (brand/tokens.css v1.0).
    ========================================================================== */
 
 @layer tokens {
   :root {
-    /* ---- Brand greens ---------------------------------------------------- */
-    --green-50: #eef7f1;
-    --green-100: #d6eedf;
-    --green-500: #089a44;
-    --green-600: #077a36;
-    --green-800: #005430;
-    --green-900: #00492a;
+    /* ---- Brand: S2N Solution (brand/tokens.css v1.0) ------------------- */
+    --navy-950: #081629;
+    --navy-900: #0b1f3a; /* S2N Navy / ink */
+    --navy-800: #12294a; /* dark raised */
+    --navy-700: #1f3b66; /* dark border */
+    --blue-50: #eef3ff;
+    --blue-100: #dce6ff;
+    --blue-400: #6d93ff; /* S2N Sky */
+    --blue-600: #2457e6; /* S2N Blue: 5.9:1 with white */
+    --blue-700: #1b46c2; /* S2N hover */
+    --blue-800: #16399e;
+    --teal-50: #e7f7f8;
+    --teal-600: #0e9aa7; /* S2N Teal: decoration / large text only (3.4:1) */
+    --teal-700: #0b7f86; /* S2N Teal ink: 4.8:1 with white */
+    --cyan-400: #1cc8db; /* S2N Cyan */
 
-    /* ---- Ink (green-tinted neutrals for text) ---------------------------- */
-    --ink-900: #14231b;
-    --ink-700: #3d4f45;
-    --ink-500: #5f6f66;
+    /* ---- Ink (navy-tinted neutrals for text) ----------------------------- */
+    --ink-900: #0b1f3a;
+    --ink-700: #44546a; /* S2N Slate */
+    --ink-500: #5f6f86; /* S2N Muted: 5.1:1 on white */
+    --dark-text: #eaf0fa;
+    --dark-text-dim: #a9b8d0; /* 8.2:1 on navy */
 
     /* ---- Neutrals -------------------------------------------------------- */
     --white: #ffffff;
-    --grey-50: #f4f7f5;
-    --grey-100: #eaefec;
-    --grey-200: #dde5e0;
-    --grey-300: #c9d4cd;
-    --grey-400: #8a9690;
+    --grey-50: #f3f6fb; /* S2N Mist */
+    --grey-100: #e8eef7; /* S2N Cloud */
+    --grey-200: #d5ddea; /* S2N Line */
+    --grey-300: #bfcadb;
+    --grey-400: #8593a8; /* input borders: 3.1:1 on white */
 
-    /* ---- Status palettes ------------------------------------------------- */
-    --red-50: #fef3f2;
-    --red-200: #fecdca;
-    --red-600: #d92d20;
-    --red-700: #b42318;
+    /* ---- Status palettes (S2N state colours + tints) --------------------- */
+    --red-50: #fdf2f3;
+    --red-200: #f5c6cb;
+    --red-700: #c42b3a;
 
-    --amber-50: #fffaeb;
-    --amber-200: #fedf89;
-    --amber-600: #dc6803;
-    --amber-700: #b54708;
+    --amber-50: #fdf6ec;
+    --amber-200: #f3d3a8;
+    --amber-700: #b25e09;
 
-    --blue-50: #eff8ff;
-    --blue-200: #b2ddff;
-    --blue-600: #1570ef;
-    --blue-700: #175cd3;
-
-    --emerald-50: #ecfdf3;
-    --emerald-200: #abefc6;
-    --emerald-600: #079455;
-    --emerald-700: #067647;
+    --emerald-50: #ebf6f1;
+    --emerald-200: #b3dfcc;
+    --emerald-700: #12805c;
 
     /* ---- Alpha colours --------------------------------------------------- */
     --white-a06: rgb(255 255 255 / 0.06);
@@ -57,13 +59,14 @@
     --white-a50: rgb(255 255 255 / 0.5);
     --white-a78: rgb(255 255 255 / 0.78);
     --white-a88: rgb(255 255 255 / 0.88);
-    --green-800-a06: rgb(0 84 48 / 0.06);
-    --green-500-a18: rgb(8 154 68 / 0.18);
-    --green-500-a35: rgb(8 154 68 / 0.35);
-    --shadow-ink-a06: rgb(0 40 20 / 0.06);
-    --shadow-ink-a14: rgb(0 40 20 / 0.14);
-    --shadow-ink-a22: rgb(0 40 20 / 0.22);
-    --overlay-ink-a48: rgb(20 35 27 / 0.48);
+    --navy-900-a06: rgb(11 31 58 / 0.06);
+    --blue-600-a18: rgb(36 87 230 / 0.18);
+    --blue-600-a45: rgb(36 87 230 / 0.45);
+    --teal-600-a35: rgb(14 154 167 / 0.35);
+    --shadow-ink-a06: rgb(11 31 58 / 0.06);
+    --shadow-ink-a12: rgb(11 31 58 / 0.12);
+    --shadow-ink-a22: rgb(11 31 58 / 0.22);
+    --overlay-ink-a48: rgb(11 31 58 / 0.48);
 
     /* ---- Font sizes (rem, 1rem = 16px) ----------------------------------- */
     --size-12: 0.75rem;
@@ -99,13 +102,12 @@
     --spacing-96: 6rem; /* 96 */
     --spacing-128: 8rem; /* 128 */
 
-    /* ---- Radii ----------------------------------------------------------- */
+    /* ---- Radii (S2N: 4 / 8 / 10 / 16 / 24) ----------------------------- */
+    --radius-4: 0.25rem;
     --radius-8: 0.5rem;
-    --radius-12: 0.75rem;
-    --radius-14: 0.875rem;
+    --radius-10: 0.625rem;
     --radius-16: 1rem;
     --radius-24: 1.5rem;
-    --radius-32: 2rem;
     --radius-999: 999px;
 
     /* ---- Durations & easings --------------------------------------------- */

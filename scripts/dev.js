@@ -103,7 +103,7 @@ try {
 } catch {
   process.exit(1);
 }
-console.log(`B360 dev → http://${HOST}:${PORT}/  ·  /ar/  ·  /styleguide/`);
+console.log(`S2N dev → http://${HOST}:${PORT}/  ·  /ar/  ·  /styleguide/`);
 
 // Rebuild on changes that affect the pages; the styleguide only needs a reload.
 const BUILD_INPUTS = ['views', 'locales', 'content', 'styles', 'js', 'icons', 'fonts', 'assets'];

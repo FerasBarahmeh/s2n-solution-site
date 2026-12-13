@@ -1,4 +1,4 @@
-# B360 CSS Architecture
+# S2N Solution CSS Architecture
 
 One stylesheet for English (LTR) and Arabic (RTL). No preprocessor, no framework.
 
@@ -50,7 +50,7 @@ Only `.u-hide-below-md` / `.u-hide-below-lg` live outside the layers (they must 
 Rules: no IDs in CSS · no `!important` · one class (+ one attribute/pseudo-class) max · components never set outer margins (layout primitives handle spacing) · JavaScript toggles classes/attributes, never styles.
 
 ## Tokens: how to choose
-- **Colour** → a `--color-*` role. Never a hex value. Never a primitive like `--green-600`.
+- **Colour** → a `--color-*` role. Never a hex value. Never a primitive like `--blue-600`.
 - **Spacing** → `--space-1…12` (4-pt scale) or a `--gap-*` alias.
 - **Component sizes** → `--control-h-*`, `--icon-*`, `--tap-target` … (add a token to `semantic.css` if missing).
 - **Light content on a dark panel** (white button, chip, form card) → `--color-fixed-*` tokens, which are not re-mapped.

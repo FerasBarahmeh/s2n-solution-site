@@ -5,7 +5,7 @@
 import { validateDemoRequest, validateField } from './form-validation.js';
 
 const TIMEOUT_MS = 15000;
-const FIELDS = ['name', 'school', 'role', 'phone', 'email', 'students', 'message'];
+const FIELDS = ['name', 'company', 'role', 'phone', 'email', 'stage', 'message'];
 
 /** Read form values into the plain object the validator expects. */
 function readForm(form) {

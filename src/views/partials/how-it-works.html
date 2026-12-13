@@ -1,19 +1,23 @@
-<section class="l-panel how" id="how-it-works" aria-labelledby="how-title">
+<section class="l-panel how" id="process" aria-labelledby="how-title">
   <div class="l-container">
     <div class="how__top">
       <header class="section-header" data-reveal>
         <span class="badge">{{t "how.eyebrow"}}</span>
         <h2 id="how-title">{{t "how.title"}}</h2>
+        <p class="section-header__lead">{{t "how.lead"}}</p>
       </header>
-      <!-- Decorative character, desktop only; it rises above the panel's top edge. -->
-      <div class="how__character u-hide-below-lg">
-        {{picture "steps-boy" sizes="220px" media="(min-width: 1024px)" class="how__boy"}}
-      </div>
+      <!-- Route ends: S (Blue) → N (Teal), drawn with the journey gradient. Decorative. -->
+      <p class="how__ends" aria-hidden="true">
+        <span class="how__end how__end--start">S</span>
+        <span class="how__track"></span>
+        <span class="how__end how__end--next">N</span>
+      </p>
     </div>
 
-    <ol class="steps l-section__body" role="list" data-reveal="group">
+    <ol class="steps steps--6 l-section__body" role="list" data-reveal="group">
 {{#each steps}}      <li class="step">
-        <span class="step__marker" aria-hidden="true">{{@number}}</span>
+        <span class="step__marker" aria-hidden="true">{{icon this.icon size="md"}}</span>
+        <p class="step__num">{{t "how.stepLabel"}} {{@number}}</p>
         <h3 class="step__title">{{t this.titleKey}}</h3>
         <p class="step__text">{{t this.textKey}}</p>
       </li>

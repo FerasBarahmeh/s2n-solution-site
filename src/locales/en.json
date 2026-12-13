@@ -6,14 +6,15 @@
     "draft": false
   },
   "meta": {
-    "title": "B360 — Smart School Management Platform",
-    "description": "Attendance, canteen payments, parent communication and more — connected through one smart wristband and one dashboard.",
-    "siteName": "B360",
-    "ogImageAlt": "B360 — Run your whole school from one connected platform."
+    "title": "S2N Solution — From idea to solution | End-to-end software development",
+    "description": "S2N Solution takes your idea from requirements to production: analysis, architecture, development, testing and deployment, by one team. Builders of AssetFlow and Hesbatuk.",
+    "siteName": "S2N Solution",
+    "slogan": "From idea to solution.",
+    "ogImageAlt": "S2N Solution — From idea to solution."
   },
   "a11y": {
     "skip": "Skip to content",
-    "home": "B360 home",
+    "home": "S2N Solution home",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menu": "Menu",
@@ -26,18 +27,19 @@
     "ar": "العربية"
   },
   "nav": {
-    "solutions": "Solutions",
-    "howItWorks": "How it works",
-    "security": "Security",
+    "meaning": "Meaning",
+    "services": "Services",
+    "process": "Process",
+    "work": "Work",
     "faq": "FAQ"
   },
   "cta": {
-    "bookDemo": "Book a Demo"
+    "bookDemo": "Start a project"
   },
   "footer": {
-    "tagline": "Full Digital Transformation.",
-    "description": "Connected digital solutions for school administration, communication, payments, attendance and transportation.",
-    "product": "Product",
+    "tagline": "From idea to solution.",
+    "description": "End-to-end software engineering: from the first idea and its requirements to a scalable, maintainable system in production.",
+    "company": "Company",
     "legal": "Legal",
     "contact": "Contact",
     "privacy": "Privacy Policy",
@@ -45,11 +47,11 @@
     "email": "Email",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
-    "follow": "Follow B360",
-    "linkedin": "B360 on LinkedIn",
-    "instagram": "B360 on Instagram",
-    "facebook": "B360 on Facebook",
-    "copyright": "© {year} B360. All rights reserved."
+    "follow": "Follow S2N Solution",
+    "linkedin": "S2N Solution on LinkedIn",
+    "instagram": "S2N Solution on Instagram",
+    "facebook": "S2N Solution on Facebook",
+    "copyright": "© {year} S2N Solution. All rights reserved."
   },
   "notFound": {
     "title": "Page not found",
@@ -58,224 +60,296 @@
   },
   "assets": {
     "alt": {
-      "logo": "B360",
-      "productBracelet": "B360 smart wristband",
-      "productAttend": "B360 Attend kiosk tablet with the “Scan here” screen",
-      "productParents": "B360 Parents App screens",
-      "productTeachers": "B360 Teachers App screens",
-      "productPay": "B360 Pay handheld payment devices",
-      "productAiCam": "B360 AI camera",
-      "productBus": "Illustration of children on a school bus",
-      "productConsole": "B360 Console dashboard"
+      "logo": "S2N Solution"
     }
   },
   "hero": {
-    "eyebrow": "Smart school wristband platform",
-    "title": "Run your whole school from one connected platform.",
-    "lead": "Attendance, canteen payments, parent communication and bus tracking — connected through one smart wristband and one dashboard.",
-    "ctaPrimary": "Book a Demo",
-    "ctaSecondary": "See the solutions",
+    "eyebrow": "End-to-end software engineering",
+    "title": "From idea to solution.",
+    "lead": "We take your idea from its first requirements to a complete, working system in production — analysis, architecture, development, testing and deployment, with one team the whole way.",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "What S2N means",
     "trust": "",
-    "chip1Title": "Attendance recorded",
-    "chip1Meta": "Grade 4 · 7:42 AM",
-    "chip2Title": "Canteen purchase",
-    "chip2Meta": "Balance updated in the Parents App"
+    "chip1Title": "Your idea",
+    "chip1Meta": "Requirements captured",
+    "chip2Title": "A working solution",
+    "chip2Meta": "Live in production"
+  },
+  "meaning": {
+    "eyebrow": "What S2N means",
+    "title": "S to N, like A to Z.",
+    "lead": "S2N reads “S to N”, the way people say “A to Z”. It means the complete journey: we take your idea through every stage until it becomes a working solution.",
+    "parts": {
+      "start": {
+        "label": "S · The idea",
+        "title": "Where your idea begins",
+        "text": "A business challenge, a process that slows you down, or a product you want to launch. We begin by understanding the problem and the people it affects, not by picking a tool."
+      },
+      "between": {
+        "label": "2 · Every step between",
+        "title": "Everything in between",
+        "text": "Analysis, architecture, development, testing and deployment — handled by one team that keeps the context, so nothing gets lost at the hand-offs."
+      },
+      "next": {
+        "label": "N · The solution",
+        "title": "A complete, working solution",
+        "text": "A finished system, tested and deployed, that your business can rely on."
+      }
+    },
+    "betweenLabel": "The 2 covers every step between:",
+    "stages": {
+      "analysis": "Analysis",
+      "architecture": "Architecture",
+      "development": "Development",
+      "testing": "Testing",
+      "deployment": "Deployment"
+    },
+    "slogan": "From idea to solution."
   },
   "challenges": {
     "eyebrow": "The challenge",
-    "title": "Running a school means managing many moving parts",
-    "lead": "Disconnected tools, paper and cash cost staff time and leave parents out of the loop.",
+    "title": "Business challenges we turn into software",
+    "lead": "Most teams don't need more tools. They need one system that fits how they actually work.",
     "items": {
-      "admin": {
-        "title": "Scattered administration",
-        "text": "Information lives in spreadsheets, paper files and separate systems."
+      "manual": {
+        "title": "Work that lives in spreadsheets",
+        "text": "Bookings, stock and sales tracked by hand, in files that only one person understands."
       },
-      "communication": {
-        "title": "Patchy parent communication",
-        "text": "Updates get lost between calls, notes and group chats."
+      "disconnected": {
+        "title": "Systems that don't talk",
+        "text": "The same data typed into three places, and nobody sure which copy is right."
       },
-      "health": {
-        "title": "Health information out of reach",
-        "text": "Allergies and health alerts aren’t at hand when staff need them."
+      "scale": {
+        "title": "Software that can't keep up",
+        "text": "What worked for ten users slows down at a hundred, and every change feels risky."
       },
-      "canteen": {
-        "title": "Cash at the canteen",
-        "text": "Lost money, slow queues and no visibility for parents."
-      },
-      "attendance": {
-        "title": "Manual attendance",
-        "text": "Roll calls take class time and departures are hard to verify."
-      },
-      "bus": {
-        "title": "No view of the school bus",
-        "text": "Parents and staff can’t see where the bus is."
+      "handoffs": {
+        "title": "Too many providers, no owner",
+        "text": "One team designs, another builds, a third hosts. Projects stall in the gaps between them."
       }
     },
     "seeSolution": "See the solution"
   },
   "solutions": {
-    "eyebrow": "The B360 platform",
-    "title": "One wristband. Every part of the school day.",
-    "lead": "Start with the solutions you need. They all work together.",
-    "tabsLabel": "B360 solutions",
-    "demoLinkPrefix": "Book a demo of",
-    "placeholderLabel": "Product screenshot coming soon",
+    "eyebrow": "What we do",
+    "title": "Four areas. One connected team.",
+    "lead": "Different skills, one plan and one point of contact — from the first requirement to the system in production.",
+    "note": "One team owns the whole route, so you never have to manage the hand-offs yourself.",
     "items": {
-      "console": {
-        "name": "B360 Console",
-        "audience": "For school administration",
-        "description": "A central dashboard for school management and operational oversight.",
-        "b1": "School management information in one place",
-        "b2": "Oversight of attendance, payments and communication"
+      "software": {
+        "name": "Software development",
+        "description": "Custom web and business applications, designed around your workflows.",
+        "b1": "Web applications and internal tools",
+        "b2": "APIs and back-end services",
+        "b3": "Clean, documented, tested code"
       },
-      "attend": {
-        "name": "B360 Attend",
-        "audience": "For administration & staff",
-        "description": "Record attendance and departure with smart wristbands or AI cameras.",
-        "b1": "Tap-in with smart wristbands at attendance devices",
-        "b2": "Optional AI-camera face recognition",
-        "b3": "Attendance and departure records for every student"
+      "systems": {
+        "name": "Business systems",
+        "description": "Systems that run daily operations: assets, reservations, sales and inventory.",
+        "b1": "Asset and reservation management",
+        "b2": "POS and business management",
+        "b3": "Dashboards and reporting"
       },
-      "parents": {
-        "name": "B360 Parents App",
-        "audience": "For parents",
-        "description": "Follow school updates and top up the wristband through the E-Wallet.",
-        "b1": "School updates in one app",
-        "b2": "E-Wallet top-ups for canteen spending"
+      "it": {
+        "name": "IT services",
+        "description": "The infrastructure that keeps your software available, secure and fast.",
+        "b1": "Cloud hosting and deployment",
+        "b2": "Integrations with your existing tools",
+        "b3": "Monitoring, support and maintenance"
       },
-      "teachers": {
-        "name": "B360 Teachers App",
-        "audience": "For teachers",
-        "description": "Communicate with parents and share grades and assessments.",
-        "b1": "Teacher-to-parent messaging",
-        "b2": "Grades and assessments",
-        "b3": "Classroom overview"
-      },
-      "pay": {
-        "name": "B360 Pay",
-        "audience": "For the canteen",
-        "description": "Cashless canteen payments with the smart wristband.",
-        "b1": "Tap-to-pay at the canteen",
-        "b2": "Balances topped up via the Parents App E-Wallet",
-        "b3": "No cash handling for students"
-      },
-      "aicam": {
-        "name": "B360 AI Cam",
-        "audience": "For administration & security",
-        "description": "AI cameras with face recognition for attendance and departure.",
-        "b1": "Automatic recognition at entrances",
-        "b2": "Works alongside wristband attendance"
-      },
-      "bus": {
-        "name": "B360 Bus",
-        "audience": "For parents & transport staff",
-        "description": "See where the school bus is."
+      "transformation": {
+        "name": "Digital transformation",
+        "description": "Turning paper and manual processes into connected digital workflows.",
+        "b1": "Process analysis and roadmap",
+        "b2": "Migration from legacy tools",
+        "b3": "Rollout and team onboarding"
       }
     }
   },
   "how": {
-    "eyebrow": "How it works",
-    "title": "Get started in four steps",
-    "note": "No commitment — we’ll start with a conversation.",
+    "eyebrow": "How we work",
+    "title": "From requirements to production",
+    "lead": "Six steps, one team. Each step hands over to the next with nothing lost on the way.",
+    "stepLabel": "Step",
+    "note": "No commitment — it starts with a conversation about your idea.",
     "steps": {
-      "tell": {
-        "title": "Tell us about your school",
-        "text": "Share your needs, current processes and priorities."
+      "discover": {
+        "title": "Discover",
+        "text": "We learn your business, your users and what “done” looks like."
       },
-      "define": {
-        "title": "Define your requirements",
-        "text": "Agree on the workflows, tools and implementation needs that matter to you."
+      "analyse": {
+        "title": "Analyse",
+        "text": "Requirements turn into clear scope, priorities and a delivery plan."
       },
-      "plan": {
-        "title": "Get a tailored plan",
-        "text": "We recommend the B360 solutions that fit your school."
+      "architect": {
+        "title": "Architect",
+        "text": "We design the system, data and integrations to scale from day one."
       },
-      "launch": {
-        "title": "Launch together",
-        "text": "Work with the B360 team to roll out the next stage."
+      "develop": {
+        "title": "Develop",
+        "text": "Built in short iterations you can see, test and steer."
+      },
+      "test": {
+        "title": "Test",
+        "text": "Automated and hands-on testing before anything reaches your users."
+      },
+      "deploy": {
+        "title": "Deploy & support",
+        "text": "Released to production, monitored and maintained as you grow."
       }
     }
   },
+  "projects": {
+    "eyebrow": "Our work",
+    "title": "Solutions we have built",
+    "lead": "Real products that started as a business problem and travelled the whole route to production.",
+    "route": "Built end to end by S2N: requirements to production",
+    "items": {
+      "assetflow": {
+        "category": "Asset & reservation management",
+        "description": "AssetFlow gives organisations one place to track their assets and manage who reserves what, and when.",
+        "b1": "Central register of assets with status and history",
+        "b2": "Reservations with availability and conflict checks",
+        "b3": "Clear overview of what is available, reserved or in use"
+      },
+      "hesbatuk": {
+        "category": "POS & business management",
+        "description": "Hesbatuk is a point-of-sale and business management solution that keeps sales, stock and accounts in step.",
+        "b1": "Fast point-of-sale checkout",
+        "b2": "Products, stock and sales in one system",
+        "b3": "Reports that show how the business is doing"
+      }
+    },
+    "mock": {
+      "asset1": "Projector · Room A",
+      "asset2": "Laptop · L-204",
+      "asset3": "Company van",
+      "available": "Available",
+      "reserved": "Reserved",
+      "inUse": "In use",
+      "total": "Total",
+      "paid": "Paid"
+    }
+  },
   "security": {
-    "eyebrow": "Security & privacy",
-    "title": "Built to protect student data",
-    "lead": "Student and school information deserves careful handling — including health details, attendance records and face recognition data.",
-    "policyText": "Read how B360 collects, uses and protects school and student information.",
-    "policyLink": "Read our privacy policy"
+    "eyebrow": "How we build",
+    "title": "Scalable, maintainable, practical systems",
+    "lead": "We build software you can rely on today and keep improving tomorrow.",
+    "policyText": "Read how S2N Solution collects, uses and protects your information.",
+    "policyLink": "Read our privacy policy",
+    "items": {
+      "scalable": {
+        "title": "Scalable",
+        "text": "Architecture that handles more users, more data and new features without a rewrite."
+      },
+      "maintainable": {
+        "title": "Maintainable",
+        "text": "Clean, documented, tested code that any good engineer can pick up and extend."
+      },
+      "practical": {
+        "title": "Practical",
+        "text": "Features chosen for the problem you have, delivered in steps you can use early."
+      },
+      "secure": {
+        "title": "Secure by design",
+        "text": "Access control, data protection and safe deployment built in from the start."
+      }
+    }
   },
   "demo": {
-    "eyebrow": "Book a demo",
-    "title": "Ready to modernise your school?",
-    "lead": "Tell us about your school and the B360 team will get back to you to arrange a demo.",
-    "contactTitle": "Prefer to talk to us directly?"
+    "eyebrow": "Start a project",
+    "title": "Have an idea? Let’s map the route.",
+    "lead": "Tell us where you are starting and what a working result looks like. We will take it from there.",
+    "contactTitle": "Prefer to talk to us directly?",
+    "next1": "We reply within one business day.",
+    "next2": "A short call to understand the idea and the requirements.",
+    "next3": "You get a clear plan: scope, steps and timeline."
   },
   "form": {
-    "title": "Book a demo",
+    "title": "Tell us about your project",
     "requiredNote": "Fields marked * are required.",
     "name": "Full name",
-    "school": "School name",
+    "company": "Company or organisation",
     "role": "Your role",
     "phone": "Phone",
     "email": "Email",
-    "students": "Number of students",
-    "interests": "Interested in",
-    "message": "Message",
-    "messageHelp": "Optional — tell us about your school.",
+    "stage": "Where are you starting?",
+    "interests": "What do you need?",
+    "message": "Your idea",
+    "messageHelp": "Optional — the problem you want to solve, in a few sentences.",
     "choose": "Choose…",
     "roles": {
-      "owner": "Owner",
-      "principal": "Principal",
-      "administrator": "Administrator",
-      "it": "IT",
-      "teacher": "Teacher",
+      "founder": "Founder / owner",
+      "manager": "Manager",
+      "it": "IT / engineering",
+      "product": "Product",
+      "operations": "Operations",
       "other": "Other"
     },
-    "studentsOptions": {
-      "under-250": "Under 250",
-      "250-500": "250–500",
-      "500-1000": "500–1,000",
-      "over-1000": "Over 1,000"
+    "stageOptions": {
+      "idea": "Just an idea",
+      "requirements": "Requirements are ready",
+      "replace": "Replacing an existing system",
+      "extend": "Extending a system we have"
     },
-    "submit": "Request a demo",
+    "submit": "Send project request",
     "sending": "Sending…",
-    "consent": "We use your details only to arrange your demo.",
+    "consent": "We use your details only to reply to your request.",
     "consentPolicy": "Read our Privacy Policy.",
     "summary": "Please check the highlighted fields:",
     "errors": {
       "nameRequired": "Please enter your full name.",
       "nameLength": "Your name should be 2–100 characters.",
-      "schoolRequired": "Please enter your school’s name.",
-      "schoolLength": "The school name should be 2–150 characters.",
+      "companyRequired": "Please enter your company or organisation.",
+      "companyLength": "The company name should be 2–150 characters.",
       "roleRequired": "Please choose your role.",
       "phoneRequired": "Please enter a phone number.",
       "phoneInvalid": "Please enter a valid phone number, e.g. +962 79 123 4567.",
       "emailRequired": "Please enter your email address.",
-      "emailInvalid": "Please enter a valid email address, e.g. name@school.edu.",
+      "emailInvalid": "Please enter a valid email address, e.g. name@company.com.",
       "messageLength": "The message should be under 2,000 characters.",
       "invalidChoice": "Please choose one of the options."
     },
-    "failure": "Something went wrong and your request was not sent. Please try again or email us at",
+    "failure": "Something went wrong and your request was not sent. Please try again.",
     "timeout": "The request took too long. Please check your connection and try again.",
-    "successTitle": "Thanks — we’ll be in touch soon.",
+    "successTitle": "Thanks — your idea is on its way.",
     "successText": "We usually reply within one business day.",
     "rateLimited": "Too many requests from this connection. Please wait a few minutes and try again.",
     "reference": "Reference:"
   },
   "result": {
     "sentTitle": "Thanks — your request was sent.",
-    "sentText": "The B360 team will contact you to arrange your demo. We usually reply within one business day.",
+    "sentText": "The S2N team will contact you to talk about your project. We usually reply within one business day.",
     "errorTitle": "Your request was not sent",
     "errorText": "Some required details were missing or invalid. Please go back and check the form.",
     "back": "Back to the home page",
     "backToForm": "Back to the form"
   },
   "proof": {
-    "caption": "Trusted by schools including",
+    "caption": "Trusted by teams including",
     "eyebrow": "Results",
-    "title": "What schools achieve with B360"
+    "title": "What clients achieve with S2N"
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "Questions schools ask"
+    "title": "Questions clients ask",
+    "items": {
+      "name": {
+        "q": "What does S2N stand for?",
+        "a": "S to N, the same way people say A to Z. S is your idea, N is the complete, working solution, and the 2 is every step between them: analysis, architecture, development, testing and deployment."
+      },
+      "idea": {
+        "q": "I only have an idea. Is that enough to start?",
+        "a": "Yes. Most projects start that way. The first steps are discovery and analysis: we turn the idea into clear requirements, scope and a plan before any code is written."
+      },
+      "existing": {
+        "q": "Can you work with a system we already have?",
+        "a": "Yes. We can extend it, connect it to your other tools, or plan a step-by-step replacement so the business keeps running while the new system takes over."
+      },
+      "after": {
+        "q": "What happens after launch?",
+        "a": "A system needs care after launch. We monitor, support and maintain it, and plan the next version with you as your needs grow."
+      }
+    }
   }
 }

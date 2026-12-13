@@ -1,0 +1,32 @@
+<section class="l-section meaning" id="meaning" aria-labelledby="meaning-title">
+  <div class="l-container">
+    <header class="section-header" data-reveal>
+      <span class="badge">{{t "meaning.eyebrow"}}</span>
+      <h2 id="meaning-title">{{t "meaning.title"}}</h2>
+      <p class="section-header__lead">{{t "meaning.lead"}}</p>
+    </header>
+
+    <!-- S · 2 · N: three cards on one route. The connecting line runs through the glyphs
+         (horizontal from lg, vertical below) and carries the journey gradient. -->
+    <ol class="l-section__body meaning__route" role="list" data-reveal="group">
+{{#each meaning.parts}}      <li class="meaning__part meaning__part--{{this.tone}}">
+        <div class="meaning__head">
+          <span class="meaning__glyph" aria-hidden="true">{{this.glyph}}</span>
+          <span class="meaning__dot" aria-hidden="true"></span>
+        </div>
+        <p class="meaning__label">{{t this.labelKey}}</p>
+        <h3 class="meaning__title">{{t this.titleKey}}</h3>
+        <p class="meaning__text">{{t this.textKey}}</p>
+      </li>
+{{/each}}    </ol>
+
+    <div class="meaning__between" data-reveal>
+      <p class="meaning__between-label">{{t "meaning.betweenLabel"}}</p>
+      <ol class="meaning__stages" role="list">
+{{#each meaning.stages}}        <li class="meaning__stage"><span class="meaning__stage-num" aria-hidden="true">{{@number}}</span>{{t this}}</li>
+{{/each}}      </ol>
+    </div>
+
+    <p class="meaning__slogan" data-reveal>{{t "meaning.slogan"}}</p>
+  </div>
+</section>

@@ -1,0 +1,322 @@
+/* Our work — one row per product: illustrated interface stage | text.
+   Desktop (lg): stage and text side by side; every second project flips sides.
+   The stage is a decorative mock interface built from tokens (no screenshot yet). */
+
+@layer sections {
+  .projects__list {
+    display: grid;
+    gap: var(--gap-3xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--gap-xl);
+  }
+
+  @media (min-width: 1024px) {
+    .project {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap-3xl);
+    }
+
+    .project:nth-child(even) .project__stage {
+      order: 2;
+    }
+  }
+
+  .project__stage {
+    display: grid;
+    place-items: center;
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface-inverse);
+    background-image: var(--gradient-panel);
+  }
+
+  .project--hesbatuk .project__stage {
+    background-color: var(--color-surface-tint-strong);
+    background-image: none;
+  }
+
+  .project__body {
+    display: grid;
+    justify-items: start;
+    gap: var(--gap-md);
+  }
+
+  .project__category {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+
+  .project__name {
+    font-family: var(--font-display);
+    font-size: var(--text-h2-size);
+    line-height: calc(var(--text-h2-lh) + var(--lh-adjust));
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text-heading);
+  }
+
+  .project__description {
+    font-size: var(--text-lead-size);
+    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+  }
+
+  .project__route {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    margin-block-start: var(--space-2);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-tint);
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-medium);
+    color: var(--color-primary);
+  }
+
+  /* ---- Mock interface (light window on the stage) ------------------------ */
+  .mock {
+    inline-size: 100%;
+    max-inline-size: var(--mock-max);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-fixed-surface);
+    color: var(--color-fixed-text);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mock__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    block-size: var(--mock-bar-h);
+    padding-inline: var(--space-4);
+    border-block-end: var(--border-width) solid var(--color-border);
+    background-color: var(--color-surface-alt);
+  }
+
+  .mock__dots {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .mock__dots i {
+    inline-size: var(--mock-dot);
+    block-size: var(--mock-dot);
+    border-radius: 50%;
+    background-color: var(--color-border-strong);
+  }
+
+  .mock__title {
+    font-family: var(--font-display);
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-semibold);
+    color: var(--color-fixed-heading);
+  }
+
+  .mock__body {
+    display: grid;
+    gap: var(--gap-sm);
+    padding: var(--space-4);
+  }
+
+  .mock__body--split {
+    grid-template-columns: var(--mock-side-w) minmax(0, 1fr);
+  }
+
+  .mock__side {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-block-start: var(--space-2);
+  }
+
+  .mock__nav {
+    block-size: var(--mock-nav-h);
+    border-radius: var(--radius-full);
+    background-color: var(--color-border);
+  }
+
+  .mock__nav--active {
+    background-color: var(--color-primary);
+  }
+
+  .mock__main {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .mock__row {
+    display: grid;
+    grid-template-columns: var(--mock-thumb) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-block-size: var(--mock-row-h);
+    padding: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .mock__thumb {
+    display: grid;
+    place-items: center;
+    inline-size: var(--mock-thumb);
+    block-size: var(--mock-thumb);
+    border-radius: var(--radius-tile);
+    background-color: var(--color-fixed-tint);
+    color: var(--color-fixed-icon);
+  }
+
+  .mock__lines {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  .mock__lines b {
+    overflow: hidden;
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mock__lines i,
+  .mock__line i {
+    display: block;
+    inline-size: var(--mock-line-w);
+    block-size: var(--mock-line-h);
+    border-radius: var(--radius-full);
+    background-color: var(--color-border);
+  }
+
+  .mock__pill {
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-caption-size);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  .mock__pill--ok {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+  }
+
+  .mock__pill--info {
+    background-color: var(--color-info-bg);
+    color: var(--color-info);
+  }
+
+  .mock__pill--warn {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+  }
+
+  /* Reservation timeline: three bookings on one track. */
+  .mock__timeline {
+    display: grid;
+    grid-template-columns: 2fr 1fr 3fr 2fr;
+    gap: var(--space-1);
+    margin-block-start: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-alt);
+  }
+
+  .mock__slot {
+    block-size: var(--mock-slot-h);
+    border-radius: var(--radius-sm);
+  }
+
+  .mock__slot--a {
+    grid-column: 1;
+    background-color: var(--color-route-start);
+  }
+
+  .mock__slot--b {
+    grid-column: 3;
+    background-color: var(--color-route-next);
+  }
+
+  .mock__slot--c {
+    grid-column: 4;
+    background-color: var(--color-surface-tint-strong);
+  }
+
+  /* POS: product tiles | receipt. */
+  .mock__body--pos {
+    grid-template-columns: minmax(0, 1fr) var(--mock-receipt-w);
+    align-items: start;
+  }
+
+  .mock__tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .mock__tile {
+    aspect-ratio: var(--mock-tile-ratio);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-alt);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  .mock__tile--active {
+    border: var(--border-width-accent) solid var(--color-primary);
+    background-color: var(--color-fixed-tint);
+  }
+
+  .mock__receipt {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-alt);
+    font-size: var(--text-caption-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mock__line,
+  .mock__total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .mock__line i {
+    inline-size: var(--mock-line-w-short);
+  }
+
+  .mock__total {
+    padding-block-start: var(--space-2);
+    border-block-start: var(--border-width) dashed var(--color-border-strong);
+    font-weight: var(--weight-bold);
+    color: var(--color-fixed-heading);
+  }
+
+  .mock__pay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: var(--weight-semibold);
+  }
+}

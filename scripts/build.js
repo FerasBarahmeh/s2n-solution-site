@@ -111,6 +111,8 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   // Content-gated sections (Sprint 08): each renders only when its content exists.
   const proof = await readJson(join(SRC, 'content', 'proof.json'));
   const faq = (await readJson(join(SRC, 'content', 'faq.json'))).items;
+  const meaning = await readJson(join(SRC, 'content', 'meaning.json'));
+  const projects = (await readJson(join(SRC, 'content', 'projects.json'))).items;
   const flags = {
     hasLogos: proof.logos.length >= 4,
     hasResults: proof.stats.length > 0 || Boolean(proof.testimonial),
@@ -118,7 +120,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   };
   const solutions = (await readJson(join(SRC, 'content', 'solutions.json'))).items
     .filter((s) => s.enabled)
-    .map((s) => ({ ...s, hasImage: assets.byId.get(s.assetId)?.status !== 'missing' }));
+    .map((s) => ({ ...s, hasImage: Boolean(s.assetId) && assets.byId.get(s.assetId)?.status !== 'missing' }));
   const solutionIds = new Set(solutions.map((s) => s.id));
   const defaultSolution = (solutions.find((s) => s.hasImage) ?? solutions[0])?.id ?? '';
   const challenges = (await readJson(join(SRC, 'content', 'challenges.json'))).items
@@ -188,6 +190,8 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
           }).replaceAll('<', '\\u003c')
         : '',
       hero,
+      meaning,
+      projects,
       steps,
       security,
       solutions,
@@ -195,6 +199,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       challenges,
       challengeCount: challenges.length,
       hasSocial: Object.values(site.social).some(Boolean),
+      hasContact: Boolean(site.email || site.phone || site.whatsapp),
       hasLegal: Boolean(site.privacyUrl || site.termsUrl),
       urls,
       paths: {
@@ -212,9 +217,10 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       organizationJsonLd: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'B360',
+        name: 'S2N Solution',
+        slogan: dict.meta.slogan,
         url: `${siteUrl}/`,
-        logo: `${siteUrl}${urls.brand}logo-b360-color.svg`,
+        logo: `${siteUrl}${urls.brand}logo-s2n-color.svg`,
         ...(site.email ? { email: site.email } : {}),
         ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
       }).replaceAll('<', '\\u003c'),
@@ -226,9 +232,10 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
         timeout: dict.form.timeout,
         rateLimited: dict.form.rateLimited,
         reference: dict.form.reference,
-        labels: { name: dict.form.name, school: dict.form.school, role: dict.form.role, phone: dict.form.phone, email: dict.form.email, students: dict.form.students, message: dict.form.message },
+        labels: { name: dict.form.name, company: dict.form.company, role: dict.form.role, phone: dict.form.phone, email: dict.form.email, stage: dict.form.stage, message: dict.form.message },
       }).replaceAll('<', '\\u003c'),
-      fontPreloads: locale === 'ar' ? ['cairo-arabic-variable.woff2'] : ['montserrat-latin-variable.woff2', 'montserrat-alternates-latin-600.woff2'],
+      // Preload only the fonts that are installed in src/fonts/ (see src/fonts/README.md).
+      fontPreloads: (locale === 'ar' ? ['ibm-plex-sans-arabic-400.woff2'] : ['ibm-plex-sans-latin-variable.woff2', 'sora-latin-variable.woff2']).filter((name) => fontFiles.some((f) => f.endsWith(name))),
     };
 
     const env = {
@@ -308,7 +315,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
     await cp(join(SRC, 'assets', 'brand', 'favicon.svg'), join(OUT, 'favicon.svg'));
   }
   // Social-sharing images and the logo referenced by structured data.
-  for (const name of ['og-en.png', 'og-ar.png', 'logo-b360-color.svg']) {
+  for (const name of ['og-en.png', 'og-ar.png', 'logo-s2n-color.svg']) {
     const file = join(SRC, 'assets', 'brand', name);
     if (existsSync(file)) await cp(file, join(OUT, urls.brand, name));
   }

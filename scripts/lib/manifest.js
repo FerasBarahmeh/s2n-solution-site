@@ -11,7 +11,7 @@ export const MANIFEST_PATH = join(ASSETS_DIR, 'assets.json');
 export const CACHE_DIR = join(ROOT, '.cache', 'img');
 export const DERIVATIVES_PATH = join(CACHE_DIR, 'manifest.json');
 /** Originals folder (read-only). Override with ASSETS_SRC. */
-export const SOURCE_DIR = process.env.ASSETS_SRC ? join(process.cwd(), process.env.ASSETS_SRC) : join(ROOT, '..', 'Assets');
+export const SOURCE_DIR = process.env.ASSETS_SRC ? join(process.cwd(), process.env.ASSETS_SRC) : join(ROOT, 'brand'); // S2N brand kit (originals)
 
 export async function loadManifest() {
   return JSON.parse(await readFile(MANIFEST_PATH, 'utf8'));

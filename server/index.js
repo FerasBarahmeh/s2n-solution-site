@@ -1,4 +1,4 @@
-// B360 Node.js server (node:http, no framework).
+// S2N Solution Node.js server (node:http, no framework).
 //
 //   npm run build && npm start      production: serves public/
 //   npm run dev                     development: same server + rebuild + live reload (scripts/dev.js)
@@ -94,7 +94,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   startServer(createApp({ dev: false }))
     .then(() => {
       const shown = config.host === '0.0.0.0' ? 'localhost' : config.host;
-      console.log(`B360 server → http://${shown}:${config.port}/  (serving public/)`);
+      console.log(`S2N server → http://${shown}:${config.port}/  (serving public/)`);
     })
     .catch(() => process.exit(1));
 }

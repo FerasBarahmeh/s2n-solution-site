@@ -1,75 +1,9 @@
 {
-  "$comment": "Solutions tabs. enabled:false hides a tab (Bus depends on decision D3). assetId must exist in src/assets/assets.json; a 'missing' asset shows a branded placeholder stage. bulletKeys may be empty. The first enabled solution with an available image is selected by default.",
+  "$comment": "S2N service areas: cards in the Services section and choices in the project form. enabled:false hides one. Ids are sent with the form, so keep them stable.",
   "items": [
-    {
-      "id": "console",
-      "icon": "layout-dashboard",
-      "assetId": "product-console",
-      "nameKey": "solutions.items.console.name",
-      "audienceKey": "solutions.items.console.audience",
-      "descriptionKey": "solutions.items.console.description",
-      "bulletKeys": ["solutions.items.console.b1", "solutions.items.console.b2"],
-      "enabled": true
-    },
-    {
-      "id": "attend",
-      "icon": "clipboard-check",
-      "assetId": "product-attend",
-      "nameKey": "solutions.items.attend.name",
-      "audienceKey": "solutions.items.attend.audience",
-      "descriptionKey": "solutions.items.attend.description",
-      "bulletKeys": ["solutions.items.attend.b1", "solutions.items.attend.b2", "solutions.items.attend.b3"],
-      "enabled": true
-    },
-    {
-      "id": "parents",
-      "icon": "smartphone",
-      "assetId": "product-parents",
-      "nameKey": "solutions.items.parents.name",
-      "audienceKey": "solutions.items.parents.audience",
-      "descriptionKey": "solutions.items.parents.description",
-      "bulletKeys": ["solutions.items.parents.b1", "solutions.items.parents.b2"],
-      "enabled": true
-    },
-    {
-      "id": "teachers",
-      "icon": "graduation-cap",
-      "assetId": "product-teachers",
-      "nameKey": "solutions.items.teachers.name",
-      "audienceKey": "solutions.items.teachers.audience",
-      "descriptionKey": "solutions.items.teachers.description",
-      "bulletKeys": ["solutions.items.teachers.b1", "solutions.items.teachers.b2", "solutions.items.teachers.b3"],
-      "enabled": true
-    },
-    {
-      "id": "pay",
-      "icon": "credit-card",
-      "assetId": "product-pay",
-      "nameKey": "solutions.items.pay.name",
-      "audienceKey": "solutions.items.pay.audience",
-      "descriptionKey": "solutions.items.pay.description",
-      "bulletKeys": ["solutions.items.pay.b1", "solutions.items.pay.b2", "solutions.items.pay.b3"],
-      "enabled": true
-    },
-    {
-      "id": "aicam",
-      "icon": "camera",
-      "assetId": "product-aicam",
-      "nameKey": "solutions.items.aicam.name",
-      "audienceKey": "solutions.items.aicam.audience",
-      "descriptionKey": "solutions.items.aicam.description",
-      "bulletKeys": ["solutions.items.aicam.b1", "solutions.items.aicam.b2"],
-      "enabled": true
-    },
-    {
-      "id": "bus",
-      "icon": "bus",
-      "assetId": "product-bus",
-      "nameKey": "solutions.items.bus.name",
-      "audienceKey": "solutions.items.bus.audience",
-      "descriptionKey": "solutions.items.bus.description",
-      "bulletKeys": [],
-      "enabled": true
-    }
+    { "id": "software", "icon": "code", "nameKey": "solutions.items.software.name", "descriptionKey": "solutions.items.software.description", "bulletKeys": ["solutions.items.software.b1", "solutions.items.software.b2", "solutions.items.software.b3"], "enabled": true },
+    { "id": "systems", "icon": "layers", "nameKey": "solutions.items.systems.name", "descriptionKey": "solutions.items.systems.description", "bulletKeys": ["solutions.items.systems.b1", "solutions.items.systems.b2", "solutions.items.systems.b3"], "enabled": true },
+    { "id": "it", "icon": "server", "nameKey": "solutions.items.it.name", "descriptionKey": "solutions.items.it.description", "bulletKeys": ["solutions.items.it.b1", "solutions.items.it.b2", "solutions.items.it.b3"], "enabled": true },
+    { "id": "transformation", "icon": "compass", "nameKey": "solutions.items.transformation.name", "descriptionKey": "solutions.items.transformation.description", "bulletKeys": ["solutions.items.transformation.b1", "solutions.items.transformation.b2", "solutions.items.transformation.b3"], "enabled": true }
   ]
 }
