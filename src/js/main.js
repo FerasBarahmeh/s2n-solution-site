@@ -6,6 +6,7 @@ const modules = [
   ['[data-js="menu-button"]', () => import('./drawer.js')],
   ['[data-js="tabs"]', () => import('./tabs.js')],
   ['[data-js="demo-form"]', () => import('./demo-form.js')],
+  ['[data-js="player"]', () => import('./player.js')],
   ['[data-reveal], [data-count-to]', () => import('./reveal.js')],
 ];
 

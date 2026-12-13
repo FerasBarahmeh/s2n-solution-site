@@ -1,7 +1,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{t "meta.title"}}</title>
-  <meta name="description" content="{{t "meta.description"}}">
+  <title>{{#if pageTitle}}{{pageTitle}}{{else}}{{t "meta.title"}}{{/if}}</title>
+  <meta name="description" content="{{#if pageDescription}}{{pageDescription}}{{else}}{{t "meta.description"}}{{/if}}">
   <link rel="canonical" href="{{canonical}}">
   <link rel="alternate" hreflang="en" href="{{alternates.en}}">
   <link rel="alternate" hreflang="ar" href="{{alternates.ar}}">
@@ -9,8 +9,8 @@
   <meta name="theme-color" content="{{site.themeColor}}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{t "meta.siteName"}}">
-  <meta property="og:title" content="{{t "meta.title"}}">
-  <meta property="og:description" content="{{t "meta.description"}}">
+  <meta property="og:title" content="{{#if pageTitle}}{{pageTitle}}{{else}}{{t "meta.title"}}{{/if}}">
+  <meta property="og:description" content="{{#if pageDescription}}{{pageDescription}}{{else}}{{t "meta.description"}}{{/if}}">
   <meta property="og:url" content="{{canonical}}">
   <meta property="og:locale" content="{{t "_meta.ogLocale"}}">
   <meta property="og:image" content="{{ogImage}}">

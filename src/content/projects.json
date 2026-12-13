@@ -1,5 +1,5 @@
 {
-  "$comment": "Products built by S2N. mock picks the decorative interface illustration drawn in partials/projects.html (no screenshots yet; swap in real ones through assets.json when they exist). url null hides the link.",
+  "$comment": "Products built by S2N. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it).",
   "items": [
     {
       "id": "assetflow",
@@ -8,7 +8,77 @@
       "isAssetflow": true,
       "categoryKey": "projects.items.assetflow.category",
       "descriptionKey": "projects.items.assetflow.description",
-      "bulletKeys": ["projects.items.assetflow.b1", "projects.items.assetflow.b2", "projects.items.assetflow.b3"],
+      "headlineKey": "projects.items.assetflow.headline",
+      "challengeKey": "projects.items.assetflow.overview1",
+      "solutionKey": "projects.items.assetflow.overview2",
+      "audienceKey": "projects.items.assetflow.audience",
+      "platformKey": null,
+      "techs": [],
+      "poster": null,
+      "videos": [
+        {
+          "groupKey": null,
+          "videos": [
+            {
+              "titleKey": "projects.items.assetflow.video1",
+              "youtube": null,
+              "src": null,
+              "duration": null
+            },
+            {
+              "titleKey": "projects.items.assetflow.video2",
+              "youtube": null,
+              "src": null,
+              "duration": null
+            },
+            {
+              "titleKey": "projects.items.assetflow.video3",
+              "youtube": null,
+              "src": null,
+              "duration": null
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "asset": null,
+          "captionKey": "projects.items.assetflow.shot1"
+        },
+        {
+          "asset": null,
+          "captionKey": "projects.items.assetflow.shot2"
+        },
+        {
+          "asset": null,
+          "captionKey": "projects.items.assetflow.shot3"
+        },
+        {
+          "asset": null,
+          "captionKey": "projects.items.assetflow.shot4"
+        },
+        {
+          "asset": null,
+          "captionKey": "projects.items.assetflow.shot5"
+        }
+      ],
+      "features": [
+        {
+          "icon": "database",
+          "titleKey": "projects.items.assetflow.b1",
+          "textKey": "projects.items.assetflow.f1"
+        },
+        {
+          "icon": "calendar-check",
+          "titleKey": "projects.items.assetflow.b2",
+          "textKey": "projects.items.assetflow.f2"
+        },
+        {
+          "icon": "layout-dashboard",
+          "titleKey": "projects.items.assetflow.b3",
+          "textKey": "projects.items.assetflow.f3"
+        }
+      ],
       "url": null
     },
     {
@@ -18,7 +88,187 @@
       "isHesbatuk": true,
       "categoryKey": "projects.items.hesbatuk.category",
       "descriptionKey": "projects.items.hesbatuk.description",
-      "bulletKeys": ["projects.items.hesbatuk.b1", "projects.items.hesbatuk.b2", "projects.items.hesbatuk.b3"],
+      "headlineKey": "projects.items.hesbatuk.headline",
+      "challengeKey": "projects.items.hesbatuk.overview1",
+      "solutionKey": "projects.items.hesbatuk.overview2",
+      "audienceKey": "projects.items.hesbatuk.audience",
+      "platformKey": null,
+      "techs": [],
+      "poster": {
+        "ar": "hesbatuk-overview-ar",
+        "en": "hesbatuk-overview-en"
+      },
+      "videos": [
+        {
+          "groupKey": "projects.items.hesbatuk.g1",
+          "videos": [
+            {
+              "titleKey": "projects.items.hesbatuk.v02",
+              "youtube": "ZRa7abaGukM",
+              "src": null,
+              "duration": "0:54"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v03",
+              "youtube": "QrZZGjiL6f4",
+              "src": null,
+              "duration": "1:17"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v04",
+              "youtube": "L-4iEgu2nX8",
+              "src": null,
+              "duration": "1:00"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.hesbatuk.g2",
+          "videos": [
+            {
+              "titleKey": "projects.items.hesbatuk.v05",
+              "youtube": "AvI9Wb19tAo",
+              "src": null,
+              "duration": "0:48"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v06",
+              "youtube": "I92aTLL8-rw",
+              "src": null,
+              "duration": "0:49"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v07",
+              "youtube": "BrtqR6KzR1c",
+              "src": null,
+              "duration": "0:47"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v08",
+              "youtube": "980xqcwNLwU",
+              "src": null,
+              "duration": "0:47"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v09",
+              "youtube": "526lED5qgKM",
+              "src": null,
+              "duration": "0:46"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.hesbatuk.g3",
+          "videos": [
+            {
+              "titleKey": "projects.items.hesbatuk.v10",
+              "youtube": "Q7YiZhBjRUM",
+              "src": null,
+              "duration": "2:09"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v11",
+              "youtube": "HEwQqET7toE",
+              "src": null,
+              "duration": "0:17"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.hesbatuk.g4",
+          "videos": [
+            {
+              "titleKey": "projects.items.hesbatuk.v12",
+              "youtube": null,
+              "src": null,
+              "duration": "1:10"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v13",
+              "youtube": null,
+              "src": null,
+              "duration": "1:41"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v14",
+              "youtube": null,
+              "src": null,
+              "duration": "0:46"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.hesbatuk.g5",
+          "videos": [
+            {
+              "titleKey": "projects.items.hesbatuk.v15",
+              "youtube": null,
+              "src": null,
+              "duration": "1:20"
+            },
+            {
+              "titleKey": "projects.items.hesbatuk.v16",
+              "youtube": null,
+              "src": null,
+              "duration": "0:47"
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "asset": {
+            "ar": "hesbatuk-pos-ar",
+            "en": "hesbatuk-pos-en"
+          },
+          "captionKey": "projects.items.hesbatuk.shot1"
+        },
+        {
+          "asset": {
+            "ar": "hesbatuk-shift-close-ar",
+            "en": "hesbatuk-shift-close-en"
+          },
+          "captionKey": "projects.items.hesbatuk.shot2"
+        },
+        {
+          "asset": {
+            "ar": "hesbatuk-inventory-ar",
+            "en": "hesbatuk-inventory-en"
+          },
+          "captionKey": "projects.items.hesbatuk.shot3"
+        },
+        {
+          "asset": {
+            "ar": "hesbatuk-delivery-ar",
+            "en": "hesbatuk-delivery-en"
+          },
+          "captionKey": "projects.items.hesbatuk.shot4"
+        },
+        {
+          "asset": {
+            "ar": "hesbatuk-updates-ar",
+            "en": "hesbatuk-updates-en"
+          },
+          "captionKey": "projects.items.hesbatuk.shot5"
+        }
+      ],
+      "features": [
+        {
+          "icon": "shopping-cart",
+          "titleKey": "projects.items.hesbatuk.b1",
+          "textKey": "projects.items.hesbatuk.f1"
+        },
+        {
+          "icon": "package",
+          "titleKey": "projects.items.hesbatuk.b2",
+          "textKey": "projects.items.hesbatuk.f2"
+        },
+        {
+          "icon": "trending-up",
+          "titleKey": "projects.items.hesbatuk.b3",
+          "textKey": "projects.items.hesbatuk.f3"
+        }
+      ],
       "url": null
     }
   ]

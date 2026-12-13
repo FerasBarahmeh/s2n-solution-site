@@ -1,13 +1,13 @@
 {
   "$comment": "Site-wide facts. null hides the item. Only verified S2N information goes here: email, phone and social handles are still to be confirmed by S2N.",
-  "email": null,
-  "phone": null,
-  "whatsapp": null,
-  "address": null,
+  "email": "support@s2nsolution.com",
+  "phone": "+962785102996",
+  "whatsapp": "+962785102996",
+  "address": "Zarqa, Jordan",
   "social": {
     "linkedin": null,
-    "instagram": null,
-    "facebook": null
+    "instagram": "https://www.instagram.com/s2nsolution?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==",
+    "facebook": "https://www.facebook.com/profile.php?id=61597026190020"
   },
   "privacyUrl": null,
   "termsUrl": null,

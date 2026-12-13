@@ -90,6 +90,28 @@
     --mock-tile-ratio: 1;
     --mock-receipt-w: 42%;
 
+    /* ---- Project pages ---------------------------------------------------- */
+    --color-surface-tint-next: var(--teal-50); /* the N (solution) tint */
+    --color-whatsapp: var(--whatsapp-600);
+    --color-whatsapp-hover: var(--whatsapp-700);
+    --video-ratio: 16 / 9;
+    --player-play-size: 5rem; /* 80 */
+    --player-play-size-sm: 3.5rem; /* 56: phones */
+    --chapters-w: 22.5rem; /* 360 */
+    --chapters-h-mobile: 24rem; /* 384 */
+    --color-chapter-count: var(--cyan-400);
+    --project-facts-min: 20rem; /* 320 */
+    --project-num-size: var(--size-14);
+    --shot-ratio: 1200 / 627; /* project marketing cards */
+    --color-lightbox: var(--overlay-ink-a88); /* zoomed screenshot backdrop */
+    --lightbox-w: min(75rem, 94vw, 160vh); /* 160vh keeps a 1.91:1 image inside ~84vh */
+    --lightbox-from: 0.82; /* zoom-in start scale */
+    --journey-mark: 2.75rem; /* 44 */
+    --journey-line-inset: 10%;
+    --player-shade-stop: 60%;
+    --journey-step-min: 8.5rem; /* 136 */
+    --overview-dot: 0.75rem; /* 12 */
+
     /* ---- Demo CTA --------------------------------------------------------- */
     --demo-next-dot: 0.75rem; /* 12 */
     --demo-success-mark: var(--space-10); /* 80 */

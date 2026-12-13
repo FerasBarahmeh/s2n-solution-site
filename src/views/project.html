@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+{{> partials/head}}
+</head>
+<body id="top">
+  <a class="u-skip-link" href="#content">{{t "a11y.skip"}}</a>
+  {{> partials/header}}
+
+  <main id="content" tabindex="-1">
+{{#each projectList}}    
+    <section class="l-panel project-hero" aria-labelledby="project-title">
+      <div class="l-container project-hero__grid">
+        <div class="project-hero__text">
+          <nav aria-label="{{t "projects.page.breadcrumb"}}">
+            <ol class="breadcrumb" role="list">
+              <li><a href="{{@root.paths.home}}">{{t "projects.page.home"}}</a></li>
+              <li><a href="{{@root.paths.home}}#work">{{t "projects.page.work"}}</a></li>
+              <li aria-current="page">{{this.name}}</li>
+            </ol>
+          </nav>
+          <span class="badge project-hero__badge">{{icon this.icon size="sm"}}{{t this.categoryKey}}</span>
+          <h1 class="project-hero__title" id="project-title">{{this.name}}</h1>
+          <p class="project-hero__lead">{{t this.descriptionKey}}</p>
+          <div class="project-hero__actions">
+            <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="#videos">{{icon "play" size="sm" class="btn__icon icon--fill"}}{{t "projects.page.watchTour"}}</a>
+            <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "projects.page.startSimilar"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+          </div>
+          <dl class="project-hero__facts">
+            <div><dt>{{t "projects.page.factAudience"}}</dt><dd>{{t this.audienceKey}}</dd></div>
+            <div><dt>{{t "projects.page.factBuilt"}}</dt><dd>{{t "projects.page.factBuiltValue"}}</dd></div>
+{{#if this.platformKey}}            <div><dt>{{t "projects.page.factPlatform"}}</dt><dd>{{t this.platformKey}}</dd></div>
+{{/if}}          </dl>
+        </div>
+
+        <div class="project-hero__stage" aria-hidden="true">
+{{> partials/project-mock}}        </div>
+      </div>
+    </section>
+
+ 
+    <section class="l-section l-section--alt project-tour" id="videos" aria-labelledby="tour-title">
+      <div class="l-container">
+        <div class="project-tour__head" data-reveal>
+          <header class="section-header">
+            <span class="badge">{{icon "video" size="sm"}}{{t "projects.page.tourEyebrow"}}</span>
+            <h2 id="tour-title">{{@root.tourTitle}}</h2>
+          </header>
+          <p class="project-tour__total"><b>{{@root.videoCount}}</b> {{t "projects.page.videoUnit"}}{{#if @root.totalDuration}} · <b>{{@root.totalDuration}}</b> {{t "projects.page.minuteUnit"}}{{/if}}</p>
+        </div>
+
+        <div class="l-section__body player" data-js="player">
+          <div class="player__screen{{#if @root.videoReady}}{{else}} dev-placeholder{{/if}}">
+{{#if @root.hasPoster}}            {{picture @root.poster sizes="(min-width: 1024px) 760px, 92vw" class="player__poster"}}
+{{/if}}            <div class="player__shade" aria-hidden="true"></div>
+{{#if @root.videoReady}}            <a class="player__start" href="{{#if @root.video.youtube}}https://www.youtube.com/watch?v={{@root.video.youtube}}{{else}}{{@root.video.src}}{{/if}}" rel="noopener" target="_blank" data-js="player-start" data-youtube="{{@root.video.youtube}}" data-src="{{@root.video.src}}" data-title="{{t @root.video.titleKey}}">
+              <span class="player__play">{{icon "play" class="icon--fill"}}</span>
+              <span class="u-visually-hidden">{{t "projects.page.play"}}: {{t @root.video.titleKey}}</span>
+            </a>
+{{else}}            <p class="player__soon"><span class="player__play player__play--soon">{{icon "video"}}</span><span>{{t "projects.page.videoSoon"}}</span></p>
+{{/if}}            <div class="player__meta" aria-hidden="true">
+              <p class="player__count">{{t "projects.page.videoOf"}} <span data-js="player-num">{{@root.video.number}}</span> {{t "projects.page.of"}} {{@root.videoCount}}</p>
+              <p class="player__title" data-js="player-title">{{t @root.video.titleKey}}</p>
+            </div>
+          </div>
+
+          <div class="chapters">
+            <div class="chapters__panel">
+              <p class="chapters__head"><span>{{t "projects.page.listTitle"}}</span><span class="chapters__count"><span data-js="player-num">{{@root.video.number}}</span>/{{@root.videoCount}}</span></p>
+              <div class="chapters__scroll">
+{{#each @root.videoGroups}}{{#if this.groupKey}}                <p class="chapters__group">{{t this.groupKey}}</p>
+{{/if}}                <ul class="chapters__list" role="list">
+{{#each this.items}}                  <li>
+                    <button class="chapter" type="button" data-js="player-item" data-youtube="{{this.youtube}}" data-src="{{this.src}}" data-title="{{t this.titleKey}}" data-number="{{this.number}}" aria-pressed="{{#if this.first}}true{{else}}false{{/if}}"{{#unless this.ready}} disabled{{/unless}}>
+                      <span class="chapter__num">{{#if this.ready}}{{this.number}}{{else}}{{icon "lock" size="sm"}}{{/if}}</span>
+                      <span class="chapter__title">{{t this.titleKey}}</span>
+                      <span class="chapter__time">{{#if this.ready}}{{#if this.duration}}{{this.duration}}{{/if}}{{else}}{{t "projects.page.soon"}}{{/if}}</span>
+                    </button>
+                  </li>
+{{/each}}                </ul>
+{{/each}}              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="l-section project-overview" aria-labelledby="overview-title">
+      <div class="l-container project-overview__grid">
+        <div class="project-overview__text" data-reveal>
+          <header class="section-header">
+            <span class="badge">{{t "projects.page.overview"}}</span>
+            <h2 id="overview-title">{{t this.headlineKey}}</h2>
+          </header>
+          <div class="project-overview__pair">
+            <div class="project-overview__card project-overview__card--start">
+              <p class="project-overview__label"><span class="project-overview__dot" aria-hidden="true"></span>S · {{t "projects.page.challenge"}}</p>
+              <p class="project-overview__para">{{t this.challengeKey}}</p>
+            </div>
+            <div class="project-overview__card project-overview__card--next">
+              <p class="project-overview__label"><span class="project-overview__dot" aria-hidden="true"></span>N · {{t "projects.page.solution"}}</p>
+              <p class="project-overview__para">{{t this.solutionKey}}</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card card--elevated project-facts" aria-labelledby="facts-title" data-reveal>
+          <span class="project-facts__route" aria-hidden="true"></span>
+          <h3 class="project-facts__title" id="facts-title">{{t "projects.page.facts"}}</h3>
+          <dl class="project-facts__list">
+            <div class="project-facts__row"><dt>{{t "projects.page.factCategory"}}</dt><dd>{{t this.categoryKey}}</dd></div>
+            <div class="project-facts__row"><dt>{{t "projects.page.factAudience"}}</dt><dd>{{t this.audienceKey}}</dd></div>
+            <div class="project-facts__row"><dt>{{t "projects.page.factScope"}}</dt><dd>{{t "projects.page.factScopeValue"}}</dd></div>
+{{#if this.techs}}            <div class="project-facts__row"><dt>{{t "projects.page.factTech"}}</dt><dd><ul class="project-facts__tags" role="list">{{#each this.techs}}<li>{{this}}</li>{{/each}}</ul></dd></div>
+{{/if}}          </dl>
+{{#if this.url}}          <a class="btn btn--secondary btn--block" href="{{this.url}}" rel="noopener" target="_blank">{{t "projects.page.visit"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+{{/if}}        </aside>
+      </div>
+    </section>
+
+{{#if @root.gallery}}   
+    <section class="l-section l-section--alt project-gallery" aria-labelledby="gallery-title">
+      <div class="l-container">
+        <header class="section-header" data-reveal>
+          <span class="badge">{{t "projects.page.galleryEyebrow"}}</span>
+          <h2 id="gallery-title">{{@root.galleryTitle}}</h2>
+          <p class="section-header__lead">{{t "projects.page.galleryLead"}}</p>
+        </header>
+        <ul class="l-section__body project-gallery__grid" role="list" data-reveal="group">
+{{#each @root.gallery}}          <li class="shot{{#if this.large}} shot--large{{/if}}" id="shot-{{@number}}">
+            <span class="shot__anchor" id="shot-{{@number}}-closed"></span>
+            <figure class="shot__figure">
+{{#if this.hasImage}}              <!-- Click to zoom: pure CSS (:target). The backdrop link closes it. -->
+              <a class="shot__zoom" href="#shot-{{@number}}" aria-label="{{t "projects.page.zoom"}}: {{t this.captionKey}}">
+                <span class="shot__frame">{{picture this.asset sizes="(min-width: 1024px) 1200px, 94vw" class="shot__img"}}</span>
+              </a>
+              <a class="shot__close" href="#shot-{{@number}}-closed" aria-label="{{t "projects.page.zoomClose"}}">{{icon "x" size="lg"}}</a>
+{{else}}              <div class="shot__frame shot__frame--empty dev-placeholder">{{icon "camera"}}<span>{{t "projects.page.shotSoon"}}</span></div>
+{{/if}}              <figcaption class="shot__caption">{{t this.captionKey}}</figcaption>
+            </figure>
+          </li>
+{{/each}}        </ul>
+      </div>
+    </section>
+{{/if}}
+ 
+    <section class="l-section project-features" aria-labelledby="features-title">
+      <div class="l-container">
+        <header class="section-header" data-reveal>
+          <span class="badge">{{t "projects.page.featuresEyebrow"}}</span>
+          <h2 id="features-title">{{t "projects.page.featuresTitle"}}</h2>
+        </header>
+        <ul class="l-section__body l-grid--cards project-features__list" role="list" data-reveal="group">
+{{#each this.features}}          <li class="card card--fill project-feature">
+            <span class="project-feature__top">
+              <span class="icon-tile">{{icon this.icon}}</span>
+              <span class="project-feature__num" aria-hidden="true">0{{@number}}</span>
+            </span>
+            <h3 class="card__title">{{t this.titleKey}}</h3>
+            <p class="card__text">{{t this.textKey}}</p>
+          </li>
+{{/each}}        </ul>
+      </div>
+    </section>
+
+ 
+    <section class="l-section l-section--flush-top project-journey" aria-labelledby="journey-title">
+      <div class="l-container">
+        <div class="project-journey__box" data-reveal>
+          <div class="project-journey__head">
+            <h2 class="project-journey__title" id="journey-title">{{@root.journeyTitle}}</h2>
+            <p class="project-journey__note">{{t "projects.route"}}</p>
+          </div>
+          <ol class="project-journey__track" role="list">
+            <li class="journey-step journey-step--1"><span class="journey-step__mark" aria-hidden="true">S</span><span class="journey-step__title">{{t "projects.page.journey.s1.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s1.text"}}</span></li>
+            <li class="journey-step journey-step--2"><span class="journey-step__mark" aria-hidden="true">2</span><span class="journey-step__title">{{t "projects.page.journey.s2.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s2.text"}}</span></li>
+            <li class="journey-step journey-step--3"><span class="journey-step__mark" aria-hidden="true">3</span><span class="journey-step__title">{{t "projects.page.journey.s3.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s3.text"}}</span></li>
+            <li class="journey-step journey-step--4"><span class="journey-step__mark" aria-hidden="true">4</span><span class="journey-step__title">{{t "projects.page.journey.s4.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s4.text"}}</span></li>
+            <li class="journey-step journey-step--5"><span class="journey-step__mark" aria-hidden="true">N</span><span class="journey-step__title">{{t "projects.page.journey.s5.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s5.text"}}</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="l-panel project-cta" aria-labelledby="project-cta-title">
+      <div class="l-container project-cta__inner">
+        <div class="project-cta__text">
+          <h2 id="project-cta-title">{{t "projects.page.ctaTitle"}}</h2>
+          <p class="project-cta__lead">{{t "projects.page.ctaText"}}</p>
+        </div>
+        <div class="project-cta__actions">
+          <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "cta.bookDemo"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+{{#if @root.site.whatsapp}}          <a class="btn btn--whatsapp btn--lg btn--block-mobile" href="https://wa.me/{{@root.site.whatsapp}}" rel="noopener" target="_blank">{{icon "whatsapp" size="sm" class="btn__icon"}}{{t "projects.page.whatsapp"}}</a>
+{{/if}}        </div>
+      </div>
+    </section>
+{{/each}}
+{{#if nextProject}}   
+    <nav class="l-section project-next" aria-label="{{t "projects.page.next"}}">
+      <div class="l-container project-next__inner">
+        <a class="link project-next__back" href="{{paths.home}}#work">{{t "projects.page.back"}}</a>
+        <a class="card card--interactive project-next__card" href="{{nextProject.href}}">
+          <span class="icon-tile">{{icon nextProject.icon}}</span>
+          <span class="project-next__text">
+            <span class="project-next__label">{{t "projects.page.next"}}</span>
+            <span class="project-next__name">{{nextProject.name}}</span>
+            <span class="project-next__category">{{t nextProject.categoryKey}}</span>
+          </span>
+          {{icon "arrow-right" dir class="project-next__arrow"}}
+        </a>
+      </div>
+    </nav>
+{{/if}}  </main>
+
+  {{> partials/footer}}
+  {{> partials/drawer}}
+</body>
+</html>

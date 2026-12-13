@@ -198,7 +198,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       defaultSolution,
       challenges,
       challengeCount: challenges.length,
-      hasSocial: Object.values(site.social).some(Boolean),
+      hasSocial: Object.values(site.social).some(Boolean) || Boolean(site.whatsapp),
       hasContact: Boolean(site.email || site.phone || site.whatsapp),
       hasLegal: Boolean(site.privacyUrl || site.termsUrl),
       urls,
@@ -277,7 +277,63 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       },
     };
 
-    for (const page of PAGES) {
+    // One page per project: /projects/{id}/ (and /ar/projects/{id}/).
+    const projectPages = projects.map((project, i) => {
+      const next = projects[(i + 1) % projects.length];
+      const path = (l, id = project.id) => `${l === 'en' ? '/' : `/${l}/`}projects/${id}/`;
+      const ready = (v) => Boolean(v.youtube || v.src);
+      // projects.json: videos = [{ groupKey, videos: [...] }]. Flatten for numbering; keep the groups for the list.
+      const flat = (project.videos ?? []).flatMap((g) => g.videos ?? []);
+      // The player starts on the first video that has a link.
+      const startAt = Math.max(0, flat.findIndex(ready));
+      const videos = flat.map((v, n) => ({ ...v, number: n + 1, ready: ready(v), first: n === startAt }));
+      let counter = 0;
+      const videoGroups = (project.videos ?? []).map((g) => ({ groupKey: g.groupKey ?? null, items: (g.videos ?? []).map(() => videos[counter++]) }));
+      // An image can be one asset id, or { ar, en } ids when the picture has text in it.
+      const pick = (a) => (a && typeof a === 'object' ? (a[locale] ?? a.en ?? null) : a ?? null);
+      const usable = (id) => Boolean(id) && assets.byId.get(id)?.status !== 'missing';
+      const poster = pick(project.poster);
+      const hasPoster = usable(poster);
+      // Screenshots: supplied ones always; empty frames only in development builds.
+      const gallery = (project.gallery ?? [])
+        .map((g, n) => ({ ...g, asset: pick(g.asset), large: n === 0 }))
+        .map((g) => ({ ...g, hasImage: usable(g.asset) }))
+        .filter((g) => g.hasImage || dev);
+      const named = (key) => t(key, 'build.js').replace('{name}', project.name);
+      return {
+        view: 'project',
+        out: `projects/${project.id}/index.html`,
+        vars: {
+          project,
+          projectList: [project],
+          nextProject: next.id === project.id ? null : { ...next, href: path(locale, next.id) },
+          videos,
+          video: videos[startAt] ?? null,
+          videoReady: videos.some((v) => v.ready),
+          videoGroups,
+          totalDuration: (() => {
+            if (!videos.length || videos.some((v) => !/^\d+:\d\d$/.test(v.duration ?? ''))) return null;
+            const secs = videos.reduce((sum, v) => { const [m, sec] = v.duration.split(':').map(Number); return sum + m * 60 + sec; }, 0);
+            return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+          })(),
+          tourTitle: named('projects.page.tourTitle'),
+          videoCount: videos.length,
+          hasPlaylist: videos.length > 1,
+          hasPoster,
+          poster,
+          gallery,
+          galleryTitle: named('projects.page.galleryTitle'),
+          journeyTitle: named('projects.page.journeyTitle'),
+          pageTitle: `${project.name} · ${t(project.categoryKey, 'build.js')} | S2N Solution`,
+          pageDescription: t(project.descriptionKey, 'build.js'),
+          canonical: `${siteUrl}${path(locale)}`,
+          alternates: { en: `${siteUrl}${path('en')}`, ar: `${siteUrl}${path('ar')}` },
+          paths: { home: basePath, en: path('en'), ar: path('ar'), alternate: path(other) },
+        },
+      };
+    });
+
+    for (const page of [...PAGES, ...projectPages]) {
       const file = join(SRC, 'views', `${page.view}.html`);
       // Section links: "#id" on the home page, "/#id" (or "/ar/#id") on other pages.
       const isHome = page.view === 'index';
@@ -327,6 +383,14 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
     join(OUT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
       ['/', '/ar/'].map((p) => `  <url><loc>${siteUrl}${p}</loc>${alternates}</url>\n`).join('') +
+      projects
+        .flatMap((project) => {
+          const en = `${siteUrl}/projects/${project.id}/`;
+          const ar = `${siteUrl}/ar/projects/${project.id}/`;
+          const alt = `<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="ar" href="${ar}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
+          return [en, ar].map((loc) => `  <url><loc>${loc}</loc>${alt}</url>\n`);
+        })
+        .join('') +
       '</urlset>\n',
   );
 

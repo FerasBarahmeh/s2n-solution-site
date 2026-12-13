@@ -21,6 +21,8 @@
     --teal-50: #e7f7f8;
     --teal-600: #0e9aa7; /* S2N Teal: decoration / large text only (3.4:1) */
     --teal-700: #0b7f86; /* S2N Teal ink: 4.8:1 with white */
+    --whatsapp-600: #12804a; /* WhatsApp green, darkened: 5.0:1 with white */
+    --whatsapp-700: #0e6a3d;
     --cyan-400: #1cc8db; /* S2N Cyan */
 
     /* ---- Ink (navy-tinted neutrals for text) ----------------------------- */
@@ -67,6 +69,7 @@
     --shadow-ink-a12: rgb(11 31 58 / 0.12);
     --shadow-ink-a22: rgb(11 31 58 / 0.22);
     --overlay-ink-a48: rgb(11 31 58 / 0.48);
+    --overlay-ink-a88: rgb(6 18 36 / 0.88);
 
     /* ---- Font sizes (rem, 1rem = 16px) ----------------------------------- */
     --size-12: 0.75rem;

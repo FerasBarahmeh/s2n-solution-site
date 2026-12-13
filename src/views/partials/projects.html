@@ -7,48 +7,31 @@
     </header>
 
     <ul class="l-section__body projects__list" role="list">
-{{#each projects}}      <li class="project project--{{this.id}}" data-reveal>
-        <!-- Illustrative interface (decorative, not a screenshot or live data). -->
+      {{#each projects}}
+      <li class="project project--{{this.id}}" data-reveal>
         <div class="project__stage" aria-hidden="true">
-          <div class="mock">
-            <div class="mock__bar"><span class="mock__dots"><i></i><i></i><i></i></span><span class="mock__title">{{this.name}}</span></div>
-{{#if this.isAssetflow}}            <div class="mock__body mock__body--split">
-              <div class="mock__side">
-                <span class="mock__nav mock__nav--active"></span><span class="mock__nav"></span><span class="mock__nav"></span><span class="mock__nav"></span>
-              </div>
-              <div class="mock__main">
-                <div class="mock__row"><span class="mock__thumb">{{icon "package" size="sm"}}</span><span class="mock__lines"><b>{{t "projects.mock.asset1"}}</b><i></i></span><span class="mock__pill mock__pill--ok">{{t "projects.mock.available"}}</span></div>
-                <div class="mock__row"><span class="mock__thumb">{{icon "package" size="sm"}}</span><span class="mock__lines"><b>{{t "projects.mock.asset2"}}</b><i></i></span><span class="mock__pill mock__pill--info">{{t "projects.mock.reserved"}}</span></div>
-                <div class="mock__row"><span class="mock__thumb">{{icon "package" size="sm"}}</span><span class="mock__lines"><b>{{t "projects.mock.asset3"}}</b><i></i></span><span class="mock__pill mock__pill--warn">{{t "projects.mock.inUse"}}</span></div>
-                <div class="mock__timeline"><span class="mock__slot mock__slot--a"></span><span class="mock__slot mock__slot--b"></span><span class="mock__slot mock__slot--c"></span></div>
-              </div>
-            </div>
-{{/if}}{{#if this.isHesbatuk}}            <div class="mock__body mock__body--pos">
-              <div class="mock__tiles">
-                <span class="mock__tile"></span><span class="mock__tile"></span><span class="mock__tile mock__tile--active"></span>
-                <span class="mock__tile"></span><span class="mock__tile"></span><span class="mock__tile"></span>
-              </div>
-              <div class="mock__receipt">
-                <span class="mock__line"><i></i><b>12.50</b></span>
-                <span class="mock__line"><i></i><b>4.00</b></span>
-                <span class="mock__line"><i></i><b>7.25</b></span>
-                <span class="mock__total"><span>{{t "projects.mock.total"}}</span><b>23.75</b></span>
-                <span class="mock__pay">{{icon "check" size="sm"}}{{t "projects.mock.paid"}}</span>
-              </div>
-            </div>
-{{/if}}          </div>
+          {{> partials/project-mock}}
         </div>
 
         <div class="project__body">
-          <span class="badge badge--plain project__category">{{icon this.icon size="sm"}}{{t this.categoryKey}}</span>
+          <span class="badge badge--plain project__category"
+            >{{icon this.icon size="sm"}}{{t this.categoryKey}}</span
+          >
           <h3 class="project__name">{{this.name}}</h3>
           <p class="project__description">{{t this.descriptionKey}}</p>
-          <ul class="feature-list" role="list">
-{{#each this.bulletKeys}}            <li class="feature-list__item">{{t this}}</li>
-{{/each}}          </ul>
-          <p class="project__route">{{icon "git-branch" size="sm"}}<span>{{t "projects.route"}}</span></p>
+          <p class="project__route">
+            {{icon "git-branch" size="sm"}}<span>{{t "projects.route"}}</span>
+          </p>
+          <a
+            class="btn btn--primary btn--lg btn--block-mobile project__more"
+            href="{{@root.paths.home}}projects/{{this.id}}/"
+            >{{t "projects.viewProject"}}<span class="u-visually-hidden"
+              >: {{this.name}}</span
+            >{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a
+          >
         </div>
       </li>
-{{/each}}    </ul>
+      {{/each}}
+    </ul>
   </div>
 </section>

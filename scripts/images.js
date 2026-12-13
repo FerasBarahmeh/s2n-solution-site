@@ -75,7 +75,7 @@ async function main() {
     }
 
     const key = sha256Text(
-      JSON.stringify({ v: SETTINGS_VERSION, src: await sha256File(file), t: asset.transform, w: asset.widths, e: ENCODERS }),
+      JSON.stringify({ v: SETTINGS_VERSION, src: await sha256File(file), t: asset.transform, w: asset.widths, e: ENCODERS, q: asset.quality ?? null }),
     );
     const cached = previous[asset.id];
     const allExist = cached?.sources?.every((s) => existsSync(join(CACHE_DIR, s.avif)) && existsSync(join(CACHE_DIR, s.webp)));
@@ -96,7 +96,9 @@ async function main() {
       const height = Math.round((prepared.height * width) / prepared.width);
       const base = sharp(prepared.buffer).resize({ width, withoutEnlargement: true });
       const entry = { width, height };
-      for (const [format, options] of Object.entries(ENCODERS)) {
+      // Optional per-asset quality, e.g. "quality": { "avif": 72, "webp": 90 } for images with small text.
+      for (const [format, defaults] of Object.entries(ENCODERS)) {
+        const options = { ...defaults, ...(asset.quality?.[format] ? { quality: asset.quality[format] } : {}) };
         const name = `${asset.id}-${width}.${format}`;
         await base.clone().toFormat(format, options).toFile(join(CACHE_DIR, name));
         entry[format] = name;

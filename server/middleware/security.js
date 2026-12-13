@@ -7,6 +7,9 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
+  // Project videos: YouTube embeds load only after a click (src/js/player.js).
+  "frame-src https://www.youtube-nocookie.com",
+  "media-src 'self'",
   "form-action 'self'",
   "base-uri 'self'",
   "frame-ancestors 'none'",

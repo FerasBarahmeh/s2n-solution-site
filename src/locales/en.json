@@ -51,7 +51,8 @@
     "linkedin": "S2N Solution on LinkedIn",
     "instagram": "S2N Solution on Instagram",
     "facebook": "S2N Solution on Facebook",
-    "copyright": "© {year} S2N Solution. All rights reserved."
+    "copyright": "© {year} S2N Solution. All rights reserved.",
+    "whatsappChat": "Chat with S2N Solution on WhatsApp"
   },
   "notFound": {
     "title": "Page not found",
@@ -210,14 +211,63 @@
         "description": "AssetFlow gives organisations one place to track their assets and manage who reserves what, and when.",
         "b1": "Central register of assets with status and history",
         "b2": "Reservations with availability and conflict checks",
-        "b3": "Clear overview of what is available, reserved or in use"
+        "b3": "Clear overview of what is available, reserved or in use",
+        "overview1": "Organisations often track equipment, rooms and vehicles across spreadsheets and messages, and nobody is sure what is free right now.",
+        "overview2": "AssetFlow brings every asset into one register and puts reservations on top of it, so teams can see availability at a glance and book without clashes.",
+        "audience": "Organisations that share equipment, rooms or vehicles",
+        "f1": "Every asset has one record with its current status and full history.",
+        "f2": "Bookings are checked against availability, so two people never reserve the same thing.",
+        "f3": "One dashboard shows availability right now, so the team knows what it can book without asking around.",
+        "video1": "AssetFlow walk-through",
+        "headline": "From scattered spreadsheets to one register that knows everything",
+        "video2": "Adding a new asset",
+        "video3": "Booking without conflicts",
+        "shot1": "Dashboard: what is available, reserved or in use right now",
+        "shot2": "Asset register with status and history",
+        "shot3": "Booking with conflict checks",
+        "shot4": "Reservation schedule",
+        "shot5": "On mobile"
       },
       "hesbatuk": {
         "category": "POS & business management",
         "description": "Hesbatuk is a point-of-sale and business management solution that keeps sales, stock and accounts in step.",
         "b1": "Fast point-of-sale checkout",
         "b2": "Products, stock and sales in one system",
-        "b3": "Reports that show how the business is doing"
+        "b3": "Reports that show how the business is doing",
+        "overview1": "Small businesses often run sales, stock and accounts in separate tools that never quite agree.",
+        "overview2": "Hesbatuk combines a fast point of sale with product, stock and sales management, so every sale updates the whole business at once.",
+        "audience": "Shops and small businesses",
+        "f1": "A quick checkout built for a busy counter.",
+        "f2": "Products, stock and sales live in one system and stay in step.",
+        "f3": "Reports that show how the business is really doing.",
+        "headline": "Sales, stock and accounts in one place",
+        "shot1": "Point of sale: every sale counted",
+        "shot2": "Shift close with X and Z reports",
+        "shot3": "Stock levels per branch",
+        "shot4": "Restaurant delivery board",
+        "shot5": "Safe updates with automatic backup",
+        "v01": "Platform portal (Hesbatuk admin)",
+        "v02": "Business portal: sign-in and dashboard",
+        "v03": "Shop setup: settings, branches, devices and printers",
+        "v04": "Users, roles, approvals and audit log",
+        "v05": "Catalog: items, categories, tax and units",
+        "v06": "Inventory: stock, counts, documents and item movement",
+        "v07": "Purchasing: suppliers, orders, invoices and returns",
+        "v08": "Sales: invoices, offers and customers",
+        "v09": "Cash: shifts, safe and drawer policy",
+        "v10": "Retail POS: selling, payment and returns",
+        "v11": "Remote manager approval from the business portal",
+        "v12": "Restaurant setup: floor, menu and kitchen",
+        "v13": "Restaurant POS: tables, orders, kitchen and reservations",
+        "v14": "Kitchen display screen (KDS)",
+        "v15": "Reports",
+        "v16": "E-invoicing, app ordering, data export and subscription",
+        "g1": "Platform and business portal",
+        "g2": "Inventory, purchasing and sales",
+        "g3": "Point of sale",
+        "g4": "Restaurants",
+        "g5": "Reports and more",
+        "poster": "Hesbatuk: sales, shifts and stock in one place"
       }
     },
     "mock": {
@@ -229,6 +279,74 @@
       "inUse": "In use",
       "total": "Total",
       "paid": "Paid"
+    },
+    "viewProject": "View project details",
+    "page": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "work": "Our work",
+      "startSimilar": "Start a similar project",
+      "play": "Play video",
+      "videoSoon": "Video coming soon",
+      "facts": "Project facts",
+      "factCategory": "Category",
+      "factAudience": "Who it is for",
+      "factBuilt": "Built by",
+      "factBuiltValue": "S2N Solution, end to end",
+      "factScope": "Scope",
+      "factScopeValue": "Requirements, design, development, testing and launch",
+      "visit": "Visit the product",
+      "featuresEyebrow": "Key features",
+      "featuresTitle": "What makes it work",
+      "ctaTitle": "Have a similar idea?",
+      "ctaText": "Tell us about it. We take it from the first requirement all the way to a working solution.",
+      "whatsapp": "Message us on WhatsApp",
+      "next": "Next project",
+      "back": "All projects",
+      "videos": "Project videos",
+      "videoOf": "Video",
+      "of": "of",
+      "soon": "Soon",
+      "overview": "Overview",
+      "challenge": "The challenge",
+      "solution": "The solution",
+      "factPlatform": "Platform",
+      "factTech": "Technologies",
+      "galleryEyebrow": "Inside the product",
+      "galleryTitle": "{name} screens",
+      "galleryLead": "Screens the team uses every day.",
+      "shotSoon": "Screenshot coming soon",
+      "zoom": "Enlarge image",
+      "zoomClose": "Close image",
+      "journeyTitle": "How we built {name}",
+      "journey": {
+        "s1": {
+          "title": "Requirements",
+          "text": "Understand the problem and the people"
+        },
+        "s2": {
+          "title": "Design",
+          "text": "Screens and architecture"
+        },
+        "s3": {
+          "title": "Development",
+          "text": "Build it step by step"
+        },
+        "s4": {
+          "title": "Testing",
+          "text": "Make sure before launch"
+        },
+        "s5": {
+          "title": "Launch",
+          "text": "A solution running in production"
+        }
+      },
+      "tourEyebrow": "Feature tour",
+      "tourTitle": "See {name} in action",
+      "watchTour": "Watch the feature tour",
+      "listTitle": "Videos",
+      "videoUnit": "videos",
+      "minuteUnit": "min"
     }
   },
   "security": {
