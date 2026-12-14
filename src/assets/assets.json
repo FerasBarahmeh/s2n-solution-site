@@ -263,6 +263,302 @@
       "quality": {"avif": 72, "webp": 90},
       "transform": {},
       "notes": "Hesbatuk marketing card (English text), 1200x627."
+    },
+    {
+      "id": "assetflow-cover-en",
+      "file": "images/assetflow-cover-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.coverAlt",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200,1600],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Featured cover (4:3, 1600x1200): home 'Our work' stage and project page hero. LTR screens."
+    },
+    {
+      "id": "assetflow-overview-en",
+      "file": "images/assetflow-overview-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.posterAlt",
+      "usage": ["project-assetflow"],
+      "widths": [800,1200,1600,1920],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Video player poster (16:9, 1920x1080)."
+    },
+    {
+      "id": "assetflow-dashboard-en",
+      "file": "images/assetflow-dashboard-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot1",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 1 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-register-en",
+      "file": "images/assetflow-register-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot2",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 2 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-booking-en",
+      "file": "images/assetflow-booking-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot3",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 3 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-schedule-en",
+      "file": "images/assetflow-schedule-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot4",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 4 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-mobile-en",
+      "file": "images/assetflow-mobile-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot5",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 5 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "og-assetflow-en",
+      "file": "brand/og-assetflow-en.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "brand",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.ogAlt",
+      "usage": ["og"],
+      "widths": [],
+      "transform": {},
+      "notes": "Social-sharing image of /projects/assetflow/ (1200x630)."
+    },
+    {
+      "id": "assetflow-cover-ar",
+      "file": "images/assetflow-cover-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.coverAlt",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200,1600],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Featured cover (4:3, 1600x1200): home 'Our work' stage and project page hero. RTL screens."
+    },
+    {
+      "id": "assetflow-overview-ar",
+      "file": "images/assetflow-overview-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.posterAlt",
+      "usage": ["project-assetflow"],
+      "widths": [800,1200,1600,1920],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Video player poster (16:9, 1920x1080)."
+    },
+    {
+      "id": "assetflow-dashboard-ar",
+      "file": "images/assetflow-dashboard-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot1",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 1 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-register-ar",
+      "file": "images/assetflow-register-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot2",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 2 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-booking-ar",
+      "file": "images/assetflow-booking-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot3",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 3 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-schedule-ar",
+      "file": "images/assetflow-schedule-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot4",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 4 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "assetflow-mobile-ar",
+      "file": "images/assetflow-mobile-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "project",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.shot5",
+      "usage": ["project-assetflow"],
+      "widths": [600,900,1200],
+      "quality": {
+        "avif": 72,
+        "webp": 90
+      },
+      "transform": {},
+      "notes": "Gallery shot 5 (1200x627, the site's --shot-ratio)."
+    },
+    {
+      "id": "og-assetflow-ar",
+      "file": "brand/og-assetflow-ar.png",
+      "source": null,
+      "origin": "Rendered by node design/visuals/render.mjs from real AssetFlow tenant-portal screenshots (neutral demo tenant, design/visuals/assetflow/raw), framed in S2N styling",
+      "sha256": null,
+      "category": "brand",
+      "status": "active",
+      "decorative": false,
+      "altKey": "projects.items.assetflow.ogAlt",
+      "usage": ["og"],
+      "widths": [],
+      "transform": {},
+      "notes": "Social-sharing image of /projects/assetflow/ (1200x630)."
     }
   ],
   "ignored": [

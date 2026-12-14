@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- AssetFlow gallery shots · 1200x627 (the site's --shot-ratio). ?shot=1..5 picks the composition; ?lang=en|ar.
+     1 live board (display mode) · 2 asset register + reservation history · 3 booking refused by the availability check
+     4 reservation list · 5 on mobile -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="visual.css">
+<style>
+  .bg-disc { inline-size: 900px; block-size: 900px; inset-block-start: -170px; inset-inline-start: 150px; }
+  .s { display: none; } body[data-shot="1"] .s1, body[data-shot="2"] .s2, body[data-shot="3"] .s3, body[data-shot="4"] .s4, body[data-shot="5"] .s5 { display: block; }
+  .s1.win, .s4.win { inset-inline-start: 70px; inset-block-start: 46px; inline-size: 1060px; block-size: 640px; }
+  .s1 .crop { --w: 1280px; }
+  .s4 .crop { --w: 1300px; --x: 260px; --y: 400px; }
+  .s2.win { inset-inline-start: 46px; inset-block-start: 46px; inline-size: 780px; block-size: 640px; }
+  .s2.win .crop { --w: 1120px; --x: 224px; }
+  .s2.panel { inset-inline-end: 46px; inset-block-start: 156px; inline-size: 560px; }
+  .s3.panel { inset-inline-start: 60px; inset-block-start: 40px; inline-size: 1080px; block-size: 640px; }
+  .s3 .crop { inline-size: 100%; block-size: 100%; --w: 1130px; --x: 26px; --y: 22px; }
+  .s5.phone { inline-size: 250px; inset-block-start: 66px; }
+  .s5.p1 { inset-inline-start: 175px; } .s5.p2 { inset-inline-start: 475px; inset-block-start: 36px; } .s5.p3 { inset-inline-start: 775px; }
+</style></head>
+<body>
+  <span class="bg-disc"></span>
+  <div class="s s1 win"><div class="win__bar"><i></i><i></i><i></i><b></b></div><div class="crop"><img data-shot="board-display" alt=""></div></div>
+  <div class="s s2 win"><div class="win__bar"><i></i><i></i><i></i><b></b></div><div class="crop"><img data-shot="assets" alt=""></div></div>
+  <div class="s s2 panel"><img data-shot="history-modal" alt=""></div>
+  <div class="s s3 panel"><div class="crop"><img data-shot="conflict" alt=""></div></div>
+  <div class="s s4 win"><div class="win__bar"><i></i><i></i><i></i><b></b></div><div class="crop"><img data-shot="reservations-full" alt=""></div></div>
+  <div class="s s5 phone sm p1"><div class="crop"><img data-shot="m-board-top" alt=""></div></div>
+  <div class="s s5 phone sm p2"><div class="crop"><img data-shot="m-board-cards" alt=""></div></div>
+  <div class="s s5 phone sm p3"><div class="crop"><img data-shot="m-reservations-cards" alt=""></div></div>
+  <script>document.body.dataset.shot = new URLSearchParams(location.search).get('shot') ?? '1';</script>
+  <script src="visual.js"></script>
+</body></html>

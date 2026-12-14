@@ -1,0 +1,53 @@
+/* Shared styles for the AssetFlow website visuals (rendered by design/visuals/render.mjs).
+   Colours, radii and shadows are the S2N brand tokens (brand/tokens.css); fonts are the site's own files. */
+@font-face { font-family: 'Sora'; font-weight: 100 800; src: url('../../../src/fonts/sora-latin-variable.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 100 700; src: url('../../../src/fonts/ibm-plex-sans-latin-variable.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 400; src: url('../../../src/fonts/ibm-plex-sans-arabic-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 600; src: url('../../../src/fonts/ibm-plex-sans-arabic-600.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 700; src: url('../../../src/fonts/ibm-plex-sans-arabic-700.woff2') format('woff2'); }
+
+:root {
+  --navy: #0b1f3a; --navy-950: #081629; --blue: #2457e6; --teal: #0e9aa7; --cyan: #1cc8db;
+  --mist: #f3f6fb; --tint: #eef3ff; --tint-strong: #dce6ff; --line: #d5ddea; --slate: #44546a; --white: #fff;
+  --shadow: 0 2.5rem 5rem -1.5rem rgb(11 31 58 / 0.34), 0 0.5rem 1.5rem rgb(11 31 58 / 0.12);
+  --shadow-soft: 0 1.5rem 3rem -1rem rgb(11 31 58 / 0.22), 0 0.25rem 0.75rem rgb(11 31 58 / 0.08);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body { position: relative; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--navy); background: var(--tint); }
+:lang(ar) body { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif; }
+
+/* Background: flat tint + one soft white disc (the S2N hero circle motif). No heavy gradients. */
+.bg-disc { position: absolute; border-radius: 50%; background: rgb(255 255 255 / 0.7); }
+.on-navy { background: var(--navy); }
+.on-navy .bg-disc { background: rgb(255 255 255 / 0.04); }
+
+/* A cropped screenshot inside a fixed box. --w: rendered image width; --x/--y: offset (px of rendered image). */
+.crop { position: relative; overflow: hidden; }
+.crop > img { position: absolute; inset-block-start: calc(-1 * var(--y, 0px)); inset-inline-start: calc(-1 * var(--x, 0px)); inline-size: var(--w, 100%); block-size: auto; max-inline-size: none; }
+
+/* Browser-style window */
+.win { position: absolute; overflow: hidden; border-radius: 14px; background: var(--white); box-shadow: var(--shadow); border: 1px solid rgb(11 31 58 / 0.08); }
+.win__bar { display: flex; align-items: center; gap: 7px; block-size: 34px; padding-inline: 16px; background: var(--mist); border-block-end: 1px solid var(--line); }
+.win__bar i { inline-size: 10px; block-size: 10px; border-radius: 50%; background: #c9d3e3; }
+.win__bar b { margin-inline-start: 18px; flex: 0 1 40%; block-size: 18px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); }
+.win .crop { inline-size: 100%; block-size: calc(100% - 34px); }
+
+/* Laptop */
+.laptop { position: absolute; }
+.laptop__lid { padding: 14px; border-radius: 22px 22px 8px 8px; background: var(--navy-950); box-shadow: var(--shadow); }
+.laptop__lid .crop { border-radius: 6px; aspect-ratio: 16 / 10; }
+.laptop__base { position: relative; block-size: 26px; margin-inline: -5.5%; border-radius: 4px 4px 18px 18px; background: #c9d3e3; box-shadow: inset 0 -5px 0 #b3bfd2, 0 1.5rem 2.5rem -1rem rgb(11 31 58 / 0.4); }
+.laptop__base::before { content: ''; position: absolute; inset-block-start: 0; inset-inline-start: 50%; translate: -50% 0; inline-size: 16%; block-size: 9px; border-radius: 0 0 10px 10px; background: #b3bfd2; }
+
+/* Phone */
+.phone { position: absolute; padding: 11px; border-radius: 46px; background: var(--navy-950); box-shadow: var(--shadow); }
+.phone .crop { border-radius: 36px; aspect-ratio: 390 / 844; background: var(--white); --y: -34px; } /* status-bar gap under the notch */
+.phone::after { content: ''; position: absolute; inset-block-start: 22px; inset-inline-start: 50%; translate: -50% 0; inline-size: 26%; block-size: 22px; border-radius: 999px; background: var(--navy-950); }
+.phone.sm { padding: 8px; border-radius: 34px; }
+.phone.sm .crop { border-radius: 27px; --y: -26px; }
+.phone.sm::after { inset-block-start: 16px; block-size: 16px; }
+
+/* A floating panel cut from a screenshot (dialogs) */
+.panel { position: absolute; overflow: hidden; border-radius: 18px; box-shadow: var(--shadow); }
+.panel > img { display: block; inline-size: 100%; }

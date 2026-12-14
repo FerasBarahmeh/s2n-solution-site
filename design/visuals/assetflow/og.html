@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- og-assetflow · 1200x630 · social card. Texts are the site's own copy:
+     projects.items.assetflow.category and .headline (src/locales/en.json, ar.json). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="visual.css">
+<style>
+  .bg-disc { inline-size: 820px; block-size: 820px; inset-block-start: -120px; inset-inline-start: 520px; }
+  .text { position: absolute; inset-inline-start: 72px; inset-block-start: 76px; inline-size: 470px; display: grid; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { inline-size: 64px; block-size: 64px; }
+  .brand b { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 50px; letter-spacing: -0.02em; color: var(--navy); }
+  .cat { display: inline-block; justify-self: start; padding: 6px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--tint-strong); color: var(--blue); font-weight: 600; font-size: 20px; }
+  .head { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; letter-spacing: -0.015em; color: var(--navy); }
+  :lang(ar) .head { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.45; }
+  .s2n { position: absolute; inset-inline-start: 72px; inset-block-end: 56px; inline-size: 170px; }
+  .route { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 8px; background: linear-gradient(90deg, var(--navy), var(--blue) 45%, var(--teal) 80%, var(--cyan)); }
+  :dir(rtl) .route { transform: scaleX(-1); }
+  .laptop { inset-inline-start: 590px; inset-block-start: 128px; inline-size: 720px; }
+  .laptop__lid { padding: 10px; border-radius: 18px 18px 6px 6px; }
+  .laptop__base { block-size: 18px; }
+</style></head>
+<body>
+  <span class="bg-disc"></span>
+  <div class="text">
+    <div class="brand"><img src="logos/asset-flow-logo-mark-light.svg" alt=""><b>AssetFlow</b></div>
+    <span class="cat" data-en="Asset &amp; reservation management" data-ar="إدارة الأصول والحجوزات"></span>
+    <p class="head" data-en="From scattered spreadsheets to one register that knows everything" data-ar="من جداول متفرقة إلى سجل واحد يعرف كل شيء"></p>
+  </div>
+  <img class="s2n" src="../../../src/assets/brand/logo-s2n-color.svg" alt="">
+  <div class="laptop"><div class="laptop__lid"><div class="crop"><img data-shot="board" alt=""></div></div><div class="laptop__base"></div></div>
+  <span class="route"></span>
+  <script src="visual.js"></script>
+</body></html>

@@ -226,7 +226,10 @@
         "shot2": "Asset register with status and history",
         "shot3": "Booking with conflict checks",
         "shot4": "Reservation schedule",
-        "shot5": "On mobile"
+        "shot5": "On mobile",
+        "coverAlt": "AssetFlow daily summary on a laptop and a phone: bookings in progress, assets free now and today's revenue",
+        "posterAlt": "AssetFlow live board: every asset with its status, available, in use or reserved soon",
+        "ogAlt": "AssetFlow by S2N Solution: asset & reservation management"
       },
       "hesbatuk": {
         "category": "POS & business management",

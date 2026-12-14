@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Asset Flow icon">
+  <defs>
+    <linearGradient id="markGrad-ml" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E88FF"/>
+      <stop offset="100%" stop-color="#1FC8FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Scaled "A" mark with clear space padding (4px each side) -->
+  <!-- Left leg -->
+  <path d="M6 58 L22 6 L34 6 L22 46 Z" fill="url(#markGrad-ml)"/>
+  <!-- Right leg -->
+  <path d="M58 58 L42 6 L34 6 L46 46 Z" fill="#1E88FF"/>
+  <!-- Crossbar -->
+  <path d="M18 37 L46 37 L44 46 L20 46 Z" fill="url(#markGrad-ml)"/>
+  <!-- Flow tail -->
+  <path d="M46 46 Q58 52 60 58 L58 58 Q56 52 44 47 Z" fill="#1FC8FF"/>
+</svg>

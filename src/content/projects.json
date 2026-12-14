@@ -14,7 +14,22 @@
       "audienceKey": "projects.items.assetflow.audience",
       "platformKey": null,
       "techs": [],
-      "poster": null,
+      "cardImage": {
+        "ar": "assetflow-cover-ar",
+        "en": "assetflow-cover-en"
+      },
+      "stageImage": {
+        "ar": "assetflow-cover-ar",
+        "en": "assetflow-cover-en"
+      },
+      "ogImage": {
+        "ar": "og-assetflow-ar",
+        "en": "og-assetflow-en"
+      },
+      "poster": {
+        "ar": "assetflow-overview-ar",
+        "en": "assetflow-overview-en"
+      },
       "videos": [
         {
           "groupKey": null,
@@ -42,23 +57,38 @@
       ],
       "gallery": [
         {
-          "asset": null,
+          "asset": {
+            "ar": "assetflow-dashboard-ar",
+            "en": "assetflow-dashboard-en"
+          },
           "captionKey": "projects.items.assetflow.shot1"
         },
         {
-          "asset": null,
+          "asset": {
+            "ar": "assetflow-register-ar",
+            "en": "assetflow-register-en"
+          },
           "captionKey": "projects.items.assetflow.shot2"
         },
         {
-          "asset": null,
+          "asset": {
+            "ar": "assetflow-booking-ar",
+            "en": "assetflow-booking-en"
+          },
           "captionKey": "projects.items.assetflow.shot3"
         },
         {
-          "asset": null,
+          "asset": {
+            "ar": "assetflow-schedule-ar",
+            "en": "assetflow-schedule-en"
+          },
           "captionKey": "projects.items.assetflow.shot4"
         },
         {
-          "asset": null,
+          "asset": {
+            "ar": "assetflow-mobile-ar",
+            "en": "assetflow-mobile-en"
+          },
           "captionKey": "projects.items.assetflow.shot5"
         }
       ],
