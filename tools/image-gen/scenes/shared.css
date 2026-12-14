@@ -1,54 +1,253 @@
 /* Shared look for every scene. Values are the S2N brand tokens (brand/tokens.css v1.0). */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  --navy: #0B1F3A; --navy-950: #081629; --navy-raised: #12294A; --navy-border: #1F3B66;
-  --blue: #2457E6; --sky: #6D93FF; --teal: #0E9AA7; --teal-ink: #0B7F86; --cyan: #1CC8DB;
-  --white: #FFFFFF; --mist: #F3F6FB; --cloud: #E8EEF7; --line: #D5DDEA; --grey-300: #BFCADB;
-  --muted: #5F6F86; --slate: #44546A; --blue-50: #EEF3FF; --blue-100: #DCE6FF; --teal-50: #E7F7F8;
-  --success: #12805C; --emerald-50: #EBF6F1; --warning: #B25E09; --amber-50: #FDF6EC;
-  --dark-text: #EAF0FA; --dark-text-dim: #A9B8D0;
+  --navy: #0B1F3A;
+  --navy-950: #081629;
+  --navy-raised: #12294A;
+  --navy-border: #1F3B66;
+  --blue: #2457E6;
+  --sky: #6D93FF;
+  --teal: #0E9AA7;
+  --teal-ink: #0B7F86;
+  --cyan: #1CC8DB;
+  --white: #FFFFFF;
+  --mist: #F3F6FB;
+  --cloud: #E8EEF7;
+  --line: #D5DDEA;
+  --grey-300: #BFCADB;
+  --muted: #5F6F86;
+  --slate: #44546A;
+  --blue-50: #EEF3FF;
+  --blue-100: #DCE6FF;
+  --teal-50: #E7F7F8;
+  --success: #12805C;
+  --emerald-50: #EBF6F1;
+  --warning: #B25E09;
+  --amber-50: #FDF6EC;
+  --dark-text: #EAF0FA;
+  --dark-text-dim: #A9B8D0;
   --shadow: 0 8px 24px rgba(11, 31, 58, 0.12);
   --shadow-lg: 0 24px 48px -16px rgba(11, 31, 58, 0.22);
 }
-html, body { width: var(--w); height: var(--h); overflow: hidden; }
-body { position: relative; font-family: 'IBM Plex Sans', sans-serif; color: var(--navy); background: var(--mist); }
+
+html,
+body {
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--navy);
+  background: var(--mist);
+}
 
 /* Background dot grid (light scenes) */
-.dots { position: absolute; inset: 0; background-image: radial-gradient(var(--line) 1.3px, transparent 1.6px); background-size: 24px 24px; }
-.dots--dark { background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.3px, transparent 1.6px); }
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--line) 1.3px, transparent 1.6px);
+  background-size: 24px 24px;
+}
 
-.abs { position: absolute; }
-.win { position: absolute; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); }
-.bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--white); }
-.bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.bar .pill { flex: 1; height: 14px; margin-inline-start: 12px; border-radius: 7px; background: var(--cloud); }
-.ln { height: 8px; border-radius: 4px; background: var(--cloud); }
-.ln--dark { background: var(--line); }
-.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tile { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--blue-50); color: var(--blue); }
-.tile--teal { background: var(--teal-50); color: var(--teal-ink); }
-.tile--navy { background: var(--navy); color: var(--white); }
-.dot { width: 14px; height: 14px; border-radius: 50%; }
-.dot--start { background: var(--blue); }
-.dot--next { background: var(--teal); }
-.chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
-svg.wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dots--dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.3px, transparent 1.6px);
+}
+
+.abs {
+  position: absolute;
+}
+
+.win {
+  position: absolute;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.bar .pill {
+  flex: 1;
+  height: 14px;
+  margin-inline-start: 12px;
+  border-radius: 7px;
+  background: var(--cloud);
+}
+
+.ln {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cloud);
+}
+
+.ln--dark {
+  background: var(--line);
+}
+
+.i {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+.tile--teal {
+  background: var(--teal-50);
+  color: var(--teal-ink);
+}
+
+.tile--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.dot--start {
+  background: var(--blue);
+}
+
+.dot--next {
+  background: var(--teal);
+}
+
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+svg.wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 
 /* ---- Hesbatuk scenes: S2N panel around real product screens -------------------- */
-body.navy { background: var(--navy); color: var(--dark-text); }
+body.navy {
+  background: var(--navy);
+  color: var(--dark-text);
+}
+
 /* The site's panel effect (--gradient-panel): Blue glow at the reading-end top, Teal at the
    reading-start bottom; mirrors in RTL like the site. */
-.glow { position: absolute; inset: 0;
+.glow {
+  position: absolute;
+  inset: 0;
   background: radial-gradient(60% 80% at var(--gx, 85%) 0%, rgba(36, 87, 230, .45), transparent 70%),
-              radial-gradient(45% 60% at calc(100% - var(--gx, 85%)) 100%, rgba(14, 154, 167, .35), transparent 70%); }
-[dir='rtl'] .glow { --gx: 15%; }
-.screen { position: absolute; overflow: hidden; border-radius: 10px; background: var(--white); border: 1px solid rgba(255, 255, 255, .18);
-  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .55); }
-.screen img { display: block; width: 100%; height: auto; }
-.screen--back::after { content: ''; position: absolute; inset: 0; background: rgba(11, 31, 58, .30); }
-.screen--light { border-color: var(--line); box-shadow: var(--shadow-lg); }
-.screen--float { border-radius: 12px; border: 3px solid var(--white); box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .55); }
-.route { position: absolute; display: flex; align-items: center; }
-.route i { width: 8px; height: 8px; border-radius: 50%; }
-.route b { width: 64px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .35); }
-.route .s { background: var(--sky); } .route .n { background: var(--cyan); }
+    radial-gradient(45% 60% at calc(100% - var(--gx, 85%)) 100%, rgba(14, 154, 167, .35), transparent 70%);
+}
+
+[dir='rtl'] .glow {
+  --gx: 15%;
+}
+
+.screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .55);
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.screen--back::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 31, 58, .30);
+}
+
+.screen--light {
+  border-color: var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.screen--float {
+  border-radius: 12px;
+  border: 3px solid var(--white);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .55);
+}
+
+.route {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+
+.route i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.route b {
+  width: 64px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, .35);
+}
+
+.route .s {
+  background: var(--sky);
+}
+
+.route .n {
+  background: var(--cyan);
+}
