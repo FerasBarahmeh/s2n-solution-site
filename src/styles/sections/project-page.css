@@ -142,6 +142,20 @@
     max-inline-size: none;
   }
 
+  /* A real product image instead of the decorative mock: the image fills the stage. */
+  .project-hero__stage--image {
+    display: block;
+    place-items: normal; /* the stage centres its mock; the image fills it */
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .project-hero__image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
   /* ---- Feature tour: player + chapter list ------------------------------ */
   .project-tour__head {
     display: flex;

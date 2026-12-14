@@ -1,5 +1,5 @@
 {
-  "$comment": "Products built by S2N. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it).",
+  "$comment": "Products built by S2N. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it). Optional images (asset ids, or { ar, en } ids): cardImage replaces the decorative mock in the home card, stageImage replaces it in the project page hero, ogImage is the page's social-sharing image (a brand/ PNG, 1200×630).",
   "items": [
     {
       "id": "assetflow",
@@ -124,9 +124,21 @@
       "audienceKey": "projects.items.hesbatuk.audience",
       "platformKey": null,
       "techs": [],
+      "cardImage": {
+        "ar": "hesbatuk-card-ar",
+        "en": "hesbatuk-card-en"
+      },
+      "stageImage": {
+        "ar": "hesbatuk-stage-ar",
+        "en": "hesbatuk-stage-en"
+      },
+      "ogImage": {
+        "ar": "og-hesbatuk-ar",
+        "en": "og-hesbatuk-en"
+      },
       "poster": {
-        "ar": "hesbatuk-overview-ar",
-        "en": "hesbatuk-overview-en"
+        "ar": "hesbatuk-cover-ar",
+        "en": "hesbatuk-cover-en"
       },
       "videos": [
         {
@@ -247,38 +259,23 @@
       ],
       "gallery": [
         {
-          "asset": {
-            "ar": "hesbatuk-pos-ar",
-            "en": "hesbatuk-pos-en"
-          },
+          "asset": "hesbatuk-screen-pos",
           "captionKey": "projects.items.hesbatuk.shot1"
         },
         {
-          "asset": {
-            "ar": "hesbatuk-shift-close-ar",
-            "en": "hesbatuk-shift-close-en"
-          },
+          "asset": "hesbatuk-screen-shifts",
           "captionKey": "projects.items.hesbatuk.shot2"
         },
         {
-          "asset": {
-            "ar": "hesbatuk-inventory-ar",
-            "en": "hesbatuk-inventory-en"
-          },
+          "asset": "hesbatuk-screen-stock",
           "captionKey": "projects.items.hesbatuk.shot3"
         },
         {
-          "asset": {
-            "ar": "hesbatuk-delivery-ar",
-            "en": "hesbatuk-delivery-en"
-          },
+          "asset": "hesbatuk-screen-delivery",
           "captionKey": "projects.items.hesbatuk.shot4"
         },
         {
-          "asset": {
-            "ar": "hesbatuk-updates-ar",
-            "en": "hesbatuk-updates-en"
-          },
+          "asset": "hesbatuk-screen-updates",
           "captionKey": "projects.items.hesbatuk.shot5"
         }
       ],

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Social-sharing image for the Hesbatuk page (1200×630). S2N white logo (unchanged),
+     project name, category and the "built end to end" line from the locale files,
+     real POS and delivery screens. The bottom bar is the S2N journey gradient. -->
+<html lang="{{LANG}}" dir="{{DIR}}" style="{{SIZE}}"><head><meta charset="utf-8">{{HEAD}}
+<style>
+  .text { position: absolute; inset-inline-start: 36px; top: 34px; width: 250px; display: grid; gap: 10px; }
+  .logo svg { display: block; width: 118px; height: auto; }
+  .logo { margin-bottom: 44px; direction: ltr; }
+  [dir='rtl'] .logo { justify-self: start; }
+  h1 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+  .cat { font-size: 15px; font-weight: 600; color: var(--cyan); }
+  .line { font-size: 12px; line-height: 1.5; color: var(--dark-text-dim); }
+  :lang(ar) .cat, :lang(ar) .line { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; }
+  :lang(ar) .line { line-height: 1.7; }
+  .journey { position: absolute; inset-inline: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #0B1F3A 0%, #2457E6 45%, #0E9AA7 80%, #1CC8DB 100%); }
+  [dir='rtl'] .journey { transform: scaleX(-1); }
+</style></head>
+<body class="navy">
+<div class="glow"></div><div class="dots dots--dark"></div>
+<div class="screen screen--back" style="inset-inline-end:-96px;top:28px;width:300px"><img src="{{IMG:delivery}}" alt=""></div>
+<div class="screen" style="inset-inline-end:-36px;top:104px;width:320px"><img src="{{IMG:pos}}" alt=""></div>
+<div class="text">
+  <div class="logo">{{LOGO_WHITE}}</div>
+  <h1>Hesbatuk</h1>
+  <p class="cat">{{T:projects.items.hesbatuk.category}}</p>
+  <p class="line">{{T:projects.route}}</p>
+</div>
+<div class="journey"></div>
+</body></html>

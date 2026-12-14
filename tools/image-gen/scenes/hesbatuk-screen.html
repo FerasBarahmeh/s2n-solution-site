@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Gallery screen (1200/627, the site's --shot-ratio): one real Hesbatuk screen, unchanged,
+     centred on the S2N navy panel. {{EXTRA_BLOCK}} adds a second real screen when set. -->
+<html lang="en" dir="ltr" style="{{SIZE}}"><head><meta charset="utf-8">{{HEAD}}
+<style>
+  .main { left: 50%; top: 50%; width: var(--mw, 940px); transform: translate(-50%, -50%); border-radius: 12px; }
+  .main[data-id='pos'] { --mw: 900px; }
+  .main[data-id='updates'] { --mw: 1020px; }
+  .extra { right: 52px; bottom: 44px; width: 230px; }
+</style></head>
+<body class="navy">
+<div class="glow"></div><div class="dots dots--dark"></div>
+<div class="screen main" data-id="{{MAIN}}"><img src="{{IMG:{{MAIN}}}}" alt=""></div>
+{{EXTRA_BLOCK}}
+</body></html>

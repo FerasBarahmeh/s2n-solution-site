@@ -33,9 +33,12 @@
 {{/if}}          </dl>
         </div>
 
-        <div class="project-hero__stage" aria-hidden="true">
+{{#if this.stageImage}}        <div class="project-hero__stage project-hero__stage--image">
+          {{picture this.stageImage sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 92vw" class="project-hero__image" eager}}
+        </div>
+{{else}}        <div class="project-hero__stage" aria-hidden="true">
 {{> partials/project-mock}}        </div>
-      </div>
+{{/if}}      </div>
     </section>
 
  

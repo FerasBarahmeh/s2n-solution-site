@@ -270,7 +270,11 @@
         "g3": "Point of sale",
         "g4": "Restaurants",
         "g5": "Reports and more",
-        "poster": "Hesbatuk: sales, shifts and stock in one place"
+        "poster": "Hesbatuk: sales, shifts and stock in one place",
+        "cardAlt": "Hesbatuk point of sale with a paid invoice, in front of the restaurant delivery board",
+        "stageAlt": "Hesbatuk screens: stock levels, shifts with X and Z reports, the point of sale and a paid invoice",
+        "coverAlt": "Hesbatuk screens: stock levels, the restaurant delivery board, the point of sale and a paid invoice",
+        "ogAlt": "Hesbatuk by S2N Solution: POS & business management"
       }
     },
     "mock": {

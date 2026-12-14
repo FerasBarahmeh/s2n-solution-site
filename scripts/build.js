@@ -166,6 +166,15 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
     };
 
     const basePath = locale === 'en' ? '/' : `/${locale}/`;
+    // An image can be one asset id, or { ar, en } ids when the picture differs per language.
+    const pickImage = (a) => (a && typeof a === 'object' ? (a[locale] ?? a.en ?? null) : a ?? null);
+    const usableImage = (id) => Boolean(id) && assets.byId.get(id)?.status !== 'missing';
+    // Optional real images per project (content/projects.json); without one the decorative mock shows.
+    const localProjects = projects.map((p) => {
+      const cardImage = pickImage(p.cardImage);
+      const stageImage = pickImage(p.stageImage);
+      return { ...p, cardImage: usableImage(cardImage) ? cardImage : null, stageImage: usableImage(stageImage) ? stageImage : null };
+    });
     const other = locale === 'en' ? 'ar' : 'en';
     const context = {
       dev,
@@ -191,7 +200,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
         : '',
       hero,
       meaning,
-      projects,
+      projects: localProjects,
       steps,
       security,
       solutions,
@@ -278,7 +287,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
     };
 
     // One page per project: /projects/{id}/ (and /ar/projects/{id}/).
-    const projectPages = projects.map((project, i) => {
+    const projectPages = localProjects.map((project, i) => {
       const next = projects[(i + 1) % projects.length];
       const path = (l, id = project.id) => `${l === 'en' ? '/' : `/${l}/`}projects/${id}/`;
       const ready = (v) => Boolean(v.youtube || v.src);
@@ -290,8 +299,11 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       let counter = 0;
       const videoGroups = (project.videos ?? []).map((g) => ({ groupKey: g.groupKey ?? null, items: (g.videos ?? []).map(() => videos[counter++]) }));
       // An image can be one asset id, or { ar, en } ids when the picture has text in it.
-      const pick = (a) => (a && typeof a === 'object' ? (a[locale] ?? a.en ?? null) : a ?? null);
-      const usable = (id) => Boolean(id) && assets.byId.get(id)?.status !== 'missing';
+      const pick = pickImage;
+      const usable = usableImage;
+      // Per-project social-sharing image (a brand/ PNG); the site image otherwise.
+      const og = assets.byId.get(pick(project.ogImage) ?? '');
+      if (og) used.brand.add(og.file.slice('brand/'.length));
       const poster = pick(project.poster);
       const hasPoster = usable(poster);
       // Screenshots: supplied ones always; empty frames only in development builds.
@@ -324,6 +336,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
           gallery,
           galleryTitle: named('projects.page.galleryTitle'),
           journeyTitle: named('projects.page.journeyTitle'),
+          ...(og ? { ogImage: `${siteUrl}${urls.brand}${og.file.slice('brand/'.length)}`, ogImageAltText: t(og.altKey, 'content/projects.json') } : {}),
           pageTitle: `${project.name} · ${t(project.categoryKey, 'build.js')} | S2N Solution`,
           pageDescription: t(project.descriptionKey, 'build.js'),
           canonical: `${siteUrl}${path(locale)}`,

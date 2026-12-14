@@ -9,10 +9,13 @@
     <ul class="l-section__body projects__list" role="list">
       {{#each projects}}
       <li class="project project--{{this.id}}" data-reveal>
-        <div class="project__stage" aria-hidden="true">
+{{#if this.cardImage}}        <div class="project__stage project__stage--image">
+          {{picture this.cardImage sizes="(min-width: 1280px) 572px, (min-width: 1024px) 44vw, 92vw" class="project__image"}}
+        </div>
+{{else}}        <div class="project__stage" aria-hidden="true">
           {{> partials/project-mock}}
         </div>
-
+{{/if}}
         <div class="project__body">
           <span class="badge badge--plain project__category"
             >{{icon this.icon size="sm"}}{{t this.categoryKey}}</span
