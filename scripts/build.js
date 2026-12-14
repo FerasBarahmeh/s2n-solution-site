@@ -152,7 +152,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   await mkdir(join(OUT, 'assets'), { recursive: true });
   await writeFile(join(OUT, 'assets', cssName), css);
 
-  const used = { pictures: new Set(), brand: new Set() };
+  const used = { pictures: new Set(), brand: new Set(), og: new Map() };
   const siteUrl = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/$/, '');
   const year = String(new Date().getFullYear());
 
@@ -303,7 +303,8 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       const usable = usableImage;
       // Per-project social-sharing image (a brand/ PNG); the site image otherwise.
       const og = assets.byId.get(pick(project.ogImage) ?? '');
-      if (og) used.brand.add(og.file.slice('brand/'.length));
+      const ogName = og ? og.file.split('/').at(-1) : null;
+      if (og) used.og.set(ogName, og.file);
       const poster = pick(project.poster);
       const hasPoster = usable(poster);
       // Screenshots: supplied ones always; empty frames only in development builds.
@@ -336,7 +337,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
           gallery,
           galleryTitle: named('projects.page.galleryTitle'),
           journeyTitle: named('projects.page.journeyTitle'),
-          ...(og ? { ogImage: `${siteUrl}${urls.brand}${og.file.slice('brand/'.length)}`, ogImageAltText: t(og.altKey, 'content/projects.json') } : {}),
+          ...(og ? { ogImage: `${siteUrl}${urls.brand}${ogName}`, ogImageAltText: t(og.altKey, 'content/projects.json') } : {}),
           pageTitle: `${project.name} · ${t(project.categoryKey, 'build.js')} | S2N Solution`,
           pageDescription: t(project.descriptionKey, 'build.js'),
           canonical: `${siteUrl}${path(locale)}`,
@@ -374,6 +375,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   for (const f of fontFiles) await cp(f, join(OUT, urls.fonts, f.split(sep).at(-1)));
   await mkdir(join(OUT, urls.brand), { recursive: true });
   for (const name of used.brand) await cp(join(SRC, 'assets', 'brand', name), join(OUT, urls.brand, name));
+  for (const [name, file] of used.og) await cp(join(SRC, 'assets', file), join(OUT, urls.brand, name));
   await mkdir(join(OUT, urls.img), { recursive: true });
   for (const id of used.pictures) {
     for (const s of assets.derivatives[id]?.sources ?? []) {

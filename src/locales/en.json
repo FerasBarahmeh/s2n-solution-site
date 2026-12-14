@@ -6,11 +6,11 @@
     "draft": false
   },
   "meta": {
-    "title": "S2N Solution — From idea to solution | End-to-end software development",
+    "title": "S2N Solution From idea to solution | End-to-end software development",
     "description": "S2N Solution takes your idea from requirements to production: analysis, architecture, development, testing and deployment, by one team. Builders of AssetFlow and Hesbatuk.",
     "siteName": "S2N Solution",
     "slogan": "From idea to solution.",
-    "ogImageAlt": "S2N Solution — From idea to solution."
+    "ogImageAlt": "S2N Solution From idea to solution."
   },
   "a11y": {
     "skip": "Skip to content",
@@ -27,7 +27,7 @@
     "ar": "العربية"
   },
   "nav": {
-    "meaning": "Meaning",
+    "meaning": "About Us",
     "services": "Services",
     "process": "Process",
     "work": "Work",
@@ -67,9 +67,9 @@
   "hero": {
     "eyebrow": "End-to-end software engineering",
     "title": "From idea to solution.",
-    "lead": "We take your idea from its first requirements to a complete, working system in production — analysis, architecture, development, testing and deployment, with one team the whole way.",
+    "lead": "We take your idea from its first requirements to a complete, working system in production analysis, architecture, development, testing and deployment, with one team the whole way.",
     "ctaPrimary": "Start a project",
-    "ctaSecondary": "What S2N means",
+    "ctaSecondary": "About S2N",
     "trust": "",
     "chip1Title": "Your idea",
     "chip1Meta": "Requirements captured",
@@ -78,8 +78,8 @@
   },
   "meaning": {
     "eyebrow": "What S2N means",
-    "title": "S to N, like A to Z.",
-    "lead": "S2N reads “S to N”, the way people say “A to Z”. It means the complete journey: we take your idea through every stage until it becomes a working solution.",
+    "title": "Your software partner, from idea to launch.",
+    "lead": "S2N Solution builds custom software for businesses. We take your idea through analysis, design, development and launch, and we stay with you after it goes live.",
     "parts": {
       "start": {
         "label": "S · The idea",
@@ -89,7 +89,7 @@
       "between": {
         "label": "2 · Every step between",
         "title": "Everything in between",
-        "text": "Analysis, architecture, development, testing and deployment — handled by one team that keeps the context, so nothing gets lost at the hand-offs."
+        "text": "Analysis, architecture, development, testing and deployment handled by one team that keeps the context, so nothing gets lost at the hand-offs."
       },
       "next": {
         "label": "N · The solution",
@@ -113,20 +113,20 @@
     "lead": "Most teams don't need more tools. They need one system that fits how they actually work.",
     "items": {
       "manual": {
-        "title": "Work that lives in spreadsheets",
-        "text": "Bookings, stock and sales tracked by hand, in files that only one person understands."
+        "title": "Work done by hand in Excel",
+        "text": "Bookings, stock and sales are recorded by hand in Excel files, which leads to mistakes and wasted time."
       },
       "disconnected": {
-        "title": "Systems that don't talk",
-        "text": "The same data typed into three places, and nobody sure which copy is right."
+        "title": "Systems that aren't connected",
+        "text": "The same data is entered into more than one program, so the numbers don't match and you can't tell which is right."
       },
       "scale": {
-        "title": "Software that can't keep up",
-        "text": "What worked for ten users slows down at a hundred, and every change feels risky."
+        "title": "A system that can't handle growth",
+        "text": "As users and data grow, the system gets slower, and every change risks breaking something."
       },
       "handoffs": {
-        "title": "Too many providers, no owner",
-        "text": "One team designs, another builds, a third hosts. Projects stall in the gaps between them."
+        "title": "Many providers, nobody responsible",
+        "text": "One company designs, another builds and a third hosts, and when something goes wrong each one blames the others."
       }
     },
     "seeSolution": "See the solution"
@@ -134,7 +134,7 @@
   "solutions": {
     "eyebrow": "What we do",
     "title": "Four areas. One connected team.",
-    "lead": "Different skills, one plan and one point of contact — from the first requirement to the system in production.",
+    "lead": "Different skills, one plan and one point of contact from the first requirement to the system in production.",
     "note": "One team owns the whole route, so you never have to manage the hand-offs yourself.",
     "items": {
       "software": {
@@ -172,7 +172,7 @@
     "title": "From requirements to production",
     "lead": "Six steps, one team. Each step hands over to the next with nothing lost on the way.",
     "stepLabel": "Step",
-    "note": "No commitment — it starts with a conversation about your idea.",
+    "note": "No commitment it starts with a conversation about your idea.",
     "steps": {
       "discover": {
         "title": "Discover",
@@ -401,7 +401,7 @@
     "stage": "Where are you starting?",
     "interests": "What do you need?",
     "message": "Your idea",
-    "messageHelp": "Optional — the problem you want to solve, in a few sentences.",
+    "messageHelp": "Optional the problem you want to solve, in a few sentences.",
     "choose": "Choose…",
     "roles": {
       "founder": "Founder / owner",
@@ -437,13 +437,13 @@
     },
     "failure": "Something went wrong and your request was not sent. Please try again.",
     "timeout": "The request took too long. Please check your connection and try again.",
-    "successTitle": "Thanks — your idea is on its way.",
+    "successTitle": "Thanks your idea is on its way.",
     "successText": "We usually reply within one business day.",
     "rateLimited": "Too many requests from this connection. Please wait a few minutes and try again.",
     "reference": "Reference:"
   },
   "result": {
-    "sentTitle": "Thanks — your request was sent.",
+    "sentTitle": "Thanks your request was sent.",
     "sentText": "The S2N team will contact you to talk about your project. We usually reply within one business day.",
     "errorTitle": "Your request was not sent",
     "errorText": "Some required details were missing or invalid. Please go back and check the form.",
@@ -465,15 +465,15 @@
       },
       "idea": {
         "q": "I only have an idea. Is that enough to start?",
-        "a": "Yes. Most projects start that way. The first steps are discovery and analysis: we turn the idea into clear requirements, scope and a plan before any code is written."
+        "a": "Yes. Most projects start from an idea or problem. The first steps are discovery and analysis: we turn the idea into clear requirements, scope and a plan before any code is written."
       },
       "existing": {
         "q": "Can you work with a system we already have?",
-        "a": "Yes. We can extend it, connect it to your other tools, or plan a step-by-step replacement so the business keeps running while the new system takes over."
+        "a": "Yes, after we review it first. If it's built on the technologies we work with, we can extend it or connect it to your other tools. If not, we plan a step-by-step replacement so the business keeps running while the new system takes over."
       },
       "after": {
         "q": "What happens after launch?",
-        "a": "A system needs care after launch. We monitor, support and maintain it, and plan the next version with you as your needs grow."
+        "a": "We stay with you after launch. We fix any issues that come up in the first period, then agree on a support and maintenance plan that fits how you use the system, and add improvements when you need them."
       }
     }
   }

@@ -49,7 +49,6 @@ body {
   background: var(--mist);
 }
 
-/* Background dot grid (light scenes) */
 .dots {
   position: absolute;
   inset: 0;

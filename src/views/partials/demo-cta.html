@@ -15,8 +15,7 @@
 {{/if}}{{#if site.whatsapp}}          <li><a href="https://wa.me/{{site.whatsapp}}" rel="noopener" target="_blank">{{icon "whatsapp" size="md"}}{{t "footer.whatsapp"}}</a></li>
 {{/if}}        </ul>
       </div>
-{{/if}}
-      <!-- Route summary: what happens after the form is sent. -->
+{{/if}} 
       <ol class="demo-cta__next" role="list">
         <li><span class="demo-cta__next-dot demo-cta__next-dot--start" aria-hidden="true"></span>{{t "demo.next1"}}</li>
         <li><span class="demo-cta__next-dot" aria-hidden="true"></span>{{t "demo.next2"}}</li>
@@ -115,8 +114,7 @@
             <p class="field__error" id="demo-message-error" hidden></p>
           </div>
 
-          <!-- Spam trap: hidden from people and screen readers; bots tend to fill it. -->
-          <div class="demo-form__trap" aria-hidden="true">
+           <div class="demo-form__trap" aria-hidden="true">
             <label for="demo-website">Website</label>
             <input id="demo-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
           </div>
@@ -126,8 +124,7 @@
           </button>
           <p class="form__legal">{{t "form.consent"}}{{#if site.privacyUrl}} <a href="{{site.privacyUrl}}">{{t "form.consentPolicy"}}</a>{{/if}}</p>
         </form>
-
-        <!-- Success state, inserted by demo-form.js (a <template> is inert: its image is not downloaded until used). -->
+ 
         <template data-js="form-success-template">
           <div class="demo-form__success">
             <span class="demo-form__success-mark" aria-hidden="true">{{icon "circle-check"}}</span>
