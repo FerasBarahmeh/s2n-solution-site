@@ -1,5 +1,5 @@
 {
-  "$comment": "The delivery route, in order: the 2 in S2N. icon is shown in the step marker.",
+  "$comment": "The delivery route, in order: the 2 in P2G. icon is shown in the step marker.",
   "items": [
     { "id": "discover", "icon": "search", "titleKey": "how.steps.discover.title", "textKey": "how.steps.discover.text" },
     { "id": "analyse", "icon": "file-text", "titleKey": "how.steps.analyse.title", "textKey": "how.steps.analyse.text" },

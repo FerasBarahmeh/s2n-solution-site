@@ -1,5 +1,5 @@
 {
-  "$comment": "Engineering principles: how S2N builds. Each item: { icon, titleKey, textKey } with texts in both locale files.",
+  "$comment": "Engineering principles: how P2G builds. Each item: { icon, titleKey, textKey } with texts in both locale files.",
   "items": [
     { "icon": "trending-up", "titleKey": "security.items.scalable.title", "textKey": "security.items.scalable.text" },
     { "icon": "wrench", "titleKey": "security.items.maintainable.title", "textKey": "security.items.maintainable.text" },

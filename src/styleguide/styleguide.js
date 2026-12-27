@@ -3,7 +3,7 @@
 // from the computed CSS, so the page always reflects the real tokens.
 
 const root = document.documentElement;
-const STORAGE_KEY = 's2n-styleguide';
+const STORAGE_KEY = 'p2g-styleguide';
 
 /* -------------------------------------------------------------------------- */
 /* Toggles                                                                    */

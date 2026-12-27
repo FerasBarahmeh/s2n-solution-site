@@ -1,4 +1,4 @@
-# S2N Solution CSS Architecture
+# P2G Solution CSS Architecture
 
 One stylesheet for English (LTR) and Arabic (RTL). No preprocessor, no framework.
 

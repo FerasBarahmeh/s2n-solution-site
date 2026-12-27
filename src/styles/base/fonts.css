@@ -1,6 +1,6 @@
 /* ==========================================================================
    FONTS — self-hosted (SIL Open Font License). Files live in src/fonts/.
-   S2N type system: Sora (display), IBM Plex Sans (text), IBM Plex Sans Arabic.
+   P2G type system: Sora (display), IBM Plex Sans (text), IBM Plex Sans Arabic.
    Until the font files are added, the metric-matched fallbacks below render
    instead, so layout stays stable either way.
    Paths are relative to this file: src/styles/base/ → src/fonts/.

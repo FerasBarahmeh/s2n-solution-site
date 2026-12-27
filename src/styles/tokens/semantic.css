@@ -49,7 +49,7 @@
     --color-icon: var(--blue-600);
     --color-icon-decorative: var(--teal-600);
 
-    /* ---- Route mark (the S2N symbol: S, 2 with Start/Next dots, N) ------ */
+    /* ---- Route mark (the P2G symbol: P, 2 with Start/Next dots, G) ------ */
     --color-route-stroke: var(--navy-900);
     --color-route-start: var(--blue-600);
     --color-route-next: var(--teal-600);
@@ -65,7 +65,7 @@
     --hero-text-max: 36rem;
     --color-hero-circle: var(--white-a06);
 
-    /* ---- What S2N means ---------------------------------------------------- */
+    /* ---- What P2G means ---------------------------------------------------- */
     --meaning-glyph-size: clamp(4rem, 3.3rem + 3vw, 6rem); /* 64 → 96 */
     --meaning-dot-size: 0.875rem; /* 14 */
     --meaning-track-width: var(--border-width-indicator);
@@ -283,7 +283,7 @@
     /* ---- Radius ---------------------------------------------------------- */
     --radius-sm: var(--radius-4);
     --radius-md: var(--radius-8);
-    --radius-tile: var(--radius-10); /* S2N control radius */
+    --radius-tile: var(--radius-10); /* P2G control radius */
     --radius-lg: var(--radius-16);
     --radius-xl: var(--radius-24);
     --radius-2xl: var(--radius-24);
@@ -292,7 +292,7 @@
 
     /* ---- Shadows (navy-tinted) ------------------------------------------ */
     --shadow-sm: 0 1px 2px var(--shadow-ink-a06);
-    --shadow-md: 0 0.5rem 1.5rem var(--shadow-ink-a12); /* S2N raised */
+    --shadow-md: 0 0.5rem 1.5rem var(--shadow-ink-a12); /* P2G raised */
     --shadow-lg: 0 1.5rem 3rem -1rem var(--shadow-ink-a22);
     --shadow-focus: 0 0 0 var(--focus-glow-width) var(--color-focus-glow);
     --shadow-focus-error: 0 0 0 var(--focus-glow-width) var(--red-200);
@@ -301,7 +301,7 @@
     /* ---- Effects --------------------------------------------------------- */
     --panel-glow-x: 85%; /* mirrored to 15% in RTL (locale.css) */
     --gradient-panel: radial-gradient(60% 80% at var(--panel-glow-x) 0%, var(--blue-600-a45), transparent 70%), radial-gradient(45% 60% at calc(100% - var(--panel-glow-x)) 100%, var(--teal-600-a35), transparent 70%);
-    /* S2N journey gradient: decorative fields only, always over a flat --color-surface-inverse. */
+    /* P2G journey gradient: decorative fields only, always over a flat --color-surface-inverse. */
     --gradient-journey: linear-gradient(90deg, var(--navy-900) 0%, var(--blue-600) 45%, var(--teal-600) 80%, var(--cyan-400) 100%);
     --header-blur: 12px;
 

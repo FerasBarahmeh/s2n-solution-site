@@ -2,7 +2,7 @@
 //
 //   npm run og      → src/assets/brand/og-en.png, og-ar.png
 //
-// Composition: navy panel with the Blue/Teal glow, white S2N logo, the slogan,
+// Composition: navy panel with the Blue/Teal glow, white P2G logo, the slogan,
 // the hero eyebrow, and the route mark drawn large on the inline-end side
 // (mirrored layout for Arabic), with a journey-gradient bar along the bottom.
 // Text uses system fonts available to the SVG renderer (librsvg/Pango):
@@ -16,7 +16,7 @@ import { ASSETS_DIR } from './lib/manifest.js';
 
 const W = 1200;
 const H = 630;
-// S2N brand kit v1.0 (brand/tokens.css).
+// P2G brand kit v1.0 (brand/tokens.css).
 const NAVY = '#0B1F3A';
 const BLUE = '#2457E6';
 const TEAL = '#0E9AA7';
@@ -39,14 +39,14 @@ function wrap(text, max) {
   return lines;
 }
 
-/** The S2N route mark (logo symbol), scaled and placed with its top-left at (x, y). */
+/** The P2G route mark (logo symbol), scaled and placed with its top-left at (x, y). */
 function routeMark(x, y, scale) {
   return `
     <g transform="translate(${x} ${y}) scale(${scale})">
       <g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M30 6H18A12 12 0 0 0 18 30H22A12 12 0 0 1 22 54H8"/>
+        <path d="M8 54V6H20A14 14 0 0 1 20 34H8"/>
         <path d="M53 19A13 13 0 0 1 79 19C79 36 64 46 53 54H81"/>
-        <path d="M100 54V6L128 54V6"/>
+        <path d="M127 15A14 14 0 0 0 100 20V40A14 14 0 0 0 128 40V32H116"/>
       </g>
       <circle cx="53" cy="19" r="6" fill="${SKY}"/>
       <circle cx="81" cy="54" r="6" fill="${CYAN}"/>
@@ -91,7 +91,7 @@ async function render(locale) {
       <rect x="0" y="${H - 12}" width="${W}" height="12" fill="url(#journey)"/>
     </svg>`);
 
-  const logo = await sharp(join(ASSETS_DIR, 'brand', 'logo-s2n-white.svg'), { density: 300 }).resize({ width: 260 }).png().toBuffer();
+  const logo = await sharp(join(ASSETS_DIR, 'brand', 'logo-p2g-white.svg'), { density: 300 }).resize({ width: 260 }).png().toBuffer();
 
   return sharp(background)
     .composite([{ input: logo, top: 72, left: rtl ? W - 80 - 260 : 80 }])

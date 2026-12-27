@@ -97,11 +97,11 @@
           </header>
           <div class="project-overview__pair">
             <div class="project-overview__card project-overview__card--start">
-              <p class="project-overview__label"><span class="project-overview__dot" aria-hidden="true"></span>S · {{t "projects.page.challenge"}}</p>
+              <p class="project-overview__label"><span class="project-overview__dot" aria-hidden="true"></span>P · {{t "projects.page.challenge"}}</p>
               <p class="project-overview__para">{{t this.challengeKey}}</p>
             </div>
             <div class="project-overview__card project-overview__card--next">
-              <p class="project-overview__label"><span class="project-overview__dot" aria-hidden="true"></span>N · {{t "projects.page.solution"}}</p>
+              <p class="project-overview__label"><span class="project-overview__dot" aria-hidden="true"></span>G · {{t "projects.page.solution"}}</p>
               <p class="project-overview__para">{{t this.solutionKey}}</p>
             </div>
           </div>
@@ -133,7 +133,7 @@
 {{#each @root.gallery}}          <li class="shot{{#if this.large}} shot--large{{/if}}" id="shot-{{@number}}">
             <span class="shot__anchor" id="shot-{{@number}}-closed"></span>
             <figure class="shot__figure">
-{{#if this.hasImage}}              <!-- Click to zoom: pure CSS (:target). The backdrop link closes it. -->
+{{#if this.hasImage}}            
               <a class="shot__zoom" href="#shot-{{@number}}" aria-label="{{t "projects.page.zoom"}}: {{t this.captionKey}}">
                 <span class="shot__frame">{{picture this.asset sizes="(min-width: 1024px) 1200px, 94vw" class="shot__img"}}</span>
               </a>
@@ -175,11 +175,11 @@
             <p class="project-journey__note">{{t "projects.route"}}</p>
           </div>
           <ol class="project-journey__track" role="list">
-            <li class="journey-step journey-step--1"><span class="journey-step__mark" aria-hidden="true">S</span><span class="journey-step__title">{{t "projects.page.journey.s1.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s1.text"}}</span></li>
+            <li class="journey-step journey-step--1"><span class="journey-step__mark" aria-hidden="true">P</span><span class="journey-step__title">{{t "projects.page.journey.s1.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s1.text"}}</span></li>
             <li class="journey-step journey-step--2"><span class="journey-step__mark" aria-hidden="true">2</span><span class="journey-step__title">{{t "projects.page.journey.s2.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s2.text"}}</span></li>
             <li class="journey-step journey-step--3"><span class="journey-step__mark" aria-hidden="true">3</span><span class="journey-step__title">{{t "projects.page.journey.s3.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s3.text"}}</span></li>
             <li class="journey-step journey-step--4"><span class="journey-step__mark" aria-hidden="true">4</span><span class="journey-step__title">{{t "projects.page.journey.s4.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s4.text"}}</span></li>
-            <li class="journey-step journey-step--5"><span class="journey-step__mark" aria-hidden="true">N</span><span class="journey-step__title">{{t "projects.page.journey.s5.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s5.text"}}</span></li>
+            <li class="journey-step journey-step--5"><span class="journey-step__mark" aria-hidden="true">G</span><span class="journey-step__title">{{t "projects.page.journey.s5.title"}}</span><span class="journey-step__text">{{t "projects.page.journey.s5.text"}}</span></li>
           </ol>
         </div>
       </div>

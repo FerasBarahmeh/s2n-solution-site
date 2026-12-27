@@ -108,7 +108,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   const hero = await readJson(join(SRC, 'content', 'hero.json'));
   const steps = (await readJson(join(SRC, 'content', 'steps.json'))).items;
   const security = (await readJson(join(SRC, 'content', 'security.json'))).items;
-  // Content-gated sections (Sprint 08): each renders only when its content exists.
+
   const proof = await readJson(join(SRC, 'content', 'proof.json'));
   const faq = (await readJson(join(SRC, 'content', 'faq.json'))).items;
   const meaning = await readJson(join(SRC, 'content', 'meaning.json'));
@@ -226,10 +226,10 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       organizationJsonLd: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'S2N Solution',
+        name: 'P2G Solution',
         slogan: dict.meta.slogan,
         url: `${siteUrl}/`,
-        logo: `${siteUrl}${urls.brand}logo-s2n-color.svg`,
+        logo: `${siteUrl}${urls.brand}logo-p2g-color.svg`,
         ...(site.email ? { email: site.email } : {}),
         ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
       }).replaceAll('<', '\\u003c'),
@@ -338,7 +338,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
           galleryTitle: named('projects.page.galleryTitle'),
           journeyTitle: named('projects.page.journeyTitle'),
           ...(og ? { ogImage: `${siteUrl}${urls.brand}${ogName}`, ogImageAltText: t(og.altKey, 'content/projects.json') } : {}),
-          pageTitle: `${project.name} · ${t(project.categoryKey, 'build.js')} | S2N Solution`,
+          pageTitle: `${project.name} · ${t(project.categoryKey, 'build.js')} | P2G Solution`,
           pageDescription: t(project.descriptionKey, 'build.js'),
           canonical: `${siteUrl}${path(locale)}`,
           alternates: { en: `${siteUrl}${path('en')}`, ar: `${siteUrl}${path('ar')}` },
@@ -386,7 +386,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
     await cp(join(SRC, 'assets', 'brand', 'favicon.svg'), join(OUT, 'favicon.svg'));
   }
   // Social-sharing images and the logo referenced by structured data.
-  for (const name of ['og-en.png', 'og-ar.png', 'logo-s2n-color.svg']) {
+  for (const name of ['og-en.png', 'og-ar.png', 'logo-p2g-color.svg']) {
     const file = join(SRC, 'assets', 'brand', name);
     if (existsSync(file)) await cp(file, join(OUT, urls.brand, name));
   }
@@ -465,7 +465,8 @@ async function swapIn(staging, target) {
 
 // CLI
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  build({ dev: process.argv.includes('--dev') }).catch((err) => {
+  build({ dev: process.argv.includes('--dev') })
+  .catch((err) => {
     console.error(err instanceof TemplateError ? `✖ ${err.message}` : err);
     process.exitCode = 1;
   });

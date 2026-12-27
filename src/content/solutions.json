@@ -1,9 +1,53 @@
 {
-  "$comment": "S2N service areas: cards in the Services section and choices in the project form. enabled:false hides one. Ids are sent with the form, so keep them stable.",
+  "$comment": "P2G service areas: cards in the Services section and choices in the project form. enabled:false hides one. Ids are sent with the form, so keep them stable.",
   "items": [
-    { "id": "software", "icon": "code", "nameKey": "solutions.items.software.name", "descriptionKey": "solutions.items.software.description", "bulletKeys": ["solutions.items.software.b1", "solutions.items.software.b2", "solutions.items.software.b3"], "enabled": true },
-    { "id": "systems", "icon": "layers", "nameKey": "solutions.items.systems.name", "descriptionKey": "solutions.items.systems.description", "bulletKeys": ["solutions.items.systems.b1", "solutions.items.systems.b2", "solutions.items.systems.b3"], "enabled": true },
-    { "id": "it", "icon": "server", "nameKey": "solutions.items.it.name", "descriptionKey": "solutions.items.it.description", "bulletKeys": ["solutions.items.it.b1", "solutions.items.it.b2", "solutions.items.it.b3"], "enabled": true },
-    { "id": "transformation", "icon": "compass", "nameKey": "solutions.items.transformation.name", "descriptionKey": "solutions.items.transformation.description", "bulletKeys": ["solutions.items.transformation.b1", "solutions.items.transformation.b2", "solutions.items.transformation.b3"], "enabled": true }
+    {
+      "id": "software",
+      "icon": "code",
+      "nameKey": "solutions.items.software.name",
+      "descriptionKey": "solutions.items.software.description",
+      "bulletKeys": [
+        "solutions.items.software.b1",
+        "solutions.items.software.b2",
+        "solutions.items.software.b3"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "systems",
+      "icon": "layers",
+      "nameKey": "solutions.items.systems.name",
+      "descriptionKey": "solutions.items.systems.description",
+      "bulletKeys": [
+        "solutions.items.systems.b1",
+        "solutions.items.systems.b2",
+        "solutions.items.systems.b3"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "it",
+      "icon": "server",
+      "nameKey": "solutions.items.it.name",
+      "descriptionKey": "solutions.items.it.description",
+      "bulletKeys": [
+        "solutions.items.it.b1",
+        "solutions.items.it.b2",
+        "solutions.items.it.b3"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "transformation",
+      "icon": "compass",
+      "nameKey": "solutions.items.transformation.name",
+      "descriptionKey": "solutions.items.transformation.description",
+      "bulletKeys": [
+        "solutions.items.transformation.b1",
+        "solutions.items.transformation.b2",
+        "solutions.items.transformation.b3"
+      ],
+      "enabled": true
+    }
   ]
 }

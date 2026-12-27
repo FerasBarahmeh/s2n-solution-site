@@ -1,4 +1,4 @@
-# Decisions Log — S2N Solution
+# Decisions Log — P2G Solution (formerly S2N Solution)
 
 This site started as a copy of the B360 landing page code (baseline commit). The B360 log is kept in
 `../app/docs/decisions.md`; the architecture decisions there (tokens, logical properties, lazy loading,
@@ -15,6 +15,7 @@ build-time templates, Node server) still apply here.
 | 7 | 2026-11-14 | Asset originals are the S2N brand kit in `brand/` (was `../Assets`). | The kit is the source of truth for logos and tokens. |
 | 8 | 2026-11-14 | The route mark's draw-in animation leaves no dashes at rest (fill-mode backwards). | A renderer that mis-scales `pathLength` could otherwise leave the mark half drawn. |
 | 9 | 2026-11-14 | Fonts self-hosted from Fontsource (owner approved the download): Sora variable, IBM Plex Sans variable, IBM Plex Sans Arabic 400/600/700. Fallbacks re-tuned against them. | Brand type system; no third-party font requests at runtime. |
+| 10 | 2026-12-27 | **Rename to P2G Solution.** Same colours, type and layout; the logo keeps the 2 with its Blue and Teal dots and redraws S and N as P and G in the same stroke. P is the problem, G the finished program, the 2 every step between; the slogan stays. Entries above use the old name. The s2nsolution.com domain, mailbox, social links and the `s2n-site` Worker name are unchanged until a new domain is chosen. | Requested by the owner: P2G comes from "programming", we provide programs that solve your problem. |
 
 ## Open
 - Contact email, phone, social handles, domain and privacy policy URL: to be supplied by S2N.

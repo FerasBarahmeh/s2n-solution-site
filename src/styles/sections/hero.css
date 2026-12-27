@@ -1,5 +1,5 @@
 /* Hero — inset navy panel, text + route-mark composition.
-   Desktop: text (cols 1–6) | the S2N route mark (cols 7–12), whole hero within the viewport.
+   Desktop: text (cols 1–6) | the P2G route mark (cols 7–12), whole hero within the viewport.
    The mark is the logo symbol drawn large: Blue dot = Start, Teal dot = Next (the working
    solution), the 2 = every stage in between (stage pills underneath).
    Positions use logical properties, so the composition mirrors in RTL. */

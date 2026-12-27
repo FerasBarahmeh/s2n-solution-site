@@ -1,4 +1,4 @@
-/* Shared look for every scene. Values are the S2N brand tokens (brand/tokens.css v1.0). */
+/* Shared look for every scene. Values are the P2G brand tokens (brand/tokens.css v1.0). */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -172,7 +172,7 @@ svg.wire {
   overflow: visible;
 }
 
-/* ---- Hesbatuk scenes: S2N panel around real product screens -------------------- */
+/* ---- Hesbatuk scenes: P2G panel around real product screens -------------------- */
 body.navy {
   background: var(--navy);
   color: var(--dark-text);

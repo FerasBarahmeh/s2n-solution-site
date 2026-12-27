@@ -771,7 +771,7 @@
     list-style: none;
   }
 
-  /* The S → N line behind the markers (only when all five sit on one row). */
+  /* The P → G line behind the markers (only when all five sit on one row). */
   @media (min-width: 1024px) {
     .project-journey__track::before {
       content: '';

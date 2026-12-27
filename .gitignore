@@ -9,3 +9,5 @@ public/
 .DS_Store
 Thumbs.db
 public.tmp/
+.wrangler/
+.dev.vars

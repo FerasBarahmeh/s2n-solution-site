@@ -6,15 +6,15 @@
     "draft": false
   },
   "meta": {
-    "title": "S2N Solution From idea to solution | End-to-end software development",
-    "description": "S2N Solution takes your idea from requirements to production: analysis, architecture, development, testing and deployment, by one team. Builders of AssetFlow and Hesbatuk.",
-    "siteName": "S2N Solution",
+    "title": "P2G Solution From idea to solution | End-to-end software development",
+    "description": "P2G Solution takes your idea from requirements to production: analysis, architecture, development, testing and deployment, by one team. Builders of AssetFlow and Hesbatuk.",
+    "siteName": "P2G Solution",
     "slogan": "From idea to solution.",
-    "ogImageAlt": "S2N Solution From idea to solution."
+    "ogImageAlt": "P2G Solution From idea to solution."
   },
   "a11y": {
     "skip": "Skip to content",
-    "home": "S2N Solution home",
+    "home": "P2G Solution home",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menu": "Menu",
@@ -30,7 +30,7 @@
     "meaning": "About Us",
     "services": "Services",
     "process": "Process",
-    "work": "Work",
+    "work": "Our work",
     "faq": "FAQ"
   },
   "cta": {
@@ -47,12 +47,12 @@
     "email": "Email",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
-    "follow": "Follow S2N Solution",
-    "linkedin": "S2N Solution on LinkedIn",
-    "instagram": "S2N Solution on Instagram",
-    "facebook": "S2N Solution on Facebook",
-    "copyright": "© {year} S2N Solution. All rights reserved.",
-    "whatsappChat": "Chat with S2N Solution on WhatsApp"
+    "follow": "Follow P2G Solution",
+    "linkedin": "P2G Solution on LinkedIn",
+    "instagram": "P2G Solution on Instagram",
+    "facebook": "P2G Solution on Facebook",
+    "copyright": "© {year} P2G Solution. All rights reserved.",
+    "whatsappChat": "Chat with P2G Solution on WhatsApp"
   },
   "notFound": {
     "title": "Page not found",
@@ -61,7 +61,7 @@
   },
   "assets": {
     "alt": {
-      "logo": "S2N Solution"
+      "logo": "P2G Solution"
     }
   },
   "hero": {
@@ -69,7 +69,7 @@
     "title": "From idea to solution.",
     "lead": "We take your idea from its first requirements to a complete, working system in production analysis, architecture, development, testing and deployment, with one team the whole way.",
     "ctaPrimary": "Start a project",
-    "ctaSecondary": "About S2N",
+    "ctaSecondary": "About P2G",
     "trust": "",
     "chip1Title": "Your idea",
     "chip1Meta": "Requirements captured",
@@ -77,13 +77,13 @@
     "chip2Meta": "Live in production"
   },
   "meaning": {
-    "eyebrow": "What S2N means",
+    "eyebrow": "What P2G means",
     "title": "Your software partner, from idea to launch.",
-    "lead": "S2N Solution builds custom software for businesses. We take your idea through analysis, design, development and launch, and we stay with you after it goes live.",
+    "lead": "P2G Solution builds custom software for businesses. The name comes from programming: we provide programs that solve your problem. We take your idea through analysis, design, development and launch, and we stay with you after it goes live.",
     "parts": {
       "start": {
-        "label": "S · The idea",
-        "title": "Where your idea begins",
+        "label": "P · The problem",
+        "title": "It starts with your problem",
         "text": "A business challenge, a process that slows you down, or a product you want to launch. We begin by understanding the problem and the people it affects, not by picking a tool."
       },
       "between": {
@@ -92,8 +92,8 @@
         "text": "Analysis, architecture, development, testing and deployment handled by one team that keeps the context, so nothing gets lost at the hand-offs."
       },
       "next": {
-        "label": "N · The solution",
-        "title": "A complete, working solution",
+        "label": "G · The program",
+        "title": "The program that solves it",
         "text": "A finished system, tested and deployed, that your business can rely on."
       }
     },
@@ -204,7 +204,7 @@
     "eyebrow": "Our work",
     "title": "Solutions we have built",
     "lead": "Real products that started as a business problem and travelled the whole route to production.",
-    "route": "Built end to end by S2N: requirements to production",
+    "route": "Built end to end by P2G: requirements to production",
     "items": {
       "assetflow": {
         "category": "Asset & reservation management",
@@ -218,10 +218,7 @@
         "f1": "Every asset has one record with its current status and full history.",
         "f2": "Bookings are checked against availability, so two people never reserve the same thing.",
         "f3": "One dashboard shows availability right now, so the team knows what it can book without asking around.",
-        "video1": "AssetFlow walk-through",
         "headline": "From scattered spreadsheets to one register that knows everything",
-        "video2": "Adding a new asset",
-        "video3": "Booking without conflicts",
         "shot1": "Dashboard: what is available, reserved or in use right now",
         "shot2": "Asset register with status and history",
         "shot3": "Booking with conflict checks",
@@ -229,7 +226,27 @@
         "shot5": "On mobile",
         "coverAlt": "AssetFlow daily summary on a laptop and a phone: bookings in progress, assets free now and today's revenue",
         "posterAlt": "AssetFlow live board: every asset with its status, available, in use or reserved soon",
-        "ogAlt": "AssetFlow by S2N Solution: asset & reservation management"
+        "ogAlt": "AssetFlow by P2G Solution: asset & reservation management",
+        "v01": "AssetFlow for businesses at a glance",
+        "v02": "Signing in and protecting accounts",
+        "v03": "First steps of a new business",
+        "v04": "Building the catalogue: assets, prices and booking types",
+        "v05": "Staff, roles and branch access",
+        "v06": "Registering and knowing customers",
+        "v07": "Shop products and opening the cash shift",
+        "v08": "Running the day: dashboard, live board and reservations",
+        "v09": "Taking money correctly",
+        "v10": "End of day and revenue reporting",
+        "v11": "Opening the venue to online bookings",
+        "v12": "Offers and redemption",
+        "v13": "Reviews and support",
+        "v14": "My plan and asking for a change",
+        "v15": "From first sign-in to the first paid booking",
+        "g1": "Getting started",
+        "g2": "Setting up the business",
+        "g3": "Daily operations",
+        "g4": "Growing online",
+        "g5": "The full journey"
       },
       "hesbatuk": {
         "category": "POS & business management",
@@ -274,7 +291,7 @@
         "cardAlt": "Hesbatuk point of sale with a paid invoice, in front of the restaurant delivery board",
         "stageAlt": "Hesbatuk screens: stock levels, shifts with X and Z reports, the point of sale and a paid invoice",
         "coverAlt": "Hesbatuk screens: stock levels, the restaurant delivery board, the point of sale and a paid invoice",
-        "ogAlt": "Hesbatuk by S2N Solution: POS & business management"
+        "ogAlt": "Hesbatuk by P2G Solution: POS & business management"
       }
     },
     "mock": {
@@ -299,7 +316,7 @@
       "factCategory": "Category",
       "factAudience": "Who it is for",
       "factBuilt": "Built by",
-      "factBuiltValue": "S2N Solution, end to end",
+      "factBuiltValue": "P2G Solution, end to end",
       "factScope": "Scope",
       "factScopeValue": "Requirements, design, development, testing and launch",
       "visit": "Visit the product",
@@ -360,7 +377,7 @@
     "eyebrow": "How we build",
     "title": "Scalable, maintainable, practical systems",
     "lead": "We build software you can rely on today and keep improving tomorrow.",
-    "policyText": "Read how S2N Solution collects, uses and protects your information.",
+    "policyText": "Read how P2G Solution collects, uses and protects your information.",
     "policyLink": "Read our privacy policy",
     "items": {
       "scalable": {
@@ -444,7 +461,7 @@
   },
   "result": {
     "sentTitle": "Thanks your request was sent.",
-    "sentText": "The S2N team will contact you to talk about your project. We usually reply within one business day.",
+    "sentText": "The P2G team will contact you to talk about your project. We usually reply within one business day.",
     "errorTitle": "Your request was not sent",
     "errorText": "Some required details were missing or invalid. Please go back and check the form.",
     "back": "Back to the home page",
@@ -453,15 +470,15 @@
   "proof": {
     "caption": "Trusted by teams including",
     "eyebrow": "Results",
-    "title": "What clients achieve with S2N"
+    "title": "What clients achieve with P2G"
   },
   "faq": {
     "eyebrow": "FAQ",
     "title": "Questions clients ask",
     "items": {
       "name": {
-        "q": "What does S2N stand for?",
-        "a": "S to N, the same way people say A to Z. S is your idea, N is the complete, working solution, and the 2 is every step between them: analysis, architecture, development, testing and deployment."
+        "q": "What does P2G stand for?",
+        "a": "P2G comes from the word programming: we provide programs that solve your problem. P is the problem, G is the finished program, and the 2 (“to”) is every step between them: analysis, architecture, development, testing and deployment."
       },
       "idea": {
         "q": "I only have an idea. Is that enough to start?",

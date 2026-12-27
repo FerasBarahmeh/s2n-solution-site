@@ -1,5 +1,5 @@
 {
-  "$comment": "Site-wide facts. null hides the item. Only verified S2N information goes here: email, phone and social handles are still to be confirmed by S2N.",
+  "$comment": "Site-wide facts. null hides the item. Only verified P2G information goes here: email, phone and social handles are still to be confirmed by P2G.",
   "email": "support@s2nsolution.com",
   "phone": "+962785102996",
   "whatsapp": "+962785102996",

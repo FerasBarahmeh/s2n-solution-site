@@ -1,5 +1,5 @@
 {
-  "$comment": "Products built by S2N. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it). Optional images (asset ids, or { ar, en } ids): cardImage replaces the decorative mock in the home card, stageImage replaces it in the project page hero, ogImage is the page's social-sharing image (a brand/ PNG, 1200×630).",
+  "$comment": "Products built by P2G. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it). Optional images (asset ids, or { ar, en } ids): cardImage replaces the decorative mock in the home card, stageImage replaces it in the project page hero, ogImage is the page's social-sharing image (a brand/ PNG, 1200×630).",
   "items": [
     {
       "id": "assetflow",
@@ -32,25 +32,117 @@
       },
       "videos": [
         {
-          "groupKey": null,
+          "groupKey": "projects.items.assetflow.g1",
           "videos": [
             {
-              "titleKey": "projects.items.assetflow.video1",
-              "youtube": null,
+              "titleKey": "projects.items.assetflow.v01",
+              "youtube": "iClycn2zAmo",
               "src": null,
-              "duration": null
+              "duration": "2:23"
             },
             {
-              "titleKey": "projects.items.assetflow.video2",
-              "youtube": null,
+              "titleKey": "projects.items.assetflow.v02",
+              "youtube": "SHQ0of72BiY",
               "src": null,
-              "duration": null
+              "duration": "2:50"
             },
             {
-              "titleKey": "projects.items.assetflow.video3",
-              "youtube": null,
+              "titleKey": "projects.items.assetflow.v03",
+              "youtube": "Uoyy86UMYnU",
               "src": null,
-              "duration": null
+              "duration": "3:57"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.assetflow.g2",
+          "videos": [
+            {
+              "titleKey": "projects.items.assetflow.v04",
+              "youtube": "5b5w5im0ER4",
+              "src": null,
+              "duration": "3:26"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v05",
+              "youtube": "b9kVlsQyJTc",
+              "src": null,
+              "duration": "3:11"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v06",
+              "youtube": "mXyfwq8ZXRI",
+              "src": null,
+              "duration": "2:29"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.assetflow.g3",
+          "videos": [
+            {
+              "titleKey": "projects.items.assetflow.v07",
+              "youtube": "NyRZT6G5TP4",
+              "src": null,
+              "duration": "2:13"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v08",
+              "youtube": "0QzIBZiQJl8",
+              "src": null,
+              "duration": "4:52"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v09",
+              "youtube": "IwfCE61ZOeo",
+              "src": null,
+              "duration": "2:32"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v10",
+              "youtube": "7q-1oK87LPs",
+              "src": null,
+              "duration": "1:49"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.assetflow.g4",
+          "videos": [
+            {
+              "titleKey": "projects.items.assetflow.v11",
+              "youtube": "7gPOiOFOuG8",
+              "src": null,
+              "duration": "2:07"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v12",
+              "youtube": "n-qJVS2ZSN4",
+              "src": null,
+              "duration": "2:03"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v13",
+              "youtube": "rLAi_SSojjU",
+              "src": null,
+              "duration": "1:30"
+            },
+            {
+              "titleKey": "projects.items.assetflow.v14",
+              "youtube": "JM5kpI362R0",
+              "src": null,
+              "duration": "1:21"
+            }
+          ]
+        },
+        {
+          "groupKey": "projects.items.assetflow.g5",
+          "videos": [
+            {
+              "titleKey": "projects.items.assetflow.v15",
+              "youtube": "kf_cgvduIYc",
+              "src": null,
+              "duration": "4:16"
             }
           ]
         }
@@ -221,19 +313,19 @@
           "videos": [
             {
               "titleKey": "projects.items.hesbatuk.v12",
-              "youtube": null,
+              "youtube": "y-8nj33ckqg",
               "src": null,
               "duration": "1:10"
             },
             {
               "titleKey": "projects.items.hesbatuk.v13",
-              "youtube": null,
+              "youtube": "Zo_i4FiIxok",
               "src": null,
               "duration": "1:41"
             },
             {
               "titleKey": "projects.items.hesbatuk.v14",
-              "youtube": null,
+              "youtube": "uJ3JQw4GM_Q",
               "src": null,
               "duration": "0:46"
             }
@@ -244,13 +336,13 @@
           "videos": [
             {
               "titleKey": "projects.items.hesbatuk.v15",
-              "youtube": null,
+              "youtube": "LKs-hlMTIlE",
               "src": null,
               "duration": "1:20"
             },
             {
               "titleKey": "projects.items.hesbatuk.v16",
-              "youtube": null,
+              "youtube": "ryTfw-Y7j3I",
               "src": null,
               "duration": "0:47"
             }

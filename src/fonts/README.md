@@ -1,6 +1,6 @@
 # Fonts (self-hosted, SIL Open Font License)
 
-S2N type system (brand kit v1.0): **Sora** for display headings, **IBM Plex Sans** for text,
+P2G type system (brand kit v1.0): **Sora** for display headings, **IBM Plex Sans** for text,
 **IBM Plex Sans Arabic** for Arabic. Expected files — referenced by `src/styles/base/fonts.css`:
 
 | File | Family | Weights | Subset |

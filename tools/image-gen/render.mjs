@@ -1,11 +1,11 @@
-// S2N site image generator — Hesbatuk project images.
+// P2G site image generator — Hesbatuk project images.
 //
 //   node tools/image-gen/render.mjs            render every scene
 //   node tools/image-gen/render.mjs cover      render scenes whose name contains "cover"
 //
 // Each scene is an HTML page in scenes/ that frames REAL Hesbatuk screens (sources.mjs)
-// in S2N styling (brand tokens, the site's own fonts and white logo). Screens are placed
-// unchanged; only the frame/background is S2N. Pages are rendered by the installed
+// in P2G styling (brand tokens, the site's own fonts and white logo). Screens are placed
+// unchanged; only the frame/background is P2G. Pages are rendered by the installed
 // Chrome/Edge in headless mode at 2× device scale (the CSS layout is half the output size).
 //
 // Output (the masters; npm run assets:build makes the AVIF/WebP sizes the site serves):
@@ -70,8 +70,8 @@ async function common() {
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;src:url(${await font('ibm-plex-sans-arabic-600.woff2')}) format('woff2')}
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;src:url(${await font('ibm-plex-sans-arabic-700.woff2')}) format('woff2')}`;
   const shared = await readFile(join(HERE, 'scenes/shared.css'), 'utf8');
-  // The S2N white logo, inlined byte-for-byte so its live "SOLUTION" text gets Sora.
-  const logoWhite = (await readFile(join(ROOT, 'src/assets/brand/logo-s2n-white.svg'), 'utf8')).replace(/^<\?xml[^>]*>\s*/, '');
+  // The P2G white logo, inlined byte-for-byte so its live "SOLUTION" text gets Sora.
+  const logoWhite = (await readFile(join(ROOT, 'src/assets/brand/logo-p2g-white.svg'), 'utf8')).replace(/^<\?xml[^>]*>\s*/, '');
   const locales = {
     en: JSON.parse(await readFile(join(ROOT, 'src/locales/en.json'), 'utf8')),
     ar: JSON.parse(await readFile(join(ROOT, 'src/locales/ar.json'), 'utf8')),
@@ -117,7 +117,7 @@ async function main() {
   const filter = process.argv[2];
   const scenes = SCENES.filter((s) => !filter || s.name.includes(filter));
   const browser = findBrowser();
-  const work = await mkdtemp(join(tmpdir(), 's2n-image-gen-'));
+  const work = await mkdtemp(join(tmpdir(), 'p2g-image-gen-'));
   const c = await common();
   await mkdir(join(ROOT, 'src/assets/images'), { recursive: true });
   await mkdir(join(HERE, 'out'), { recursive: true });

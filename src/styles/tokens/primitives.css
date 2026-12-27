@@ -2,45 +2,45 @@
    PRIMITIVE TOKENS — raw values only.
    Never use these directly in layout/components/sections/utilities:
    map them to a role in semantic.css first (enforced by `npm run check`).
-   Brand values come from the S2N kit (brand/tokens.css v1.0).
+   Brand values come from the P2G kit (brand/tokens.css v1.0).
    ========================================================================== */
 
 @layer tokens {
   :root {
-    /* ---- Brand: S2N Solution (brand/tokens.css v1.0) ------------------- */
+    /* ---- Brand: P2G Solution (brand/tokens.css v1.0) ------------------- */
     --navy-950: #081629;
-    --navy-900: #0b1f3a; /* S2N Navy / ink */
+    --navy-900: #0b1f3a; /* P2G Navy / ink */
     --navy-800: #12294a; /* dark raised */
     --navy-700: #1f3b66; /* dark border */
     --blue-50: #eef3ff;
     --blue-100: #dce6ff;
-    --blue-400: #6d93ff; /* S2N Sky */
-    --blue-600: #2457e6; /* S2N Blue: 5.9:1 with white */
-    --blue-700: #1b46c2; /* S2N hover */
+    --blue-400: #6d93ff; /* P2G Sky */
+    --blue-600: #2457e6; /* P2G Blue: 5.9:1 with white */
+    --blue-700: #1b46c2; /* P2G hover */
     --blue-800: #16399e;
     --teal-50: #e7f7f8;
-    --teal-600: #0e9aa7; /* S2N Teal: decoration / large text only (3.4:1) */
-    --teal-700: #0b7f86; /* S2N Teal ink: 4.8:1 with white */
+    --teal-600: #0e9aa7; /* P2G Teal: decoration / large text only (3.4:1) */
+    --teal-700: #0b7f86; /* P2G Teal ink: 4.8:1 with white */
     --whatsapp-600: #12804a; /* WhatsApp green, darkened: 5.0:1 with white */
     --whatsapp-700: #0e6a3d;
-    --cyan-400: #1cc8db; /* S2N Cyan */
+    --cyan-400: #1cc8db; /* P2G Cyan */
 
     /* ---- Ink (navy-tinted neutrals for text) ----------------------------- */
     --ink-900: #0b1f3a;
-    --ink-700: #44546a; /* S2N Slate */
-    --ink-500: #5f6f86; /* S2N Muted: 5.1:1 on white */
+    --ink-700: #44546a; /* P2G Slate */
+    --ink-500: #5f6f86; /* P2G Muted: 5.1:1 on white */
     --dark-text: #eaf0fa;
     --dark-text-dim: #a9b8d0; /* 8.2:1 on navy */
 
     /* ---- Neutrals -------------------------------------------------------- */
     --white: #ffffff;
-    --grey-50: #f3f6fb; /* S2N Mist */
-    --grey-100: #e8eef7; /* S2N Cloud */
-    --grey-200: #d5ddea; /* S2N Line */
+    --grey-50: #f3f6fb; /* P2G Mist */
+    --grey-100: #e8eef7; /* P2G Cloud */
+    --grey-200: #d5ddea; /* P2G Line */
     --grey-300: #bfcadb;
     --grey-400: #8593a8; /* input borders: 3.1:1 on white */
 
-    /* ---- Status palettes (S2N state colours + tints) --------------------- */
+    /* ---- Status palettes (P2G state colours + tints) --------------------- */
     --red-50: #fdf2f3;
     --red-200: #f5c6cb;
     --red-700: #c42b3a;
@@ -105,7 +105,7 @@
     --spacing-96: 6rem; /* 96 */
     --spacing-128: 8rem; /* 128 */
 
-    /* ---- Radii (S2N: 4 / 8 / 10 / 16 / 24) ----------------------------- */
+    /* ---- Radii (P2G: 4 / 8 / 10 / 16 / 24) ----------------------------- */
     --radius-4: 0.25rem;
     --radius-8: 0.5rem;
     --radius-10: 0.625rem;

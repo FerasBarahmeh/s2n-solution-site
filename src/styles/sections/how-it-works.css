@@ -1,7 +1,7 @@
-/* Process — dark inset panel: the 2 in S2N as six steps, then the CTA row.
+/* Process — dark inset panel: the 2 in P2G as six steps, then the CTA row.
    Steps: timeline (< md) → 2 columns (md) → 3 (lg) → one row of six with connectors (xl);
    base step styles live in components/content.css.
-   The header row ends with an S → N track drawn in the route colours. */
+   The header row ends with an P → G track drawn in the route colours. */
 
 @layer sections {
   .how {

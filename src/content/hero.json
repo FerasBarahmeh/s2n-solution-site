@@ -1,5 +1,5 @@
 {
-  "$comment": "Hero settings. The visual is the S2N route mark drawn inline (no photo), so there is no LCP image to preload: image stays null.",
+  "$comment": "Hero settings. The visual is the P2G route mark drawn inline (no photo), so there is no LCP image to preload: image stays null.",
   "image": null,
   "sizes": "",
   "showTrustLine": false

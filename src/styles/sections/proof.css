@@ -1,5 +1,5 @@
 /* Proof (content-gated, Sprint 08): logo strip under the hero, results (stats +
-   testimonial) and FAQ. Each section only renders when S2N supplies verified content. */
+   testimonial) and FAQ. Each section only renders when P2G supplies verified content. */
 
 @layer sections {
   /* ---- Logo strip ------------------------------------------------------- */

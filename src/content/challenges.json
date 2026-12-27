@@ -1,5 +1,5 @@
 {
-  "$comment": "Business challenges S2N turns into software. Set enabled:false to hide a card; the grid adapts to 4, 5 or 6 cards. solutionId may link a card to a solution; null shows no link.",
+  "$comment": "Business challenges P2G turns into software. Set enabled:false to hide a card; the grid adapts to 4, 5 or 6 cards. solutionId may link a card to a solution; null shows no link.",
   "items": [
     { "id": "manual", "icon": "file-text", "titleKey": "challenges.items.manual.title", "textKey": "challenges.items.manual.text", "solutionId": null, "enabled": true },
     { "id": "disconnected", "icon": "link", "titleKey": "challenges.items.disconnected.title", "textKey": "challenges.items.disconnected.text", "solutionId": null, "enabled": true },

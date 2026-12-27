@@ -2,7 +2,7 @@
   "name": "s2n-landing",
   "version": "0.1.0",
   "private": true,
-  "description": "S2N Solution landing page: HTML, CSS, vanilla JavaScript and Node.js",
+  "description": "P2G Solution landing page: HTML, CSS, vanilla JavaScript and Node.js",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -16,9 +16,13 @@
     "assets:build": "node scripts/images.js",
     "og": "node scripts/og-images.js",
     "release": "node scripts/check.js --release",
-    "smoke": "node scripts/smoke.js"
+    "smoke": "node scripts/smoke.js",
+    "cf:build": "node scripts/cf-prepare.js",
+    "cf:dev": "npm run cf:build && wrangler dev",
+    "cf:deploy": "npm run cf:build && wrangler deploy"
   },
   "devDependencies": {
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "wrangler": "^4.173.1"
   }
 }

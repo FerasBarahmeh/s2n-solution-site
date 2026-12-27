@@ -1,5 +1,5 @@
 /* ==========================================================================
-   S2N Solution — stylesheet entry point.
+   P2G Solution — stylesheet entry point.
    Layer order is declared once; later layers win regardless of specificity.
    In development these @imports load individually; the build (Sprint 03)
    concatenates them in this exact order into one file.

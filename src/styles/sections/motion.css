@@ -56,7 +56,7 @@
   }
 
   .reveal-ready .route-mark__path--2 { animation-delay: var(--route-draw-delay); }
-  .reveal-ready .route-mark__path--n { animation-delay: calc(var(--route-draw-delay) * 2); }
+  .reveal-ready .route-mark__path--g { animation-delay: calc(var(--route-draw-delay) * 2); }
 
   .reveal-ready .route-mark__dot {
     opacity: 0;
