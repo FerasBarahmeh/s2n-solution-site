@@ -1,146 +1,273 @@
-/* Hero — inset navy panel, text + route-mark composition.
-   Desktop: text (cols 1–6) | the P2G route mark (cols 7–12), whole hero within the viewport.
-   The mark is the logo symbol drawn large: Blue dot = Start, Teal dot = Next (the working
-   solution), the 2 = every stage in between (stage pills underneath).
-   Positions use logical properties, so the composition mirrors in RTL. */
-
 @layer sections {
   .hero {
-    margin-block-start: var(--space-2);
-    padding-block: var(--space-8);
-  }
-
-  .hero__grid {
-    align-items: center;
-    row-gap: var(--gap-2xl);
-  }
-
-  @media (min-width: 1024px) {
-    .hero {
-      display: grid;
-      align-items: center;
-      min-block-size: var(--hero-min-h);
-      padding-block: var(--space-8);
-    }
-  }
-
-  /* ---- Text ------------------------------------------------------------- */
-  .hero__content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--gap-lg);
-    max-inline-size: var(--hero-text-max);
-  }
-
-  .hero__title {
-    max-inline-size: var(--measure-display);
-  }
-
-  .hero__lead {
-    font-size: var(--text-lead-size);
-    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
-    color: var(--color-text-secondary);
-    max-inline-size: var(--measure);
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap-sm);
-    inline-size: 100%;
-    margin-block-start: var(--space-2);
-  }
-
-  .hero__trust {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-xs);
-    font-size: var(--text-small-size);
-    color: var(--color-text-secondary);
-  }
-
-  /* ---- Route mark composition ----------------------------------------- */
-  .hero__visual {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    justify-items: center;
-    gap: var(--gap-md);
+    grid-template-columns: 100%;
+    overflow: clip;
+    background-image: var(--gradient-hero-sky);
   }
 
   .hero__media {
     position: relative;
-    display: grid;
-    place-items: center;
-    inline-size: 100%;
-    max-inline-size: var(--hero-media-max);
-    aspect-ratio: 1;
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: -1;
+    block-size: var(--hero-media-h);
+    mask-image: var(--mask-hero-media);
   }
 
-  .hero__circle {
+  .hero__image,
+  .hero__video,
+  .hero__wall {
     position: absolute;
     inset: 0;
-    margin: auto;
-    inline-size: var(--hero-circle-size);
-    block-size: var(--hero-circle-size);
-    border-radius: 50%;
-    background-color: var(--color-hero-circle);
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    object-fit: cover;
+    object-position: var(--hero-media-x) 100%;
   }
 
-  .hero__mark {
-    position: relative;
-    inline-size: var(--hero-mark-width);
-    block-size: auto;
-    overflow: visible;
+  .hero__video {
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
   }
 
-  .hero__chip {
-    position: absolute;
-    z-index: var(--z-raised);
-    max-inline-size: var(--hero-chip-max);
+  .hero.is-playing .hero__video {
+    opacity: 1;
   }
 
-  .hero__chip-text {
+  .hero__wall {
+    display: none;
+  }
+
+  .hero__service {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    block-size: 100%;
+    color: var(--color-text);
+    font-size: var(--hero-wall-size);
+    line-height: var(--hero-wall-lh);
+    font-weight: var(--weight-medium);
+  }
+
+  .hero__service .icon {
+    flex: none;
+    inline-size: var(--hero-wall-icon);
+    block-size: var(--hero-wall-icon);
+    color: var(--color-route-next);
+  }
+
+  .hero__content {
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
-  }
-
-  /* Chip 1 sits by the Start dot (top), chip 2 by the Next dot (bottom). */
-  .hero__chip--1 {
-    inset-block-start: var(--hero-chip-1-top);
-    inset-inline-start: 0;
-  }
-
-  .hero__chip--2 {
-    inset-block-start: var(--hero-chip-2-top);
-    inset-inline-end: 0;
-  }
-
-  /* The 2 is everything in between: the lifecycle as a row of stage pills. */
-  .hero__stages {
-    display: flex;
-    max-inline-size: var(--hero-media-max);
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--gap-xs);
-    padding: 0;
-    list-style: none;
+    min-block-size: var(--hero-h);
+    padding-block-end: var(--hero-text-clear);
   }
 
   .hero__stage {
-    padding-block: var(--space-1);
-    padding-inline: var(--space-3);
-    border: var(--border-width) solid var(--color-border-inverse);
-    border-radius: var(--radius-full);
-    font-size: var(--text-caption-size);
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding-block: var(--space-4);
+  }
+
+  .hero__caption {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+    gap: var(--gap-md);
+    max-inline-size: var(--hero-caption-max);
+  }
+
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--hero-eyebrow-size);
     font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: var(--eyebrow-transform);
+  }
+
+  .hero__eyebrow::after {
+    content: '';
+    inline-size: var(--space-9);
+    block-size: var(--border-width);
+    background-color: var(--color-route-next);
+  }
+
+  .hero__title {
+    max-inline-size: none;
+    font-size: var(--hero-title-size);
+  }
+
+  .hero__to {
+    color: var(--color-route-next);
+  }
+
+  .hero__lead {
+    max-inline-size: var(--hero-lead-max);
     color: var(--color-text-secondary);
+    font-size: var(--hero-lead-size);
   }
 
-  .hero__stage:first-child {
-    border-color: var(--color-route-start);
+  .hero__cta {
+    --btn-bg: var(--color-route-next);
+    --btn-fg: var(--color-fixed-heading);
+    --btn-bg-hover: var(--color-fixed-surface);
   }
 
-  .hero__stage:last-child {
-    border-color: var(--color-route-next);
+  .hero__projects {
+    grid-area: 2 / 1;
+    padding-block-end: var(--space-5);
+  }
+
+  .hero__aside {
+    display: grid;
+    gap: var(--gap-xs);
+    max-inline-size: var(--hero-card-w);
+    margin-inline-start: auto;
+  }
+
+  .hero__switch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-xs);
+  }
+
+  .hero__thumb {
+    overflow: hidden;
+    padding: 0;
+    aspect-ratio: var(--hero-thumb-ratio);
+    border: var(--border-width-accent) solid var(--color-border-inverse);
+    border-radius: var(--radius-tile);
+    background-color: transparent;
+    cursor: pointer;
+    transition: var(--transition-colors), var(--transition-transform);
+  }
+
+  .hero__thumb:hover {
+    border-color: var(--color-border-inverse-strong);
+  }
+
+  .hero__thumb:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .hero__thumb[aria-pressed='true'] {
+    border-color: var(--color-fixed-surface);
+  }
+
+  .hero__thumb-image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-slow) var(--ease-out);
+  }
+
+  .hero__card {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-fixed-surface);
+    color: var(--color-fixed-text);
+  }
+
+  .hero__card-name {
+    font-size: var(--text-h4-size);
+    line-height: calc(var(--text-h4-lh) + var(--lh-adjust));
+    font-weight: var(--weight-semibold);
+    color: var(--color-fixed-heading);
+  }
+
+  .hero__card-meta {
+    font-size: var(--text-caption-size);
+    color: var(--color-fixed-text-muted);
+  }
+
+  .hero__card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--tap-target);
+    margin-block-start: var(--space-3);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-tile);
+    background-color: var(--color-secondary);
+    color: var(--color-text-inverse);
+    font-size: var(--text-small-size);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+  }
+
+  .hero__card-link:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .hero__card-icon {
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .hero__card-link:hover .hero__card-icon {
+    translate: calc(var(--nudge-distance) * var(--dir)) 0;
+  }
+
+  .hero__toggle {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: start;
+    margin: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .hero__toggle-play,
+  .hero.is-paused .hero__toggle-pause {
+    display: none;
+  }
+
+  .hero.is-paused .hero__toggle-play {
+    display: inline;
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-rows: 1fr auto;
+      min-block-size: var(--hero-h);
+    }
+
+    .hero__media,
+    .hero__content,
+    .hero__toggle {
+      grid-row: 1 / -1;
+    }
+
+    .hero__content {
+      min-block-size: 0;
+    }
+
+    .hero__projects {
+      inline-size: auto;
+      margin-inline-end: 0;
+    }
+
+    .hero__caption {
+      flex: none;
+    }
+
+    .hero .l-container {
+      max-inline-size: none;
+      padding-inline: var(--hero-pad);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero__wall {
+      display: block;
+    }
   }
 }

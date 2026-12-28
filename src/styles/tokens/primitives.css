@@ -1,46 +1,39 @@
-/* ==========================================================================
-   PRIMITIVE TOKENS — raw values only.
-   Never use these directly in layout/components/sections/utilities:
-   map them to a role in semantic.css first (enforced by `npm run check`).
-   Brand values come from the P2G kit (brand/tokens.css v1.0).
-   ========================================================================== */
-
+ 
 @layer tokens {
   :root {
-    /* ---- Brand: P2G Solution (brand/tokens.css v1.0) ------------------- */
     --navy-950: #081629;
-    --navy-900: #0b1f3a; /* P2G Navy / ink */
-    --navy-800: #12294a; /* dark raised */
-    --navy-700: #1f3b66; /* dark border */
+    --navy-900: #0b1f3a;  
+    --navy-800: #12294a;  
+    --navy-700: #1f3b66;  
     --blue-50: #eef3ff;
     --blue-100: #dce6ff;
-    --blue-400: #6d93ff; /* P2G Sky */
-    --blue-600: #2457e6; /* P2G Blue: 5.9:1 with white */
-    --blue-700: #1b46c2; /* P2G hover */
+    --blue-400: #6d93ff;  
+    --blue-600: #2457e6;  
+    --blue-700: #1b46c2;  
     --blue-800: #16399e;
     --teal-50: #e7f7f8;
-    --teal-600: #0e9aa7; /* P2G Teal: decoration / large text only (3.4:1) */
-    --teal-700: #0b7f86; /* P2G Teal ink: 4.8:1 with white */
-    --whatsapp-600: #12804a; /* WhatsApp green, darkened: 5.0:1 with white */
+    --teal-600: #0e9aa7;  
+    --teal-700: #0b7f86;  
+    --whatsapp-600: #12804a;  
     --whatsapp-700: #0e6a3d;
-    --cyan-400: #1cc8db; /* P2G Cyan */
+    --cyan-400: #1cc8db;  
+    --dusk-950: #00183a;
+    --dusk-900: #002359;
+    --dusk-800: #012e6f;
 
-    /* ---- Ink (navy-tinted neutrals for text) ----------------------------- */
     --ink-900: #0b1f3a;
-    --ink-700: #44546a; /* P2G Slate */
-    --ink-500: #5f6f86; /* P2G Muted: 5.1:1 on white */
+    --ink-700: #44546a; 
+    --ink-500: #5f6f86;  
     --dark-text: #eaf0fa;
-    --dark-text-dim: #a9b8d0; /* 8.2:1 on navy */
+    --dark-text-dim: #a9b8d0; 
 
-    /* ---- Neutrals -------------------------------------------------------- */
     --white: #ffffff;
-    --grey-50: #f3f6fb; /* P2G Mist */
-    --grey-100: #e8eef7; /* P2G Cloud */
-    --grey-200: #d5ddea; /* P2G Line */
+    --grey-50: #f3f6fb; 
+    --grey-100: #e8eef7; 
+    --grey-200: #d5ddea;  
     --grey-300: #bfcadb;
-    --grey-400: #8593a8; /* input borders: 3.1:1 on white */
+    --grey-400: #8593a8;  
 
-    /* ---- Status palettes (P2G state colours + tints) --------------------- */
     --red-50: #fdf2f3;
     --red-200: #f5c6cb;
     --red-700: #c42b3a;
@@ -53,7 +46,6 @@
     --emerald-200: #b3dfcc;
     --emerald-700: #12805c;
 
-    /* ---- Alpha colours --------------------------------------------------- */
     --white-a06: rgb(255 255 255 / 0.06);
     --white-a08: rgb(255 255 255 / 0.08);
     --white-a12: rgb(255 255 255 / 0.12);
@@ -71,7 +63,6 @@
     --overlay-ink-a48: rgb(11 31 58 / 0.48);
     --overlay-ink-a88: rgb(6 18 36 / 0.88);
 
-    /* ---- Font sizes (rem, 1rem = 16px) ----------------------------------- */
     --size-12: 0.75rem;
     --size-13: 0.8125rem;
     --size-14: 0.875rem;
@@ -85,13 +76,11 @@
     --size-40: 2.5rem;
     --size-56: 3.5rem;
 
-    /* ---- Font weights ---------------------------------------------------- */
     --weight-400: 400;
     --weight-500: 500;
     --weight-600: 600;
     --weight-700: 700;
 
-    /* ---- Spacing scale (4-pt base, named by pixel value) ------------------ */
     --spacing-4: 0.25rem; /* 4  */
     --spacing-8: 0.5rem; /* 8  */
     --spacing-12: 0.75rem; /* 12 */
@@ -105,7 +94,6 @@
     --spacing-96: 6rem; /* 96 */
     --spacing-128: 8rem; /* 128 */
 
-    /* ---- Radii (P2G: 4 / 8 / 10 / 16 / 24) ----------------------------- */
     --radius-4: 0.25rem;
     --radius-8: 0.5rem;
     --radius-10: 0.625rem;
@@ -113,7 +101,6 @@
     --radius-24: 1.5rem;
     --radius-999: 999px;
 
-    /* ---- Durations & easings --------------------------------------------- */
     --ms-150: 150ms;
     --ms-200: 200ms;
     --ms-250: 250ms;

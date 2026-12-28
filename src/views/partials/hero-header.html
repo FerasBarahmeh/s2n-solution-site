@@ -1,0 +1,25 @@
+<header class="site-header site-header--hero" role="banner" data-js="header">
+  <div class="l-container site-header__inner">
+    <a class="logo site-header__logo" href="{{anchorBase}}#top" aria-label="{{t "a11y.home"}}">
+      <img src="{{asset "logo-white"}}" alt="" width="840" height="186" loading="eager" data-above-fold>
+    </a>
+
+    <nav class="nav site-header__nav u-hide-below-md" aria-label="{{t "a11y.mainNav"}}">
+      <ul class="nav__list" role="list">
+{{#each heroNav}}        <li><a class="nav__link" href="{{anchorBase}}{{this.href}}">{{t this.labelKey}}</a></li>
+{{/each}}      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <div class="u-hide-below-md">
+        {{> partials/lang-switch}}
+      </div>
+      <a class="icon-btn u-hide-from-md" href="#footer-nav" data-js="menu-link">
+        {{icon "menu"}}<span class="u-visually-hidden">{{t "a11y.menu"}}</span>
+      </a>
+      <button class="icon-btn u-hide-from-md" type="button" aria-expanded="false" aria-controls="site-drawer" data-js="menu-button" hidden>
+        {{icon "menu"}}<span class="u-visually-hidden">{{t "a11y.openMenu"}}</span>
+      </button>
+    </div>
+  </div>
+</header>

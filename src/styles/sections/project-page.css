@@ -55,49 +55,22 @@
 
   /* ---- Hero ------------------------------------------------------------- */
   .project-hero {
-    margin-block-start: var(--space-2);
+    --hero-text-clear: var(--space-8);
+    --gradient-hero-sky: var(--gradient-lake-sky);
+  }
+
+  .project-hero__lake {
+    scale: var(--dir) 1;
   }
 
   .project-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--gap-2xl);
   }
 
-  @media (min-width: 1024px) {
-    .project-hero__grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: var(--gap-3xl);
-    }
-  }
-
   .project-hero__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--gap-lg);
-  }
-
-  .project-hero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--gap-xs);
-  }
-
-  .project-hero__title {
-    font-family: var(--font-display);
-    font-size: var(--text-display-size);
-    line-height: calc(var(--text-display-lh) + var(--lh-adjust));
-    font-weight: var(--weight-display);
-    letter-spacing: var(--tracking-tight);
-  }
-
-  .project-hero__lead {
-    font-size: var(--text-lead-size);
-    line-height: calc(var(--text-lead-lh) + var(--lh-adjust));
-    color: var(--color-text-secondary);
-    max-inline-size: var(--measure);
+    flex: none;
   }
 
   .project-hero__actions {
@@ -111,15 +84,15 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--gap-md) var(--gap-xl);
-    inline-size: 100%;
     margin: 0;
-    padding-block-start: var(--space-5);
-    border-block-start: var(--border-width) solid var(--color-border);
+    margin-block-start: var(--space-2);
+    padding-inline-start: var(--space-4);
+    border-inline-start: var(--border-width-accent) solid var(--color-route-next);
   }
 
   .project-hero__facts dt {
     font-size: var(--text-caption-size);
-    color: var(--color-text-secondary);
+    color: var(--color-text);
   }
 
   .project-hero__facts dd {
@@ -131,29 +104,53 @@
   .project-hero__stage {
     position: relative;
     display: grid;
-    place-items: center;
-    padding: var(--space-6) var(--space-4);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-xl);
-    background-color: var(--color-surface-tint);
+    justify-items: center;
+    min-inline-size: 0;
   }
 
-  .project-hero__stage .mock {
-    max-inline-size: none;
-  }
-
-  /* A real product image instead of the decorative mock: the image fills the stage. */
-  .project-hero__stage--image {
-    display: block;
-    place-items: normal; /* the stage centres its mock; the image fills it */
-    padding: 0;
+  .project-hero__screen,
+  .project-hero__reflection {
     overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  .project-hero__screen {
+    box-shadow: var(--shadow-project-screen);
+  }
+
+  .project-hero__reflection {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-1));
+    scale: 1 -1;
+    opacity: var(--project-reflection-opacity);
+    mask-image: var(--mask-project-reflection);
+    pointer-events: none;
   }
 
   .project-hero__image {
     display: block;
-    inline-size: 100%;
+    inline-size: auto;
     block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: var(--project-screen-max-h);
+  }
+
+  @media (min-width: 1024px) {
+    .project-hero__grid {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gap-3xl);
+    }
+
+    .project-hero__text {
+      flex: 0 1 var(--hero-caption-max);
+    }
+
+    .project-hero__stage {
+      flex: 0 1 auto;
+      justify-items: end;
+    }
   }
 
   /* ---- Feature tour: player + chapter list ------------------------------ */
@@ -831,6 +828,7 @@
 
   /* ---- Call to action --------------------------------------------------- */
   .project-cta {
+    background-image: var(--gradient-lake-sky);
     padding-block: var(--space-9);
   }
 

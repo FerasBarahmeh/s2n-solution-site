@@ -53,17 +53,30 @@
     --color-route-stroke: var(--navy-900);
     --color-route-start: var(--blue-600);
     --color-route-next: var(--teal-600);
-    --route-draw-delay: 180ms;
 
-    /* ---- Hero composition (section-specific sizes and positions) -------- */
-    --hero-media-max: 20rem; /* 320 mobile → 440 tablet → 540 desktop */
-    --hero-circle-size: 92%;
-    --hero-mark-width: 80%;
-    --hero-chip-max: 70%;
-    --hero-chip-1-top: 4%;
-    --hero-chip-2-top: 70%; /* just under the Next dot */
-    --hero-text-max: 36rem;
-    --color-hero-circle: var(--white-a06);
+    --hero-h: 100svh;
+    --hero-media-h: 52svh;
+    --hero-media-x: calc(50% + 36% * var(--dir));
+    --hero-text-clear: 44svh;
+    --hero-title-size: clamp(var(--size-28), 8.4vw, var(--size-56));
+    --hero-lead-size: var(--text-body-size);
+    --hero-eyebrow-size: var(--text-eyebrow-size);
+    --hero-pad: var(--page-pad-inline);
+    --hero-lead-max: 32rem;
+    --hero-caption-max: 40rem;
+    --hero-card-w: 26rem;
+    --hero-thumb-ratio: 3 / 2;
+    --hero-wall-size: 1.1875rem;
+    --hero-wall-lh: 1.25;
+    --hero-wall-icon: 2.25rem;
+    --gradient-hero-sky: linear-gradient(calc(90deg * var(--dir)), var(--dusk-950), var(--dusk-900) 50%, var(--dusk-800));
+    --mask-hero-media: linear-gradient(180deg, transparent, var(--navy-950) 24%, var(--navy-950) 84%, transparent);
+    --duration-hero-in: 0.7s;
+    --gradient-lake-sky: linear-gradient(calc(90deg * var(--dir)), var(--dusk-950), var(--dusk-900) 160%);
+    --project-screen-max-h: 60svh;
+    --project-reflection-opacity: 0.28;
+    --mask-project-reflection: linear-gradient(0deg, var(--navy-950), transparent 32%);
+    --shadow-project-screen: 0 0 0 1px var(--blue-600), 0 0 5rem var(--blue-700);
 
     /* ---- What P2G means ---------------------------------------------------- */
     --meaning-glyph-size: clamp(4rem, 3.3rem + 3vw, 6rem); /* 64 → 96 */
@@ -241,8 +254,6 @@
     --header-height-scrolled: var(--space-9);
     --tap-target: 2.75rem; /* 44 */
     --grid-min-card: 17.5rem; /* 280 */
-    --hero-min-h: min(calc(100svh - var(--header-height) - var(--space-4)), 47.5rem); /* ≤ 760 */
-    --hero-min-h-floor: 40rem; /* 640 */
     --drawer-width: min(24rem, 100%);
 
     /* ---- Component sizing ------------------------------------------------ */
@@ -322,10 +333,8 @@
     --reveal-distance: var(--space-4);
     --press-scale: 0.98;
     --reveal-stagger: 60ms;
-    --duration-float: 6s; /* hero notification chips */
     --duration-ripple: 4s; /* NFC ripple on the bracelet */
     --duration-count: 1.2s; /* stat count-up */
-    --float-distance: 6px;
     --ripple-scale: 1.6;
     --ripple-opacity: 0.6;
     --origin-inline-start: left; /* transform-origin on the reading-start side (mirrored in RTL) */
@@ -354,7 +363,6 @@
     :root {
       --gutter: var(--space-5);
       --page-pad-inline: var(--space-6);
-      --hero-media-max: 27.5rem; /* 440 */
     }
   }
 
@@ -362,8 +370,18 @@
     :root {
       --page-pad-inline: var(--space-7);
       --header-height: var(--space-10);
-      /* 540 max, but shrinks on short screens so the whole hero fits the viewport. */
-      --hero-media-max: min(33.75rem, calc(100svh - var(--header-height) - 9rem));
+      --hero-h: max(36rem, 100svh);
+      --hero-media-h: min(100%, 50vw);
+      --hero-media-x: calc(50% + 50% * var(--dir));
+      --hero-text-clear: 12svh;
+      --hero-pad: 6.25vw;
+      --hero-eyebrow-size: clamp(var(--text-eyebrow-size), 1vw, var(--size-20));
+      --hero-title-size: clamp(var(--size-28), 3.75vw, 6rem);
+      --hero-lead-size: clamp(var(--size-16), 1.25vw, var(--size-28));
+      --hero-lead-max: 27vw;
+      --hero-caption-max: 40vw;
+      --hero-card-w: clamp(15rem, 17vw, 21rem);
+      --mask-hero-media: linear-gradient(180deg, transparent, var(--navy-950) 24%);
     }
   }
 

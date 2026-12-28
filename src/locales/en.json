@@ -31,7 +31,8 @@
     "services": "Services",
     "process": "Process",
     "work": "Our work",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "contact": "Contact"
   },
   "cta": {
     "bookDemo": "Start a project"
@@ -65,21 +66,40 @@
     }
   },
   "hero": {
-    "eyebrow": "End-to-end software engineering",
-    "title": "From idea to solution.",
-    "lead": "We take your idea from its first requirements to a complete, working system in production analysis, architecture, development, testing and deployment, with one team the whole way.",
-    "ctaPrimary": "Start a project",
-    "ctaSecondary": "About P2G",
-    "trust": "",
-    "chip1Title": "Your idea",
-    "chip1Meta": "Requirements captured",
-    "chip2Title": "A working solution",
-    "chip2Meta": "Live in production"
+    "eyebrow": "P2G software development",
+    "titleStart": "Programming",
+    "titleTo": "to",
+    "titleEnd": "Greater Possibilities",
+    "lead": "Building innovative software solutions that empower your business to grow.",
+    "cta": "Explore our services",
+    "pause": "Pause the background film",
+    "play": "Play the background film",
+    "switch": "See what we program",
+    "viewProject": "View project",
+    "projects": {
+      "hesbatuk": {
+        "name": "Hesbatuk"
+      },
+      "assetflow": {
+        "name": "AssetFlow"
+      },
+      "idea": {
+        "name": "Your idea",
+        "meta": "Not built yet",
+        "cta": "Tell us about it"
+      }
+    }
   },
   "meaning": {
     "eyebrow": "What P2G means",
-    "title": "Your software partner, from idea to launch.",
-    "lead": "P2G Solution builds custom software for businesses. The name comes from programming: we provide programs that solve your problem. We take your idea through analysis, design, development and launch, and we stay with you after it goes live.",
+    "title": "From Ideas to Impact",
+    "lead": {
+      "before": "At",
+      "brand": "P2G Solutions",
+      "after": ", we build custom software solutions that help businesses overcome challenges, streamline operations, and unlock new opportunities for growth."
+    },
+    "journey": "Our journey starts with understanding your business needs and transforming them into practical solutions through analysis, planning, design, and development. From the first concept to deployment and beyond, we stay by your side, providing continuous support and evolving your software as your business grows.",
+    "closing": "We don't just write code. We build solutions that move your business forward.",
     "parts": {
       "start": {
         "label": "P · The problem",

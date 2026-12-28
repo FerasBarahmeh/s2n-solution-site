@@ -61,7 +61,32 @@
     min-block-size: var(--header-height-scrolled);
   }
 
-  /* Page scroll is locked while the drawer is open (JS toggles the class on <html>). */
+  .site-header--hero,
+  .site-header--hero.is-scrolled {
+    position: relative;
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .site-header--hero.is-scrolled .site-header__inner {
+    min-block-size: var(--header-height);
+  }
+
+  .site-header--hero .nav__link {
+    color: var(--color-text);
+  }
+
+  .site-header--hero .site-header__nav {
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .site-header--hero .site-header__actions {
+      margin-inline-start: 0;
+    }
+  }
+
   .is-scroll-locked {
     overflow: hidden;
   }

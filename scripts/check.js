@@ -268,8 +268,8 @@ async function checkAssets() {
     if (!a.id || ids.has(a.id)) report(manifestPath, 1, 'assets-manifest', `Missing or duplicate id: ${where}`);
     ids.add(a.id);
     if (!STATUSES.has(a.status)) report(manifestPath, 1, 'assets-manifest', `${where}: unknown status "${a.status}"`);
-    if (!/^(images|brand)\/[a-z0-9-]+\.(png|jpe?g|webp|svg)$/.test(a.file ?? '')) {
-      report(manifestPath, 1, 'assets-manifest', `${where}: file "${a.file}" must be images|brand/kebab-case-name.ext`);
+    if (!/^(images|brand|video)\/[a-z0-9-]+\.(png|jpe?g|webp|svg|mp4)$/.test(a.file ?? '')) {
+      report(manifestPath, 1, 'assets-manifest', `${where}: file "${a.file}" must be images|brand|video/kebab-case-name.ext`);
     }
     files.add(a.file);
     if (a.status !== 'missing' && !existsSync(join(ROOT, 'src', 'assets', a.file))) {

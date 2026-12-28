@@ -1,43 +1,47 @@
-<section class="l-panel hero" aria-labelledby="hero-title">
-  <div class="l-container l-grid hero__grid">
-    <div class="l-span-6 hero__content">
-      <span class="badge badge--dot">{{t "hero.eyebrow"}}</span>
-      <h1 class="hero__title" id="hero-title">{{t "hero.title"}}</h1>
-      <p class="hero__lead">{{t "hero.lead"}}</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="#demo">
-          {{t "hero.ctaPrimary"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
+<section class="hero on-dark" aria-labelledby="hero-title" data-js="hero">
+  <div class="hero__media" aria-hidden="true">
+    {{picture hero.image sizes=hero.sizes class="hero__image" eager}}
+    <video class="hero__video" width="1984" height="992" muted loop playsinline preload="none" tabindex="-1" data-js="hero-video" data-src-lg="{{urls.video}}{{hero.film.lg}}" data-src-sm="{{urls.video}}{{hero.film.sm}}"></video>
+    <svg class="hero__wall" viewBox="0 0 1984 992" preserveAspectRatio="{{hero.wallAlign}} slice" focusable="false">
+{{#each hero.wall}}      <g transform="translate({{this.x}} {{this.y}}) skewY({{this.angle}})">
+        <foreignObject width="216" height="60"><div class="hero__service">{{icon this.icon}}<span>{{t this.nameKey}}</span></div></foreignObject>
+      </g>
+{{/each}}    </svg>
+  </div>
+
+  <div class="hero__content">
+    {{> partials/hero-header}}
+
+    <div class="l-container hero__stage">
+      <div class="hero__caption">
+        <p class="hero__eyebrow">{{t "hero.eyebrow"}}</p>
+        <h1 class="hero__title" id="hero-title">{{t "hero.titleStart"}} <span class="hero__to">{{t "hero.titleTo"}}</span><br>{{t "hero.titleEnd"}}</h1>
+        <p class="hero__lead">{{t "hero.lead"}}</p>
+        <a class="btn btn--primary btn--lg hero__cta" href="#services">
+          {{t "hero.cta"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
         </a>
-        <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="#meaning">{{t "hero.ctaSecondary"}}</a>
       </div>
-    </div>
- 
-    <div class="l-span-6 hero__visual" aria-hidden="true">
-      <div class="hero__media">
-        <span class="hero__circle"></span>
-        <svg class="route-mark hero__mark" viewBox="0 0 136 62" focusable="false">
-          <g class="route-mark__strokes" stroke-width="7">
-            <path class="route-mark__path route-mark__path--p" pathLength="1" d="M8 54V6H20A14 14 0 0 1 20 34H8"/>
-            <path class="route-mark__path route-mark__path--2" pathLength="1" d="M53 19A13 13 0 0 1 79 19C79 36 64 46 53 54H81"/>
-            <path class="route-mark__path route-mark__path--g" pathLength="1" d="M127 15A14 14 0 0 0 100 20V40A14 14 0 0 0 128 40V32H116"/>
-          </g>
-          <circle class="route-mark__dot route-mark__dot--start" cx="53" cy="19" r="6"/>
-          <circle class="route-mark__dot route-mark__dot--next" cx="81" cy="54" r="6"/>
-        </svg>
-
-        <div class="chip hero__chip hero__chip--1">
-          <span class="chip__icon">{{icon "lightbulb" size="md"}}</span>
-          <span class="hero__chip-text"><span class="chip__title">{{t "hero.chip1Title"}}</span><span class="chip__meta">{{t "hero.chip1Meta"}}</span></span>
-        </div>
-        <div class="chip hero__chip hero__chip--2">
-          <span class="chip__icon chip__icon--next">{{icon "rocket" size="md"}}</span>
-          <span class="hero__chip-text"><span class="chip__title">{{t "hero.chip2Title"}}</span><span class="chip__meta">{{t "hero.chip2Meta"}}</span></span>
-        </div>
-
-      </div>
-      <ol class="hero__stages" role="list">
-{{#each meaning.stages}}        <li class="hero__stage">{{t this}}</li>
-{{/each}}      </ol>
     </div>
   </div>
+
+  <div class="l-container hero__projects">
+    <div class="hero__aside">
+      <div class="hero__switch" role="group" aria-label="{{t "hero.switch"}}" data-js="hero-switch" hidden>
+{{#each hero.projects}}        <button class="hero__thumb" type="button" aria-pressed="{{#if @first}}true{{else}}false{{/if}}" data-project-target="{{this.id}}">
+          {{picture this.thumb sizes="96px" class="hero__thumb-image"}}
+          <span class="u-visually-hidden">{{t this.nameKey}}</span>
+        </button>
+{{/each}}      </div>
+{{#each hero.projects}}      <div class="hero__card" data-project="{{this.id}}"{{#unless @first}} hidden{{/unless}}>
+        <p class="hero__card-name">{{t this.nameKey}}</p>
+        <p class="hero__card-meta">{{t this.metaKey}}</p>
+        <a class="hero__card-link" href="{{this.href}}">{{t this.ctaKey}}{{icon "arrow-right" dir size="sm" class="hero__card-icon"}}</a>
+      </div>
+{{/each}}    </div>
+  </div>
+
+  <button class="icon-btn hero__toggle" type="button" data-js="hero-toggle" hidden>
+    <span class="hero__toggle-pause">{{icon "pause"}}<span class="u-visually-hidden">{{t "hero.pause"}}</span></span>
+    <span class="hero__toggle-play">{{icon "play"}}<span class="u-visually-hidden">{{t "hero.play"}}</span></span>
+  </button>
 </section>

@@ -30,6 +30,7 @@
       "decorative": false,
       "altKey": "assets.alt.logo",
       "usage": [
+        "hero header",
         "footer",
         "og"
       ],
@@ -803,6 +804,172 @@
       "widths": [],
       "transform": {},
       "notes": "Social-sharing image of /projects/assetflow/ (1200x630)."
+    },
+    {
+      "id": "hero-building",
+      "file": "images/hero-building.webp",
+      "source": null,
+      "origin": "Picture supplied by the owner (2026-12-28), cleaned and re-lit with tools/hero-film/; first frame of the hero film",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "hero"
+      ],
+      "widths": [
+        900,
+        1400,
+        1984
+      ],
+      "transform": {},
+      "notes": "Still behind src/assets/video/hero-*.mp4."
+    },
+    {
+      "id": "hero-building-rtl",
+      "file": "images/hero-building-rtl.webp",
+      "source": null,
+      "origin": "Picture supplied by the owner (2026-12-28), cleaned and re-lit with tools/hero-film/; first frame of the hero film",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "hero"
+      ],
+      "widths": [
+        900,
+        1400,
+        1984
+      ],
+      "transform": {},
+      "notes": "Mirrored for the Arabic page (tools/hero-film/mirror.mjs)."
+    },
+    {
+      "id": "hero-lake",
+      "file": "images/hero-lake.webp",
+      "source": null,
+      "origin": "Picture supplied by the owner (2026-12-28), cleaned and re-lit with tools/hero-film/; first frame of the hero film",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "project-page"
+      ],
+      "widths": [
+        900,
+        1400,
+        1984
+      ],
+      "transform": {},
+      "notes": "Background of the project pages: the hero lake without the building (tools/hero-film/lake.mjs)."
+    },
+    {
+      "id": "hero-hesbatuk-thumb",
+      "file": "images/hero-hesbatuk-thumb.webp",
+      "source": null,
+      "origin": "tools/hero-scene/scene.py (Blender)",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": ["hero"],
+      "widths": [160, 320],
+      "transform": {},
+      "notes": "Hero project thumbnail."
+    },
+    {
+      "id": "hero-assetflow-thumb",
+      "file": "images/hero-assetflow-thumb.webp",
+      "source": null,
+      "origin": "tools/hero-scene/scene.py (Blender)",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": ["hero"],
+      "widths": [160, 320],
+      "transform": {},
+      "notes": "Hero project thumbnail."
+    },
+    {
+      "id": "hero-idea-thumb",
+      "file": "images/hero-idea-thumb.webp",
+      "source": null,
+      "origin": "tools/hero-scene/scene.py (Blender)",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": ["hero"],
+      "widths": [160, 320],
+      "transform": {},
+      "notes": "Hero project thumbnail."
+    },
+    {
+      "id": "hero-film-lg",
+      "file": "video/hero-lg.mp4",
+      "source": null,
+      "origin": "tools/hero-film/film.py",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "hero"
+      ],
+      "widths": [],
+      "transform": {},
+      "notes": "Hero film, 15 s loop, no sound, from 1024px, 1984x992."
+    },
+    {
+      "id": "hero-film-lg-rtl",
+      "file": "video/hero-lg-rtl.mp4",
+      "source": null,
+      "origin": "tools/hero-film/film.py",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "hero"
+      ],
+      "widths": [],
+      "transform": {},
+      "notes": "Mirrored for the Arabic page (tools/hero-film/mirror.mjs)."
+    },
+    {
+      "id": "hero-film-sm",
+      "file": "video/hero-sm.mp4",
+      "source": null,
+      "origin": "tools/hero-film/film.py",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "hero"
+      ],
+      "widths": [],
+      "transform": {},
+      "notes": "Hero film, 15 s loop, no sound, below 1024px, 1280x640."
+    },
+    {
+      "id": "hero-film-sm-rtl",
+      "file": "video/hero-sm-rtl.mp4",
+      "source": null,
+      "origin": "tools/hero-film/film.py",
+      "sha256": null,
+      "category": "hero",
+      "status": "active",
+      "decorative": true,
+      "usage": [
+        "hero"
+      ],
+      "widths": [],
+      "transform": {},
+      "notes": "Mirrored for the Arabic page (tools/hero-film/mirror.mjs)."
     }
   ],
   "ignored": [

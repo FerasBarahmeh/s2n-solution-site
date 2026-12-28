@@ -24,7 +24,8 @@ const CSP = [
   "font-src 'self'",
   "connect-src 'self' https://cloudflareinsights.com",
   'frame-src https://www.youtube-nocookie.com',
-  "media-src 'self'",
+  // blob: the hero film is played from memory (src/js/hero.js), so it needs no range requests.
+  "media-src 'self' blob:",
   "form-action 'self'",
   "base-uri 'self'",
   "frame-ancestors 'none'",

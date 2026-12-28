@@ -22,6 +22,8 @@ const SRC = join(ROOT, 'src');
 export const PUBLIC_DIR = join(ROOT, 'public');
 export const DEV_PUBLIC_DIR = join(ROOT, '.cache', 'dev-public');
 const LOCALES = ['en', 'ar'];
+// Where the hero's wall texts stand on the 1984px wide picture (content/hero.json).
+const WALL = { frame: 1984, x: 1530, width: 216 };
 const PAGES = [
   { view: 'index', out: 'index.html' },
   { view: '404', out: '404.html' },
@@ -132,9 +134,11 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   const fontFiles = (await listFiles(join(SRC, 'fonts'))).filter((f) => f.endsWith('.woff2'));
   const jsFiles = (await listFiles(join(SRC, 'js'))).filter((f) => f.endsWith('.js'));
   const brandFiles = await listFiles(join(SRC, 'assets', 'brand'));
+  const videoFiles = await listFiles(join(SRC, 'assets', 'video'));
   const fontsHash = hashOf(...(await Promise.all(fontFiles.map((f) => readFile(f)))));
   const jsHash = hashOf(...(await Promise.all(jsFiles.map((f) => readFile(f)))));
   const brandHash = hashOf(...(await Promise.all(brandFiles.map((f) => readFile(f)))));
+  const videoHash = hashOf(...(await Promise.all(videoFiles.map((f) => readFile(f)))));
   const imgHash = hashOf(JSON.stringify(Object.values(assets.derivatives).map((d) => d.key)));
 
   const urls = {
@@ -142,6 +146,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
     js: `/assets/js-${jsHash}/`,
     brand: `/assets/brand-${brandHash}/`,
     img: `/assets/img-${imgHash}/`,
+    video: `/assets/video-${videoHash}/`,
   };
 
   const css = await bundleCss(urls.fonts, { minify: !dev });
@@ -175,6 +180,16 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       const stageImage = pickImage(p.stageImage);
       return { ...p, cardImage: usableImage(cardImage) ? cardImage : null, stageImage: usableImage(stageImage) ? stageImage : null };
     });
+    // The Arabic page uses the mirrored film, so the wall texts move to the other side with it.
+    const mirrored = meta.dir === 'rtl';
+    const heroWall = hero.wall.map(({ y, angle, ...item }) => ({
+      ...item,
+      x: mirrored ? WALL.frame - WALL.x - WALL.width : WALL.x,
+      y: mirrored ? Number((y + WALL.width * Math.tan((angle * Math.PI) / 180)).toFixed(1)) : y,
+      angle: mirrored ? -angle : angle,
+    }));
+    // Hero project cards link to the project's page, or to the project form (content/hero.json).
+    const heroProjects = hero.projects.map((p) => ({ ...p, href: p.projectId ? `${basePath}projects/${p.projectId}/` : '#demo' }));
     const other = locale === 'en' ? 'ar' : 'en';
     const context = {
       dev,
@@ -182,6 +197,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       lang: meta.lang,
       dir: meta.dir,
       site,
+      heroNav: navigation.hero,
       nav: navigation.items.filter((item) => !item.requires || flags[item.requires] || site[item.requires]),
       ...flags,
       proof,
@@ -198,7 +214,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
             })),
           }).replaceAll('<', '\\u003c')
         : '',
-      hero,
+      hero: { ...hero, image: pickImage(hero.image), film: pickImage(hero.film), wall: heroWall, wallAlign: mirrored ? 'xMinYMax' : 'xMaxYMax', projects: heroProjects },
       meaning,
       projects: localProjects,
       steps,
@@ -351,7 +367,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       const file = join(SRC, 'views', `${page.view}.html`);
       // Section links: "#id" on the home page, "/#id" (or "/ar/#id") on other pages.
       const isHome = page.view === 'index';
-      const heroImage = assets.derivatives[hero.image];
+      const heroImage = assets.derivatives[pickImage(hero.image)];
       const pageContext = {
         ...context,
         ...page.vars,
@@ -373,6 +389,8 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   await cp(join(SRC, 'js'), join(OUT, urls.js), { recursive: true });
   await mkdir(join(OUT, urls.fonts), { recursive: true });
   for (const f of fontFiles) await cp(f, join(OUT, urls.fonts, f.split(sep).at(-1)));
+  await mkdir(join(OUT, urls.video), { recursive: true });
+  for (const f of videoFiles) await cp(f, join(OUT, urls.video, f.split(sep).at(-1)));
   await mkdir(join(OUT, urls.brand), { recursive: true });
   for (const name of used.brand) await cp(join(SRC, 'assets', 'brand', name), join(OUT, urls.brand, name));
   for (const [name, file] of used.og) await cp(join(SRC, 'assets', file), join(OUT, urls.brand, name));

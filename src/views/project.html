@@ -5,40 +5,51 @@
 </head>
 <body id="top">
   <a class="u-skip-link" href="#content">{{t "a11y.skip"}}</a>
-  {{> partials/header}}
 
   <main id="content" tabindex="-1">
 {{#each projectList}}    
-    <section class="l-panel project-hero" aria-labelledby="project-title">
-      <div class="l-container project-hero__grid">
-        <div class="project-hero__text">
-          <nav aria-label="{{t "projects.page.breadcrumb"}}">
-            <ol class="breadcrumb" role="list">
-              <li><a href="{{@root.paths.home}}">{{t "projects.page.home"}}</a></li>
-              <li><a href="{{@root.paths.home}}#work">{{t "projects.page.work"}}</a></li>
-              <li aria-current="page">{{this.name}}</li>
-            </ol>
-          </nav>
-          <span class="badge project-hero__badge">{{icon this.icon size="sm"}}{{t this.categoryKey}}</span>
-          <h1 class="project-hero__title" id="project-title">{{this.name}}</h1>
-          <p class="project-hero__lead">{{t this.descriptionKey}}</p>
-          <div class="project-hero__actions">
-            <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="#videos">{{icon "play" size="sm" class="btn__icon icon--fill"}}{{t "projects.page.watchTour"}}</a>
-            <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "projects.page.startSimilar"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
-          </div>
-          <dl class="project-hero__facts">
-            <div><dt>{{t "projects.page.factAudience"}}</dt><dd>{{t this.audienceKey}}</dd></div>
+    <section class="hero project-hero on-dark" aria-labelledby="project-title">
+      <div class="hero__media" aria-hidden="true">
+        {{picture "hero-lake" sizes="(min-width: 1024px) max(100vw, 200vh), 120vh" class="hero__image project-hero__lake" eager}}
+      </div>
+
+      <div class="hero__content">
+{{> partials/hero-header}}
+        <div class="l-container hero__stage project-hero__grid">
+          <div class="hero__caption project-hero__text">
+            <nav aria-label="{{t "projects.page.breadcrumb"}}">
+              <ol class="breadcrumb" role="list">
+                <li><a href="{{@root.paths.home}}">{{t "projects.page.home"}}</a></li>
+                <li><a href="{{@root.paths.home}}#work">{{t "projects.page.work"}}</a></li>
+                <li aria-current="page">{{this.name}}</li>
+              </ol>
+            </nav>
+            <p class="hero__eyebrow">{{t this.categoryKey}}</p>
+            <h1 class="hero__title" id="project-title">{{this.name}}</h1>
+            <p class="hero__lead">{{t this.descriptionKey}}</p>
+            <div class="project-hero__actions">
+              <a class="btn btn--primary btn--lg hero__cta btn--block-mobile" href="#videos">{{icon "play" size="sm" class="btn__icon icon--fill"}}{{t "projects.page.watchTour"}}</a>
+              <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "projects.page.startSimilar"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+            </div>
+            <dl class="project-hero__facts">
+              <div><dt>{{t "projects.page.factAudience"}}</dt><dd>{{t this.audienceKey}}</dd></div>
             
 {{#if this.platformKey}}            <div><dt>{{t "projects.page.factPlatform"}}</dt><dd>{{t this.platformKey}}</dd></div>
 {{/if}}          </dl>
-        </div>
+          </div>
 
-{{#if this.stageImage}}        <div class="project-hero__stage project-hero__stage--image">
-          {{picture this.stageImage sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 92vw" class="project-hero__image" eager}}
-        </div>
-{{else}}        <div class="project-hero__stage" aria-hidden="true">
-{{> partials/project-mock}}        </div>
-{{/if}}      </div>
+{{#if this.stageImage}}          <div class="project-hero__stage">
+            <div class="project-hero__screen">
+              {{picture this.stageImage sizes="(min-width: 1024px) 46vw, 92vw" class="project-hero__image" eager}}
+            </div>
+            <div class="project-hero__reflection" aria-hidden="true">
+              {{picture this.stageImage sizes="(min-width: 1024px) 46vw, 92vw" class="project-hero__image"}}
+            </div>
+          </div>
+{{else}}          <div class="project-hero__stage" aria-hidden="true">
+{{> partials/project-mock}}          </div>
+{{/if}}        </div>
+      </div>
     </section>
 
  
@@ -192,7 +203,7 @@
           <p class="project-cta__lead">{{t "projects.page.ctaText"}}</p>
         </div>
         <div class="project-cta__actions">
-          <a class="btn btn--primary btn--on-dark btn--lg btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "cta.bookDemo"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
+          <a class="btn btn--primary btn--lg hero__cta btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "cta.bookDemo"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
 {{#if @root.site.whatsapp}}          <a class="btn btn--whatsapp btn--lg btn--block-mobile" href="https://wa.me/{{@root.site.whatsapp}}" rel="noopener" target="_blank">{{icon "whatsapp" size="sm" class="btn__icon"}}{{t "projects.page.whatsapp"}}</a>
 {{/if}}        </div>
       </div>

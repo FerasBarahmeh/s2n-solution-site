@@ -1,5 +1,10 @@
 {
-  "$comment": "Main navigation. `requires` names a build flag that must be true for the item to show (hasFaq: the FAQ has items).",
+  "$comment": "Main navigation. `requires` names a build flag that must be true for the item to show (hasFaq: the FAQ has items). hero: the short list in the header on top of the home page hero; items: every other header and the mobile menu.",
+  "hero": [
+    { "href": "#meaning", "labelKey": "nav.meaning" },
+    { "href": "#work", "labelKey": "nav.work" },
+    { "href": "#demo", "labelKey": "nav.contact" }
+  ],
   "items": [
     { "id": "meaning", "href": "#meaning", "labelKey": "nav.meaning" },
     { "id": "services", "href": "#services", "labelKey": "nav.services" },

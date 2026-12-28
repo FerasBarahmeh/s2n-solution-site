@@ -1,158 +1,166 @@
-/* Motion layer (Sprint 09). Only transform / opacity are animated (no layout shift).
-   - Reveal on scroll: hidden start states apply only when JS added .reveal-ready to <html>,
-     which it does only if the user allows motion. Without JS everything is visible.
-   - Everything here is neutralised by prefers-reduced-motion (base/accessibility.css). */
+ @layer sections {
 
-@layer sections {
-  /* ---- Reveal on scroll ------------------------------------------------- */
-  .reveal-ready [data-reveal]:not([data-reveal='group']),
-  .reveal-ready [data-reveal='group'] > * {
-    transition:
-      opacity var(--duration-slow) var(--ease-out),
-      translate var(--duration-slow) var(--ease-out);
-  }
+   .reveal-ready [data-reveal]:not([data-reveal='group']),
+   .reveal-ready [data-reveal='group']>* {
+     transition:
+       opacity var(--duration-slow) var(--ease-out),
+       translate var(--duration-slow) var(--ease-out);
+   }
 
-  .reveal-ready [data-reveal]:not([data-reveal='group']):not(.is-visible),
-  .reveal-ready [data-reveal='group']:not(.is-visible) > * {
-    opacity: 0;
-    translate: 0 var(--reveal-distance);
-  }
+   .reveal-ready [data-reveal]:not([data-reveal='group']):not(.is-visible),
+   .reveal-ready [data-reveal='group']:not(.is-visible)>* {
+     opacity: 0;
+     translate: 0 var(--reveal-distance);
+   }
 
-  /* Stagger children of a group by 60 ms each. */
-  .reveal-ready [data-reveal='group'] > :nth-child(2) { transition-delay: calc(var(--reveal-stagger) * 1); }
-  .reveal-ready [data-reveal='group'] > :nth-child(3) { transition-delay: calc(var(--reveal-stagger) * 2); }
-  .reveal-ready [data-reveal='group'] > :nth-child(4) { transition-delay: calc(var(--reveal-stagger) * 3); }
-  .reveal-ready [data-reveal='group'] > :nth-child(5) { transition-delay: calc(var(--reveal-stagger) * 4); }
-  .reveal-ready [data-reveal='group'] > :nth-child(6) { transition-delay: calc(var(--reveal-stagger) * 5); }
-  .reveal-ready [data-reveal='group'] > :nth-child(n + 7) { transition-delay: calc(var(--reveal-stagger) * 6); }
+   .reveal-ready [data-reveal='group']> :nth-child(2) {
+     transition-delay: calc(var(--reveal-stagger) * 1);
+   }
 
-  /* ---- Route mark: strokes draw S → 2 → N, then the dots appear ------- */
-  /* Dashes exist only while animating (fill-mode backwards): the resting state is a plain
-     solid stroke, so a renderer that mis-scales pathLength can never leave the mark half drawn. */
-  @keyframes route-draw {
-    from {
-      stroke-dasharray: 1 1;
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dasharray: 1 1;
-      stroke-dashoffset: 0;
-    }
-  }
+   .reveal-ready [data-reveal='group']> :nth-child(3) {
+     transition-delay: calc(var(--reveal-stagger) * 2);
+   }
 
-  @keyframes route-dot {
-    from {
-      opacity: 0;
-      scale: 0.4;
-    }
-    to {
-      opacity: 1;
-      scale: 1;
-    }
-  }
+   .reveal-ready [data-reveal='group']> :nth-child(4) {
+     transition-delay: calc(var(--reveal-stagger) * 3);
+   }
 
-  .reveal-ready .route-mark__path {
-    animation: route-draw var(--duration-draw) var(--ease-out) backwards;
-  }
+   .reveal-ready [data-reveal='group']> :nth-child(5) {
+     transition-delay: calc(var(--reveal-stagger) * 4);
+   }
 
-  .reveal-ready .route-mark__path--2 { animation-delay: var(--route-draw-delay); }
-  .reveal-ready .route-mark__path--g { animation-delay: calc(var(--route-draw-delay) * 2); }
+   .reveal-ready [data-reveal='group']> :nth-child(6) {
+     transition-delay: calc(var(--reveal-stagger) * 5);
+   }
 
-  .reveal-ready .route-mark__dot {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: route-dot var(--duration-slow) var(--ease-out) forwards;
-    animation-delay: calc(var(--route-draw-delay) * 3);
-  }
+   .reveal-ready [data-reveal='group']> :nth-child(n + 7) {
+     transition-delay: calc(var(--reveal-stagger) * 6);
+   }
 
-  .reveal-ready .route-mark__dot--next { animation-delay: calc(var(--route-draw-delay) * 4); }
+   @media (prefers-reduced-motion: no-preference) {
 
-  /* ---- Steps: connectors draw in the reading direction (desktop) -------- */
-  @media (min-width: 1024px) {
-    .reveal-ready .steps[data-reveal] .step::after {
-      transform-origin: var(--origin-inline-start);
-      transition: scale var(--duration-draw) var(--ease-out);
-    }
+     .hero__caption>*,
+     .hero__aside,
+     .hero__wall>* {
+       animation: hero-in var(--duration-hero-in) var(--ease-out) backwards;
+     }
 
-    .reveal-ready .steps[data-reveal]:not(.is-visible) .step::after {
-      scale: 0 1;
-    }
+     .hero__caption> :nth-child(2) {
+       animation-delay: calc(var(--reveal-stagger) * 2);
+     }
 
-    .reveal-ready .steps[data-reveal] .step:nth-child(2)::after { transition-delay: calc(var(--reveal-stagger) * 4); }
-    .reveal-ready .steps[data-reveal] .step:nth-child(3)::after { transition-delay: calc(var(--reveal-stagger) * 8); }
-  }
+     .hero__caption> :nth-child(3) {
+       animation-delay: calc(var(--reveal-stagger) * 4);
+     }
 
-  /* ---- Tab panels: short crossfade when a panel is shown ----------------- */
-  .is-enhanced .solutions__panel:not([hidden]) {
-    animation: panel-in var(--duration-tab) var(--ease-out);
-  }
+     .hero__caption> :nth-child(4) {
+       animation-delay: calc(var(--reveal-stagger) * 6);
+     }
 
-  @keyframes panel-in {
-    from {
-      opacity: 0;
-      translate: 0 var(--space-2);
-    }
-  }
+     .hero__aside {
+       animation-delay: calc(var(--reveal-stagger) * 8);
+     }
 
-  /* ---- Hero: floating notification chips --------------------------------- */
-  .hero__chip--1 {
-    animation: hero-float var(--duration-float) var(--ease-in-out) infinite;
-  }
+     .hero__wall>* {
+       animation-name: hero-light;
+     }
 
-  .hero__chip--2 {
-    animation: hero-float var(--duration-float) var(--ease-in-out) infinite;
-    animation-delay: calc(var(--duration-float) / -2);
-  }
+     .hero__wall> :nth-child(1) {
+       animation-delay: calc(var(--reveal-stagger) * 10);
+     }
 
-  @keyframes hero-float {
-    0%,
-    100% {
-      translate: 0 0;
-    }
+     .hero__wall> :nth-child(2) {
+       animation-delay: calc(var(--reveal-stagger) * 14);
+     }
 
-    50% {
-      translate: 0 calc(-1 * var(--float-distance));
-    }
-  }
+     .hero__wall> :nth-child(3) {
+       animation-delay: calc(var(--reveal-stagger) * 18);
+     }
 
-  /* ---- Hero: NFC "tap" ripple around the bracelet ---------------------------- */
-  .hero__bracelet::before,
-  .hero__bracelet::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: var(--border-width-accent) solid var(--color-border-inverse-strong);
-    border-radius: 50%;
-    opacity: 0;
-    animation: hero-ripple var(--duration-ripple) var(--ease-out) infinite;
-  }
+     .hero__wall> :nth-child(4) {
+       animation-delay: calc(var(--reveal-stagger) * 22);
+     }
+   }
 
-  .hero__bracelet::after {
-    animation-delay: calc(var(--duration-ripple) / 2);
-  }
+   @keyframes hero-in {
+     from {
+       opacity: 0;
+       translate: 0 var(--reveal-distance);
+     }
+   }
 
-  @keyframes hero-ripple {
-    0% {
-      scale: 1;
-      opacity: var(--ripple-opacity);
-    }
+   @keyframes hero-light {
+     from {
+       opacity: 0;
+     }
+   }
 
-    100% {
-      scale: var(--ripple-scale);
-      opacity: 0;
-    }
-  }
-}
+   @media (min-width: 1024px) {
+     .reveal-ready .steps[data-reveal] .step::after {
+       transform-origin: var(--origin-inline-start);
+       transition: scale var(--duration-draw) var(--ease-out);
+     }
 
-/* Printing never waits for scroll: show everything in its final state. */
-@media print {
-  .reveal-ready [data-reveal],
-  .reveal-ready [data-reveal] > *,
-  .reveal-ready .steps[data-reveal] .step::after {
-    opacity: 1 !important; /* check-allow: important — print must override the reveal start state */
-    translate: none !important; /* check-allow: important — print must override the reveal start state */
-    scale: none !important; /* check-allow: important — print must override the reveal start state */
-  }
-}
+     .reveal-ready .steps[data-reveal]:not(.is-visible) .step::after {
+       scale: 0 1;
+     }
+
+     .reveal-ready .steps[data-reveal] .step:nth-child(2)::after {
+       transition-delay: calc(var(--reveal-stagger) * 4);
+     }
+
+     .reveal-ready .steps[data-reveal] .step:nth-child(3)::after {
+       transition-delay: calc(var(--reveal-stagger) * 8);
+     }
+   }
+
+   .is-enhanced .solutions__panel:not([hidden]) {
+     animation: panel-in var(--duration-tab) var(--ease-out);
+   }
+
+   @keyframes panel-in {
+     from {
+       opacity: 0;
+       translate: 0 var(--space-2);
+     }
+   }
+
+   .hero__bracelet::before,
+   .hero__bracelet::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     z-index: -1;
+     border: var(--border-width-accent) solid var(--color-border-inverse-strong);
+     border-radius: 50%;
+     opacity: 0;
+     animation: hero-ripple var(--duration-ripple) var(--ease-out) infinite;
+   }
+
+   .hero__bracelet::after {
+     animation-delay: calc(var(--duration-ripple) / 2);
+   }
+
+   @keyframes hero-ripple {
+     0% {
+       scale: 1;
+       opacity: var(--ripple-opacity);
+     }
+
+     100% {
+       scale: var(--ripple-scale);
+       opacity: 0;
+     }
+   }
+ }
+
+ @media print {
+
+   .reveal-ready [data-reveal],
+   .reveal-ready [data-reveal]>*,
+   .reveal-ready .steps[data-reveal] .step::after {
+     opacity: 1 !important;
+     translate: none !important;
+     scale: none !important;
+   }
+ }
