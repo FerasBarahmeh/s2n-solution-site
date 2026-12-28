@@ -66,17 +66,37 @@
     --hero-caption-max: 40rem;
     --hero-card-w: 26rem;
     --hero-thumb-ratio: 3 / 2;
-    --hero-wall-size: 1.1875rem;
-    --hero-wall-lh: 1.25;
-    --hero-wall-icon: 2.25rem;
     --gradient-hero-sky: linear-gradient(calc(90deg * var(--dir)), var(--dusk-950), var(--dusk-900) 50%, var(--dusk-800));
     --mask-hero-media: linear-gradient(180deg, transparent, var(--navy-950) 24%, var(--navy-950) 84%, transparent);
+    --hero-film-h: 47svh;
+    --hero-film-clear: 45svh;
+    --mask-hero-film: linear-gradient(180deg, transparent, var(--navy-950) 13%, var(--navy-950) 84%, transparent);
+    --hero-film-x: calc(50% + 46% * var(--dir));
+    --hero-film-y: 50%;
+    --gradient-hero-film: none;
     --duration-hero-in: 0.7s;
     --gradient-lake-sky: linear-gradient(calc(90deg * var(--dir)), var(--dusk-950), var(--dusk-900) 160%);
-    --project-screen-max-h: 60svh;
-    --project-reflection-opacity: 0.28;
-    --mask-project-reflection: linear-gradient(0deg, var(--navy-950), transparent 32%);
-    --shadow-project-screen: 0 0 0 1px var(--blue-600), 0 0 5rem var(--blue-700);
+    --color-project-default: var(--cyan-400);
+    --color-project-assets: var(--sky-400);
+    --color-project-sales: var(--amber-400);
+    --project-title-size: clamp(var(--size-40), 12vw, 4.5rem);
+    --project-showcase-w: 100%;
+    --project-image-max-h: none;
+    --project-image-lift: 0px;
+    --project-image-pull: 0px;
+    --project-tile: 3rem;
+    --project-tile-icon: 1.375rem;
+    --project-arc: 3.5rem;
+    --project-tile-radius: 28%;
+    --project-tile-blur: blur(8px);
+    --project-arc-inset: 4%;
+    --project-glow-inset: 0 5% 25%;
+    --project-text-lift: 0px;
+    --gradient-project-read: none;
+    --project-tile-bg: rgb(120 170 255 / 0.16);
+    --project-tile-border: rgb(170 205 255 / 0.32);
+    --project-glow: radial-gradient(closest-side, rgb(70 140 255 / 0.42), transparent);
+    --mask-project-arc: linear-gradient(180deg, var(--navy-950), transparent 85%);
 
     /* ---- What P2G means ---------------------------------------------------- */
     --meaning-glyph-size: clamp(4rem, 3.3rem + 3vw, 6rem); /* 64 → 96 */
@@ -374,6 +394,12 @@
       --hero-media-h: min(100%, 50vw);
       --hero-media-x: calc(50% + 50% * var(--dir));
       --hero-text-clear: 12svh;
+      --hero-film-h: 100%;
+      --hero-film-clear: var(--hero-text-clear);
+      --mask-hero-film: none;
+      --hero-film-x: calc(50% + 50% * var(--dir));
+      --hero-film-y: 40%;
+      --gradient-hero-film: linear-gradient(180deg, rgb(0 24 58 / 0.6), transparent 16%), linear-gradient(calc(90deg * var(--dir)), rgb(0 24 58 / 0.88) 18%, rgb(0 24 58 / 0.66) 38%, transparent 64%);
       --hero-pad: 6.25vw;
       --hero-eyebrow-size: clamp(var(--text-eyebrow-size), 1vw, var(--size-20));
       --hero-title-size: clamp(var(--size-28), 3.75vw, 6rem);
@@ -382,6 +408,16 @@
       --hero-caption-max: 40vw;
       --hero-card-w: clamp(15rem, 17vw, 21rem);
       --mask-hero-media: linear-gradient(180deg, transparent, var(--navy-950) 24%);
+      --project-title-size: clamp(3.25rem, 6vw, 8rem);
+      --project-showcase-w: 55.5vw;
+      --project-image-max-h: 62svh;
+      --project-image-lift: 4svh;
+      --project-text-lift: 14svh;
+      --gradient-project-read: linear-gradient(calc(90deg * var(--dir)), rgb(0 24 58 / 0.78) 12%, rgb(0 24 58 / 0.5) 34%, transparent 52%);
+      --project-image-pull: -0.5vw;
+      --project-tile: clamp(3.25rem, 4.6vw, 6rem);
+      --project-tile-icon: clamp(1.5rem, 2.1vw, 2.75rem);
+      --project-arc: clamp(4rem, 7vw, 9rem);
     }
   }
 

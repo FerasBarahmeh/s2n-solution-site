@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; }
+  #cam { position: relative; width: 1800px; height: 1250px; overflow: hidden; perspective: 4600px; perspective-origin: 50% 30%; }
+  #world, #world * { transform-style: preserve-3d; }
+  #world { position: absolute; left: 900px; top: 985px; transform: rotateX(-2.6deg); }
+  body.reflection #flip { transform: scale3d(1, -1, 1); }
+  body.reflection .panel { display: none; }
+  .g, .f { position: absolute; left: 0; top: 0; }
+  .f { overflow: hidden; box-sizing: border-box; background-size: 100% 100%; backface-visibility: visible; }
+</style>
+<div id="cam"><div id="world"><div id="flip"></div></div></div>
+<script>
+  const root = document.getElementById('flip');
+  const el = (parent, cls, css) => {
+    const e = document.createElement('div');
+    e.className = cls;
+    Object.assign(e.style, css);
+    return parent.appendChild(e);
+  };
+  const group = (parent, transform) => el(parent, 'g', { transform });
+  /** Upright face, standing on y = 0 of its group, centred on x. */
+  const face = (parent, w, h, css, move = '') =>
+    el(parent, 'f', { width: `${w}px`, height: `${h}px`, transform: `${move} translate(${-w / 2}px, ${-h}px)`, transformOrigin: '0 0', ...css });
+  /** Rounded slab seen from the front: stacked layers give it a real edge. */
+  const slab = (parent, w, h, depth, radius, edge) => {
+    for (let z = 0; z <= depth; z += 2) face(parent, w, h, { borderRadius: radius, background: edge }, `translateZ(${z - depth}px)`);
+  };
+  /** Box lying on y = 0 (top, front and both sides). */
+  const box = (parent, w, h, d, c) => {
+    face(parent, w, d, { background: c.top, borderRadius: c.r ?? '0' }, `translateY(${-h}px) translateZ(${d / 2}px) rotateX(90deg)`);
+    face(parent, w, h, { background: c.front, borderRadius: c.fr ?? '0' }, `translateZ(${d / 2}px)`);
+    for (const s of [-1, 1]) face(parent, d, h, { background: c.side }, `translateX(${(s * w) / 2}px) rotateY(90deg)`);
+  };
+  const glass = 'linear-gradient(112deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0) 34%)';
+  const shot = (url, extra = '') => `${glass}, url(${url}) ${extra || '0 0 / 100% 100%'}`;
+
+  const devices = {
+    laptop(p, { screen, w, ratio }) {
+      const sw = w - 36, sh = sw / ratio, h = sh + 48;
+      const base = group(p, 'translateZ(300px)');
+      box(base, w * 1.05, 22, 560, { top: 'linear-gradient(#8f9db5, #c4cedd 60%, #dfe6f0)', front: 'linear-gradient(#e6ecf5, #8492ab 45%, #46536c)', side: 'linear-gradient(#b8c3d5, #55627b)', r: '30px', fr: '3px 3px 14px 14px' });
+      face(base, w * 0.17, 9, { background: 'linear-gradient(#6c7a93, #a9b5c8)', borderRadius: '0 0 10px 10px' }, 'translateY(-11px) translateZ(281px)');
+      const lid = group(p, 'translateY(-22px) translateZ(20px) rotateX(9deg)');
+      slab(lid, w, h, 12, '30px 30px 8px 8px', '#7f8da6');
+      face(lid, w, h, { background: '#0a1020', borderRadius: '30px 30px 8px 8px', border: '2px solid #98a6bd' }, 'translateZ(1px)');
+      face(lid, sw, sh, { background: shot(screen), borderRadius: '12px 12px 2px 2px' }, 'translateY(-28px) translateZ(3px)');
+    },
+    phone(p, { screen, w }) {
+      const sw = w - 20, sh = sw * (1688 / 780), bar = 34, h = sh + bar + 20;
+      slab(p, w, h, 22, '46px', '#5e6c86');
+      face(p, w, h, { background: '#0a1020', borderRadius: '46px', border: '3px solid #a9b7cd' }, 'translateZ(1px)');
+      const s = face(p, sw, sh + bar, { background: '#f4f8fd', borderRadius: '36px' }, 'translateY(-10px) translateZ(3px)');
+      el(s, 'f', { width: `${sw}px`, height: `${sh}px`, top: `${bar}px`, background: shot(screen) });
+      el(s, 'f', { width: '84px', height: '22px', left: `${sw / 2 - 42}px`, top: '9px', background: '#0a1020', borderRadius: '11px' });
+    },
+    terminal(p, { screen, w, crop, panel }) {
+      const sw = w - 44, sh = sw * (crop.h / crop.w), h = sh + 44, k = sw / crop.w;
+      box(group(p, 'translateZ(-10px)'), w * 0.46, 22, 330, { top: 'linear-gradient(#1a2b2c, #35494a)', front: 'linear-gradient(#5d7475, #1a2829)', side: '#1c2b2c', r: '34px', fr: '4px 4px 12px 12px' });
+      box(group(p, 'translateY(-22px) translateZ(-60px)'), w * 0.17, 210, 46, { top: '#2a3c3d', front: 'linear-gradient(90deg, #1b2a2b, #4c6263 45%, #1f2f30)', side: '#16211f' });
+      const head = group(p, 'translateY(-150px) rotateX(9deg)');
+      slab(head, w, h, 34, '26px', '#33484a');
+      face(head, w, h, { background: '#0b1415', borderRadius: '26px', border: '2px solid #6f8788' }, 'translateZ(1px)');
+      const s = face(head, sw, sh, { borderRadius: '6px' }, 'translateY(-22px) translateZ(3px)');
+      const [iw, ih] = crop.of;
+      el(s, 'f', { width: `${iw * k}px`, height: `${ih * k}px`, left: `${-crop.x * k}px`, top: `${-crop.y * k}px`, background: shot(screen) });
+      if (panel) {
+        const pw = panel.w * k, ph = (pw * panel.crop.h) / panel.crop.w, q = pw / panel.crop.w;
+        const card = face(head, pw, ph, { borderRadius: `${26 * k}px`, boxShadow: '0 26px 50px rgb(4 22 20 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.8)' }, `translateX(${sw / 2 + panel.out * k - pw / 2}px) translateY(${-22 + panel.down * k}px) translateZ(46px)`);
+        card.classList.add('panel');
+        el(card, 'f', { width: `${panel.of[0] * q}px`, height: `${panel.of[1] * q}px`, left: `${-panel.crop.x * q}px`, top: `${-panel.crop.y * q}px`, background: `url(${panel.screen}) 0 0 / 100% 100%` });
+      }
+    },
+  };
+  window.build = ({ items, scale }, dir) => {
+    root.parentElement.style.transform += ` scale3d(${scale}, ${scale}, ${scale})`;
+    for (const { type, x, z, turn, ...options } of items) devices[type](group(root, `translate3d(${x * dir}px, 0, ${z}px) rotateY(${turn * dir}deg)`), options);
+    return Promise.all([...document.querySelectorAll('.f')].flatMap((e) => [...e.style.background.matchAll(/url\("?([^")]+)"?\)/g)].map((m) => { const i = new Image(); i.src = m[1]; return i.decode(); })));
+  };
+</script>

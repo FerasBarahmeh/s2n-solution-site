@@ -31,7 +31,7 @@ const BOTH = ['en', 'ar'];
 // w × h = output pixels. The page is laid out at w/2 × h/2 CSS pixels.
 export const SCENES = [
   { name: 'hesbatuk-card', template: 'hesbatuk-card', w: 1200, h: 900, langs: BOTH },
-  { name: 'hesbatuk-stage', template: 'hesbatuk-stage', w: 1600, h: 1200, langs: BOTH },
+  // hesbatuk-stage is made by tools/project-stage/ since 2026-12-28.
   { name: 'hesbatuk-cover', template: 'hesbatuk-cover', w: 1600, h: 1000, langs: BOTH },
   { name: 'og-hesbatuk', template: 'hesbatuk-og', w: 1200, h: 630, langs: BOTH, brand: true },
   { name: 'hesbatuk-screen-pos', template: 'hesbatuk-screen', w: 2400, h: 1254, vars: { MAIN: 'pos', EXTRA: 'paid' } },

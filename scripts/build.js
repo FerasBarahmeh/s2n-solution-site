@@ -14,6 +14,7 @@ import { brotliCompressSync, constants as zc, gzipSync } from 'node:zlib';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { render, TemplateError } from './lib/template.js';
+import { projectHero } from './lib/project-hero.js';
 import { loadAssets, pictureHtml } from './lib/assets.js';
 import { CACHE_DIR } from './lib/manifest.js';
 
@@ -22,8 +23,6 @@ const SRC = join(ROOT, 'src');
 export const PUBLIC_DIR = join(ROOT, 'public');
 export const DEV_PUBLIC_DIR = join(ROOT, '.cache', 'dev-public');
 const LOCALES = ['en', 'ar'];
-// Where the hero's wall texts stand on the 1984px wide picture (content/hero.json).
-const WALL = { frame: 1984, x: 1530, width: 216 };
 const PAGES = [
   { view: 'index', out: 'index.html' },
   { view: '404', out: '404.html' },
@@ -114,7 +113,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
   const proof = await readJson(join(SRC, 'content', 'proof.json'));
   const faq = (await readJson(join(SRC, 'content', 'faq.json'))).items;
   const meaning = await readJson(join(SRC, 'content', 'meaning.json'));
-  const projects = (await readJson(join(SRC, 'content', 'projects.json'))).items;
+  const { items: projects, heroActions } = await readJson(join(SRC, 'content', 'projects.json'));
   const flags = {
     hasLogos: proof.logos.length >= 4,
     hasResults: proof.stats.length > 0 || Boolean(proof.testimonial),
@@ -180,14 +179,6 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
       const stageImage = pickImage(p.stageImage);
       return { ...p, cardImage: usableImage(cardImage) ? cardImage : null, stageImage: usableImage(stageImage) ? stageImage : null };
     });
-    // The Arabic page uses the mirrored film, so the wall texts move to the other side with it.
-    const mirrored = meta.dir === 'rtl';
-    const heroWall = hero.wall.map(({ y, angle, ...item }) => ({
-      ...item,
-      x: mirrored ? WALL.frame - WALL.x - WALL.width : WALL.x,
-      y: mirrored ? Number((y + WALL.width * Math.tan((angle * Math.PI) / 180)).toFixed(1)) : y,
-      angle: mirrored ? -angle : angle,
-    }));
     // Hero project cards link to the project's page, or to the project form (content/hero.json).
     const heroProjects = hero.projects.map((p) => ({ ...p, href: p.projectId ? `${basePath}projects/${p.projectId}/` : '#demo' }));
     const other = locale === 'en' ? 'ar' : 'en';
@@ -214,7 +205,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
             })),
           }).replaceAll('<', '\\u003c')
         : '',
-      hero: { ...hero, image: pickImage(hero.image), film: pickImage(hero.film), wall: heroWall, wallAlign: mirrored ? 'xMinYMax' : 'xMaxYMax', projects: heroProjects },
+      hero: { ...hero, image: pickImage(hero.image), film: pickImage(hero.film), projects: heroProjects },
       meaning,
       projects: localProjects,
       steps,
@@ -334,7 +325,7 @@ export async function build({ dev = false, quiet = false, outDir } = {}) {
         out: `projects/${project.id}/index.html`,
         vars: {
           project,
-          projectList: [project],
+          projectList: [{ ...project, hero: projectHero(project, { defaultActions: heroActions, hasVideo: videos.some((v) => v.ready), homePath: basePath }) }],
           nextProject: next.id === project.id ? null : { ...next, href: path(locale, next.id) },
           videos,
           video: videos[startAt] ?? null,

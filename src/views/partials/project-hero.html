@@ -1,0 +1,39 @@
+    <section class="hero project-hero project-hero--{{this.hero.theme}} on-dark" aria-labelledby="project-title">
+      <div class="hero__media" aria-hidden="true">
+        {{picture "hero-lake" sizes="(min-width: 1024px) max(100vw, 200vh), 120vh" class="hero__image project-hero__backdrop" eager}}
+      </div>
+
+      <div class="hero__content">
+{{> partials/hero-header}}
+        <div class="l-container hero__stage project-hero__grid">
+          <div class="hero__caption project-hero__text">
+            <nav aria-label="{{t "projects.page.breadcrumb"}}">
+              <ol class="breadcrumb" role="list">
+                <li><a href="{{@root.paths.home}}">{{t "projects.page.home"}}</a></li>
+                <li><a href="{{@root.paths.home}}#work">{{t "projects.page.work"}}</a></li>
+                <li aria-current="page">{{this.name}}</li>
+              </ol>
+            </nav>
+            <p class="hero__eyebrow">{{t this.categoryKey}}</p>
+            <h1 class="hero__title project-hero__title" id="project-title">{{this.hero.nameStart}}{{#if this.hero.nameAccent}}<span class="hero__accent">{{this.hero.nameAccent}}</span>{{/if}}</h1>
+            <p class="hero__lead">{{t this.descriptionKey}}</p>
+            <div class="hero__actions">
+{{#each this.hero.actions}}              <a class="btn btn--lg btn--block-mobile {{#if this.primary}}btn--primary hero__cta{{else}}btn--secondary btn--on-dark{{/if}}" href="{{this.href}}">{{#if this.iconStart}}{{icon this.iconStart size="sm" class="btn__icon icon--fill"}}{{/if}}{{t this.labelKey}}{{#if this.arrow}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}{{/if}}</a>
+{{/each}}            </div>
+{{#if this.audienceKey}}            <dl class="project-hero__facts">
+              <div><dt>{{t "projects.page.factAudience"}}</dt><dd>{{t this.audienceKey}}</dd></div>
+{{#if this.platformKey}}              <div><dt>{{t "projects.page.factPlatform"}}</dt><dd>{{t this.platformKey}}</dd></div>
+{{/if}}            </dl>
+{{/if}}          </div>
+
+          <div class="project-hero__showcase">
+{{#if this.hero.highlights}}            <ul class="project-hero__highlights" role="list" aria-label="{{t "projects.page.highlights"}}">
+{{#each this.hero.highlights}}              <li class="project-hero__highlight"><span class="project-hero__tile">{{icon this.icon}}</span>{{t this.labelKey}}</li>
+{{/each}}            </ul>
+{{/if}}{{#if this.stageImage}}            {{picture this.stageImage sizes="(min-width: 1024px) 56vw, 100vw" class="project-hero__image" eager}}
+{{else}}            <div class="project-hero__mock" aria-hidden="true">
+{{> partials/project-mock}}            </div>
+{{/if}}          </div>
+        </div>
+      </div>
+    </section>

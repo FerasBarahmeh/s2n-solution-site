@@ -1,5 +1,5 @@
 // The hero's dusk lake without the building: background of the project pages.
-// plate.png -> src/assets/images/hero-lake.webp. Run: node tools/hero-film/lake.mjs
+// plate.png -> tools/project-stage/sky.webp. Run: node tools/hero-film/lake.mjs
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -49,4 +49,4 @@ for (let y = 0; y < H; y++) {
 
 await sharp(out, { raw: { width: W, height: H, channels: 3 } })
   .webp({ quality: 86, effort: 6 })
-  .toFile(join(HERE, '..', '..', 'src', 'assets', 'images', 'hero-lake.webp'));
+  .toFile(join(HERE, '..', 'project-stage', 'sky.webp'));

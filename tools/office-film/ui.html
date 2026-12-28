@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf8><style>*{margin:0;box-sizing:border-box}body{background:transparent;width:1700px}
+#scr{position:absolute;left:0;top:0;width:1600px;height:960px;overflow:hidden;background:#dfe7fb}
+#ov{position:absolute;left:0;top:1000px;width:1984px;height:1117px}
+svg{display:block}</style>
+<div id=scr></div><div id=ov></div>
+<script>
+const MIR=location.hash=='#mirror';const T=15,ST=[1.3,3.4,5.5,7.6,9.7,11.8];
+const cl=x=>Math.min(1,Math.max(0,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},out=x=>1-Math.pow(1-cl(x),3);
+const N='#0f2747',B='#2456e6',B2='#5b8cff',C='#17b9cd',G='#16a37b',L='#c3d0ee',M='#93a5cc',W='#fff';
+const r=(x,y,w,h,f,rx=10,o=1,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${rx}" fill="${f}" opacity="${o}" ${e}/>`;
+const card=(x,y,w,h,o=1,e='')=>r(x,y,w,h,W,22,o,e);
+const line=(x1,y1,x2,y2,c,f,w=5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*f}" y2="${y1+(y2-y1)*f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d}/>`;
+const tick=(x,y,s,f,c=W,w=6)=>`<path ${MIR?`transform="translate(${2*x} 0) scale(-1 1)"`:''} d="M${x-s*.5} ${y} l${s*.36} ${s*.36} l${s*.66} ${-s*.76}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-f}"/>`;
+const shell=()=>r(0,0,218,960,'#14305c',0)+r(34,38,30,30,C,9)+r(78,45,86,16,'#7f9ad0',8)+[0,1,2,3,4,5,6,7].map(i=>r(34,130+i*66,24,24,i==1?B2:'#3b5a92',7)+r(74,135+i*66,[92,78,104,70,96,84,64,90][i],14,i==1?'#cfe0ff':'#5d7bb3',7)).join('')+r(258,34,190,22,M,11)+r(1410,28,34,34,L,17)+r(1470,28,34,34,L,17)+r(1530,28,34,34,B2,17);
+function idea(u){let s=shell();const c=[[290,120,300,200,-4],[640,170,280,210,3],[980,110,300,190,-2],[330,390,290,210,3],[1290,230,250,220,4],[700,640,300,190,-3],[1050,600,290,210,2],[310,680,300,190,-2]];
+ c.forEach(([x,y,w,h,a],i)=>{const o=out((u-.05*i)/.35),k=ez((u-1.0)/.8);const dx=(870-(x+w/2))*.10*k,dy=(480-(y+h/2))*.10*k;const col=['#ffe3a6','#d7e4ff','#c8f1ef','#ffd3c4'][i%4];
+ s+=`<g opacity="${o}" transform="translate(${dx} ${dy+18*(1-o)}) rotate(${a*(1-k*.6)} ${x+w/2} ${y+h/2})">`+r(x,y,w,h,col,18)+r(x+26,y+30,w*.5,16,'#5d6f95',8,.75)+r(x+26,y+68,w*.72,11,'#5d6f95',6,.4)+r(x+26,y+94,w*.62,11,'#5d6f95',6,.4)+r(x+26,y+h-46,70,20,'#5d6f95',10,.3)+'</g>'});
+ const o=out((u-.55)/.5);s+=`<g opacity="${o}" transform="translate(870 480) scale(${.8+.2*o})"><circle r="150" fill="${B}"/><g transform="translate(-84 -88) scale(7)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[0]}</g></g>`;return s}
+function arch(u){let s=shell();const n={a:[300,150,220,120],b:[300,420,220,120],c:[300,690,220,120],g:[700,400,260,170],s1:[1120,130,230,120],s2:[1120,320,230,120],s3:[1120,510,230,120],s4:[1120,700,230,120]};
+ for(let i=0;i<22;i++)for(let j=0;j<14;j++)s+=`<circle cx="${270+i*60}" cy="${110+j*62}" r="2.5" fill="#b9c8ea"/>`;
+ const e=[['a','g',.45],['b','g',.5],['c','g',.55],['g','s1',.85],['g','s2',.9],['g','s3',.95],['g','s4',1.0]];
+ e.forEach(([p,q,t0])=>{const P=n[p],Q=n[q],x1=P[0]+P[2],y1=P[1]+P[3]/2,x2=Q[0],y2=Q[1]+Q[3]/2,m=(x1+x2)/2;const f=ez((u-t0)/.5);s+=`<path d="M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${B2}" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-f}"/>`;});
+ Object.entries(n).forEach(([k,[x,y,w,h]],i)=>{const t0=k=='g'?.35:k[0]=='s'?.75+.06*i:.06*i,o=out((u-t0)/.35);const g=k=='g';s+=`<g opacity="${o}" transform="translate(0 ${14*(1-o)})">`+r(x,y,w,h,g?B:W,20,1,g?'':`stroke="#bccbf0" stroke-width="3"`)+r(x+24,y+26,38,38,g?W:k[0]=='s'?C:B2,11)+r(x+78,y+30,w*.42,15,g?'#dce6ff':'#5d6f95',7,.85)+r(x+78,y+56,w*.3,10,g?'#a9c1ff':L,5)+(g?r(x+24,y+100,w-48,12,'#7fa0ff',6)+r(x+24,y+126,w*.5,12,'#7fa0ff',6):'')+'</g>'});return s}
+const CODE=[[0,90,'#c792ea',40,'#82aaff'],[1,120,'#82aaff',150,'#c3e88d'],[1,60,'#c792ea',210,'#d6deeb'],[2,170,'#d6deeb',90,'#f78c6c'],[2,110,'#7fdbca',160,'#c3e88d'],[1,50,'#c792ea',0,''],[0,0,'',0,''],[0,100,'#c792ea',120,'#82aaff'],[1,200,'#d6deeb',110,'#c3e88d'],[1,80,'#7fdbca',190,'#d6deeb'],[2,140,'#82aaff',70,'#f78c6c'],[2,220,'#d6deeb',0,''],[1,40,'#c792ea',130,'#82aaff'],[0,60,'#7fdbca',0,'']];
+function code(x,y,dy,h,n,k=1){let s='',c=n;CODE.concat(CODE).forEach((l,i)=>{if(c<=0)return;const f=cl(c);c-=1;const w=(l[1]+l[3]+14)*f*k;const X=x+l[0]*34*k,Y=y+i*dy;s+=r(X,Y,Math.min(w,l[1]*k),h,l[2]||W,h/2)+(w>(l[1]+14)*k?r(X+(l[1]+14)*k,Y,w-(l[1]+14)*k,h,l[4]||W,h/2):'');if(f<1)s+=r(X+w+6,Y-4,5,h+8,W,1)});return s}
+function dev(u){let s=r(0,0,1600,960,'#0e1f3d',0)+r(0,0,1600,58,'#142a50',0)+[0,1,2].map(i=>r(28+i*30,22,15,15,['#ff8a7a','#ffd37a','#7fe0a8'][i],8)).join('')+r(150,14,190,44,'#0e1f3d',10)+r(174,30,120,12,'#8fa8d8',6);
+ s+=r(0,58,190,902,'#11264a',0)+[0,1,2,3,4,5,6,7,8].map(i=>r(28+(i%3?24:0),92+i*42,[96,80,70,104,88,60,92,76,84][i],12,i==4?B2:'#46639b',6)).join('');
+ s+=[...Array(20)].map((_,i)=>r(212,104+i*41,16,9,'#33507f',4)).join('')+code(256,100,41,17,2+u*8.5,1.05);
+ const X=850,Y=100,w=700,h=800;s+=r(X,Y,w,h,'#eef3ff',22)+r(X,Y,w,64,W,22)+r(X+28,Y+24,120,16,M,8);const p=(i,f)=>{const o=out((u-.25-.22*i)/.35);return `<g opacity="${o}" transform="translate(0 ${16*(1-o)})">${f}</g>`};
+ s+=p(0,r(X+28,Y+92,200,120,W,16)+r(X+48,Y+116,70,12,L)+r(X+48,Y+146,110,28,N,8))+p(1,r(X+250,Y+92,200,120,W,16)+r(X+270,Y+116,70,12,L)+r(X+270,Y+146,90,28,B,8))+p(2,r(X+472,Y+92,200,120,W,16)+r(X+492,Y+116,70,12,L)+r(X+492,Y+146,120,28,C,8));
+ s+=p(3,r(X+28,Y+240,644,250,W,16)+[70,120,95,160,130,185,150,200].map((b,i)=>r(X+62+i*76,Y+464-b*out((u-1-.05*i)/.6),44,b*out((u-1-.05*i)/.6),i%3==1?C:B,8)).join(''));
+ s+=p(5,r(X+28,Y+518,644,250,W,16)+[0,1,2,3].map(i=>r(X+56,Y+546+i*54,30,30,['#d7e4ff','#c8f1ef'][i%2],9)+r(X+104,Y+554+i*54,170,14,L)+r(X+400,Y+554+i*54,90,14,L)+r(X+560,Y+548+i*54,84,26,'#cdeee2',13)).join(''));return s}
+function test(u){let s=shell()+card(258,100,800,820);s+=r(296,136,220,18,M,9);
+ for(let i=0;i<9;i++){const y=196+i*78,f=ez((u-.15-.16*i)/.25),o=f>0;s+=r(290,y,736,60,f>0?'#eefaf5':'#f3f6fe',14)+`<circle cx="330" cy="${y+30}" r="19" fill="${f>.02?G:'#cbd7f2'}"/>`+tick(330,y+30,18,f)+r(372,y+22,[260,310,220,340,280,240,300,200,270][i],15,'#5d6f95',7,.55)+r(850,y+22,60,14,L)+r(930,y+17,76*f,26,'#a9e4cf',13)}
+ const f=ez((u-.15)/1.6),R=120,cx=1330,cy=300;s+=card(1090,100,474,420)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e2e9fb" stroke-width="30"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${G}" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="${Math.max(f,.001)} 1" transform="rotate(-90 ${cx} ${cy})"/>`+tick(cx-10,cy+6,120,ez((u-1.5)/.35),G,18)+card(1090,550,474,370);
+ for(let i=0;i<16;i++){const q=cl((u-i*.09)/.3),b=[90,130,70,150,110,170,120,190,140,180,160,205,170,210,190,220][i];s+=r(1130+i*25,880-b*q,15,b*q,i%4==3?C:B2,5)}return s}
+function deploy(u){let s=shell();const f=ez((u-.2)/1.3);s+=card(258,100,1306,250)+r(300,140,240,20,M,9)+r(300,215,1222,34,'#dfe7fb',17)+r(300,215,1222*f,34,B,17)+[0,1,2,3].map(i=>{const x=300+i*407+(i==3?0:0),on=f>=i/3-.01;return `<circle cx="${Math.min(x,1522)}" cy="232" r="27" fill="${on?B:'#c3d0ee'}" stroke="#fff" stroke-width="6"/>`+tick(Math.min(x,1522),232,20,on?ez((f-i/3+.05)*8):0)+r(Math.min(x,1470)-10,286,90,13,L)}).join('');
+ for(let i=0;i<3;i++){const x=258+i*446,o=ez((u-.7-.25*i)/.4);s+=card(x,390,414,530);
+ if(i==0)s+=r(x+60,470,294,200,N,14)+r(x+74,484,266,172,'#dfe9ff',6)+r(x+92,502,90,14,B)+r(x+92,530,230,50,W,8)+r(x+92,592,106,46,W,8)+r(x+214,592,108,46,'#c8f1ef',8)+r(x+26,674,362,18,'#8ba0c8',9);
+ if(i==1)s+=r(x+138,440,138,262,N,24)+r(x+148,452,118,238,'#dfe9ff',16)+r(x+162,476,60,12,B)+r(x+162,502,90,48,W,8)+r(x+162,562,90,48,W,8)+r(x+162,626,90,34,C,10);
+ if(i==2)s+=[0,1,2].map(j=>r(x+76,452+j*84,262,66,N,14)+r(x+100,478+j*84,110,12,'#5d7bb3')+`<circle cx="${x+300}" cy="${484+j*84}" r="9" fill="${o>.3*j?'#4be0a4':'#4a6699'}"/>`).join('');
+ s+=r(x+60,760,150,16,M,8)+r(x+60,790,220,12,L)+r(x+60,840,130*o,38,'#a9e4cf',19)+`<circle cx="${x+346}" cy="858" r="${26*o}" fill="${G}"/>`+tick(x+346,858,20,o)}return s}
+function dash(u){let s=shell();const g=out(u/1.1);const y=(i)=>[300,262,280,222,238,196,206,150,164,112,124,78][i];s+=card(258,100,700,410)+r(296,136,150,34,B,12)+r(800,142,110,14,L);
+ for(let j=0;j<4;j++)s+=r(300,220+j*72,620,2,'#e6ecfb',1);let d='';const live=ez((u-1.6)/2.2);for(let i=0;i<12;i++){d+=(i?'L':'M')+(306+i*55)+' '+(130+y(i)+0)}
+ const fr=.62*g+.38*live;const ix=fr*11,k=Math.min(10,Math.floor(ix)),px=306+ix*55,py=130+y(k)+(y(k+1)-y(k))*(ix-k);
+ s+=`<clipPath id="q"><rect x="258" y="100" width="${px-258}" height="410"/></clipPath><g clip-path="url(#q)"><path d="${d} L911 470 L306 470Z" fill="${B2}" opacity=".16"/><path d="${d}" fill="none" stroke="${B}" stroke-width="7" stroke-linejoin="round"/></g><circle cx="${px}" cy="${py}" r="13" fill="${B}" stroke="#fff" stroke-width="5"/>`;
+ s+=card(990,100,300,410)+r(1022,138,120,16,M);[130,95,180,140,215,165,250].forEach((b,i)=>{const h=b*g*(.86+.14*live);s+=r(1024+i*35,480-h,23,h,i%3==1?C:B,6)});
+ s+=card(1322,100,242,410)+r(1352,138,100,16,M);let a=0;[[.42,B],[.3,C],[.28,'#6f7bf0']].forEach(([f,c])=>{s+=`<circle cx="1443" cy="290" r="68" fill="none" stroke="${c}" stroke-width="30" pathLength="1" stroke-dasharray="${f*g} 1" transform="rotate(${-90+a*360} 1443 290)"/>`;a+=f});s+=r(1366,430,150,13,L);
+ s+=card(258,540,780,380);for(let i=0;i<5;i++){const o=out((u-.12*i)/.4);s+=`<g opacity="${o}"><circle cx="308" cy="${594+i*68}" r="13" fill="${i%2?C:B2}"/>`+r(340,587+i*68,150,14,'#5d6f95',7,.6)+r(580,587+i*68,110,14,L)+r(770,581+i*68,80,27,i==3?'#ffe3a6':'#a9e4cf',13)+r(910,587+i*68,90,14,L)+'</g>'}
+ s+=card(1070,540,494,380)+r(1104,576,130,16,M);for(let i=0;i<4;i++)s+=r(1104,626+i*70,420,20,'#e6ecfb',10)+r(1104,626+i*70,[330,250,380,200][i]*g*(.9+.1*live),20,i%2?C:B2,10);return s}
+const SC=[idea,arch,dev,test,deploy,dash];
+const IC=['<path d="M9 18h6M10 21.5h4M8.6 14.6A6.5 6.5 0 1 1 15.4 14.6C14.7 15.2 14.5 15.9 14.5 16.5H9.5C9.5 15.9 9.3 15.2 8.6 14.6Z"/>',
+'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>',
+'<path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4.5l-4 15"/>','<circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/>',
+'<path d="M7 18.5a4.8 4.8 0 0 1-.6-9.5 6 6 0 0 1 11.5 1.3 4.2 4.2 0 0 1-.6 8.2H16M12 21v-8.5M8.8 15.4L12 12.2l3.2 3.2"/>','<path d="M4 14v-2a8 8 0 0 1 16 0v2M20 17.5c0 2.2-2 3.5-5 3.5h-1.5"/><rect x="2.6" y="13" width="4" height="6" rx="1.8"/><rect x="17.4" y="13" width="4" height="6" rx="1.8"/>'];
+const P=[[36,190,185,-13,200],[314,168,183,-16,199],[592,140,190,-16,203],[878,108,197,-18,206],[1174,76,207,-20,211],[1486,42,217,-21,216]],AR=[[268,268],[545,244],[831,216],[1125,184],[1434,153]];
+function overlay(t){let s='';const on=i=>{const a=ez((t-ST[i])/.5);const hold=t<1?1-ez((t-.75)/.5):0;return Math.max(a,hold)};const act=i=>i<5?ez((t-ST[i])/.4)*(1-ez((t-ST[i+1])/.6)):0;
+ P.forEach(([x,y,w,dy,h],i)=>{const o=t<ST[0]?1-ez((t-.75)/.5):ez((t-ST[i])/.5),a=act(i);
+ s+=`<g transform="matrix(1 ${dy/w} 0 1 ${x} ${y})"><rect width="${w}" height="${h}" rx="24" fill="#6fa0ff" fill-opacity="${.10+.05*o+.20*a}" stroke="#a9c6ff" stroke-opacity="${.32+.28*o+.4*a}" stroke-width="2.4"/><g transform="translate(${w/2-51} ${h/2-51}) scale(4.25)" fill="none" stroke="#fff" stroke-opacity="${.42+.5*o+.08*a}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" ${a>.02?`filter="drop-shadow(0 0 ${2.2*a}px rgba(120,170,255,.8))"`:''}>${MIR?`<g transform="translate(24 0) scale(-1 1)">${IC[i]}</g>`:IC[i]}</g>`
+ +`<rect x="${w*.2}" y="${h-20}" width="${w*.6}" height="4" rx="2" fill="#fff" opacity=".12"/><rect x="${w*.2}" y="${h-20}" width="${w*.6*(t<ST[0]?1:cl((t-ST[i])/2))}" height="4" rx="2" fill="#35d3e6" opacity="${.85*o}"/></g>`});
+ AR.forEach(([x,y],i)=>{const o=t<ST[0]?1-ez((t-.75)/.5):ez((t-ST[i+1]+.35)/.45);const dx=0;s+=`<g transform="matrix(1 -.09 0 1 ${x} ${y})" fill="none" stroke="#b9cdff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="${.28+.67*o}"><path d="M-23 0H23M9 -13L23 0L9 13"/></g>`;});
+ return s}
+window.draw=(t)=>{let i=-1;ST.forEach((s,k)=>{if(t>=s)i=k});let h='';const g=(k,u,o)=>`<g opacity="${o}">${SC[k](u)}</g>`;
+ const f=ez(i>=0?(t-ST[i])/.45:1);if(i<0)h=g(5,t+3.2,1);else{const pr=i?i-1:5,pu=i?t-ST[i-1]:t+3.2;h=(f<1?g(pr,pu,1):'')+`<g opacity="${f}">${r(0,0,1600,960,'#dfe7fb',0)}${SC[i](t-ST[i])}</g>`}
+ scr.innerHTML=`<svg width="1600" height="960" viewBox="0 0 1600 960">${h}</svg>`;
+ ov.innerHTML=`<svg width="1984" height="1117" viewBox="0 0 1671 941"><g transform="translate(760 60) scale(.5)">${overlay(t)}</g></svg>`};
+window.lap=(t)=>{const n=16,sh=(t/T*14)%14;let s=r(0,0,1000,1000,'#0e1f3d',0);const all=CODE.concat(CODE,CODE);all.forEach((l,i)=>{const y=(i-sh)*70+20;if(y<-40||y>1000)return;const X=60+l[0]*60;s+=r(X,y,l[1]*1.7,24,l[2]||'#0e1f3d',12,.85)+r(X+l[1]*1.7+22,y,l[3]*1.7,24,l[4]||'#0e1f3d',12,.85)});scr.innerHTML=`<svg width="1000" height="960" viewBox="0 0 1000 1000" preserveAspectRatio="none"><g ${MIR?'transform="translate(1000 0) scale(-1 1)"':''}>${s}</g></svg>`};
+</script>

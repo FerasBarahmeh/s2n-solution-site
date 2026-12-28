@@ -1,8 +1,8 @@
 {
-  "$comment": "Hero settings. image: the still behind the film (also shown when the film cannot play or motion is reduced); it is the film's first frame. film: its files in src/assets/video/, lg from 1024px and sm below, made by tools/hero-film/. The Arabic ones are mirrored: the building stands on the left and the text on the right. wall: the services written on the building, wide screens only; serviceId is an id from solutions.json, y the height on the 1984x992 picture, angle the slope of the wall at that height; both are for the English film and mirrored by build.js. projects: the card in the corner, chosen with the thumbnails; the first one shows on load. projectId is an id from projects.json (null = the project form).",
+  "$comment": "Hero settings. image: the still behind the film (also shown when the film cannot play, motion is reduced or data saving is on); it is the film's first frame. film: its files in src/assets/video/, lg from 1024px and sm below, made by tools/office-film/. The Arabic ones are mirrored: the team stands on the left and the text on the right. projects: the card in the corner, chosen with the thumbnails; the first one shows on load. projectId is an id from projects.json (null = the project form).",
   "image": {
-    "en": "hero-building",
-    "ar": "hero-building-rtl"
+    "en": "hero-office",
+    "ar": "hero-office-rtl"
   },
   "film": {
     "en": {
@@ -14,7 +14,7 @@
       "sm": "hero-sm-rtl.mp4"
     }
   },
-  "sizes": "(min-width: 1024px) max(100vw, 200vh), 120vh",
+  "sizes": "(min-width: 1024px) max(100vw, 178vh), 93vh",
   "showTrustLine": false,
   "projects": [
     {
@@ -40,32 +40,6 @@
       "metaKey": "hero.projects.idea.meta",
       "ctaKey": "hero.projects.idea.cta",
       "thumb": "hero-idea-thumb"
-    }
-  ],
-  "wall": [
-    {
-      "icon": "code",
-      "nameKey": "solutions.items.software.name",
-      "y": 396,
-      "angle": -7.4
-    },
-    {
-      "icon": "layers",
-      "nameKey": "solutions.items.systems.name",
-      "y": 460,
-      "angle": -5.4
-    },
-    {
-      "icon": "server",
-      "nameKey": "solutions.items.it.name",
-      "y": 522,
-      "angle": -3.6
-    },
-    {
-      "icon": "workflow",
-      "nameKey": "solutions.items.transformation.name",
-      "y": 578,
-      "angle": -2.2
     }
   ]
 }

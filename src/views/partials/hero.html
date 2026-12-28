@@ -1,12 +1,7 @@
-<section class="hero on-dark" aria-labelledby="hero-title" data-js="hero">
+<section class="hero hero--film on-dark" aria-labelledby="hero-title" data-js="hero">
   <div class="hero__media" aria-hidden="true">
     {{picture hero.image sizes=hero.sizes class="hero__image" eager}}
-    <video class="hero__video" width="1984" height="992" muted loop playsinline preload="none" tabindex="-1" data-js="hero-video" data-src-lg="{{urls.video}}{{hero.film.lg}}" data-src-sm="{{urls.video}}{{hero.film.sm}}"></video>
-    <svg class="hero__wall" viewBox="0 0 1984 992" preserveAspectRatio="{{hero.wallAlign}} slice" focusable="false">
-{{#each hero.wall}}      <g transform="translate({{this.x}} {{this.y}}) skewY({{this.angle}})">
-        <foreignObject width="216" height="60"><div class="hero__service">{{icon this.icon}}<span>{{t this.nameKey}}</span></div></foreignObject>
-      </g>
-{{/each}}    </svg>
+    <video class="hero__video" width="1920" height="1080" autoplay muted loop playsinline preload="none" tabindex="-1" data-js="hero-video" data-src-lg="{{urls.video}}{{hero.film.lg}}" data-src-sm="{{urls.video}}{{hero.film.sm}}"></video>
   </div>
 
   <div class="hero__content">
@@ -15,11 +10,14 @@
     <div class="l-container hero__stage">
       <div class="hero__caption">
         <p class="hero__eyebrow">{{t "hero.eyebrow"}}</p>
-        <h1 class="hero__title" id="hero-title">{{t "hero.titleStart"}} <span class="hero__to">{{t "hero.titleTo"}}</span><br>{{t "hero.titleEnd"}}</h1>
+        <h1 class="hero__title" id="hero-title">{{t "hero.titleStart"}}<br>{{t "hero.titleEnd"}} <span class="hero__accent">{{t "hero.titleAccent"}}</span></h1>
         <p class="hero__lead">{{t "hero.lead"}}</p>
-        <a class="btn btn--primary btn--lg hero__cta" href="#services">
-          {{t "hero.cta"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
-        </a>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg hero__cta btn--block-mobile" href="#demo">
+            {{t "hero.cta"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}
+          </a>
+          <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="#work">{{t "hero.ctaWork"}}</a>
+        </div>
       </div>
     </div>
   </div>

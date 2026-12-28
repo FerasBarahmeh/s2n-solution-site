@@ -1,5 +1,17 @@
 {
-  "$comment": "Products built by P2G. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it). Optional images (asset ids, or { ar, en } ids): cardImage replaces the decorative mock in the home card, stageImage replaces it in the project page hero, ogImage is the page's social-sharing image (a brand/ PNG, 1200×630).",
+  "$comment": "Products built by P2G. Each one gets a card in the home page's 'Our work' section (short description + 'View project details' button) and its own page at /projects/{id}/ and /ar/projects/{id}/ (src/views/project.html). mock picks the decorative interface in partials/project-mock.html. videos: groups for the page's video tour (big player + list): [{ groupKey, videos: [...] }]. groupKey is the heading shown above the group in the list (null = no heading). Each video uses youtube (the video id from the link, e.g. youtu.be/<id>) or src (a self-hosted .mp4 URL); both load only when the visitor presses play. duration: label like \"2:45\" (null hides it). poster: asset id of the player's cover image (src/assets/assets.json; null = branded cover). gallery: screenshots, each an asset id (null = not supplied yet: shown as an empty frame in npm run dev, left out of production builds) and a captionKey; the first one is shown large. platformKey / techs: optional facts (null / [] hide them). url: public product link (null hides it). Optional images (asset ids, or { ar, en } ids): cardImage replaces the decorative mock in the home card, stageImage is the product picture in the project page hero (transparent, made by tools/project-stage/), ogImage is the page's social-sharing image (a brand/ PNG, 1200×630). hero: what differs in the project page hero (partials/project-hero.html): theme = the project-hero--{theme} colours (project-hero.css), nameAccent = the coloured end of the name (null = none), highlights = up to five icons with a label above the product picture, actions = optional, replaces heroActions. heroActions: the default buttons; needsVideo hides a button until the project has a video, '/#...' points to the home page, and the first button shown is the main one.",
+  "heroActions": [
+    {
+      "labelKey": "projects.page.watchTour",
+      "href": "#videos",
+      "icon": "play",
+      "needsVideo": true
+    },
+    {
+      "labelKey": "projects.page.startSimilar",
+      "href": "/#demo"
+    }
+  ],
   "items": [
     {
       "id": "assetflow",
@@ -19,8 +31,8 @@
         "en": "assetflow-cover-en"
       },
       "stageImage": {
-        "ar": "assetflow-cover-ar",
-        "en": "assetflow-cover-en"
+        "ar": "assetflow-stage-ar",
+        "en": "assetflow-stage-en"
       },
       "ogImage": {
         "ar": "og-assetflow-ar",
@@ -201,7 +213,33 @@
           "textKey": "projects.items.assetflow.f3"
         }
       ],
-      "url": null
+      "url": null,
+      "hero": {
+        "theme": "assets",
+        "nameAccent": "Flow",
+        "highlights": [
+          {
+            "icon": "package",
+            "labelKey": "projects.items.assetflow.h1"
+          },
+          {
+            "icon": "calendar-check",
+            "labelKey": "projects.items.assetflow.h2"
+          },
+          {
+            "icon": "layout-dashboard",
+            "labelKey": "projects.items.assetflow.h3"
+          },
+          {
+            "icon": "trending-up",
+            "labelKey": "projects.items.assetflow.h4"
+          },
+          {
+            "icon": "map-pin",
+            "labelKey": "projects.items.assetflow.h5"
+          }
+        ]
+      }
     },
     {
       "id": "hesbatuk",
@@ -388,7 +426,33 @@
           "textKey": "projects.items.hesbatuk.f3"
         }
       ],
-      "url": null
+      "url": null,
+      "hero": {
+        "theme": "sales",
+        "nameAccent": null,
+        "highlights": [
+          {
+            "icon": "shopping-cart",
+            "labelKey": "projects.items.hesbatuk.h1"
+          },
+          {
+            "icon": "package",
+            "labelKey": "projects.items.hesbatuk.h2"
+          },
+          {
+            "icon": "receipt",
+            "labelKey": "projects.items.hesbatuk.h3"
+          },
+          {
+            "icon": "wallet",
+            "labelKey": "projects.items.hesbatuk.h4"
+          },
+          {
+            "icon": "trending-up",
+            "labelKey": "projects.items.hesbatuk.h5"
+          }
+        ]
+      }
     }
   ]
 }

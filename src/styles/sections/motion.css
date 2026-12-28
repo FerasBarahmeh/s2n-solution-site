@@ -41,7 +41,7 @@
 
      .hero__caption>*,
      .hero__aside,
-     .hero__wall>* {
+     .project-hero__showcase {
        animation: hero-in var(--duration-hero-in) var(--ease-out) backwards;
      }
 
@@ -57,28 +57,9 @@
        animation-delay: calc(var(--reveal-stagger) * 6);
      }
 
-     .hero__aside {
+     .hero__aside,
+     .project-hero__showcase {
        animation-delay: calc(var(--reveal-stagger) * 8);
-     }
-
-     .hero__wall>* {
-       animation-name: hero-light;
-     }
-
-     .hero__wall> :nth-child(1) {
-       animation-delay: calc(var(--reveal-stagger) * 10);
-     }
-
-     .hero__wall> :nth-child(2) {
-       animation-delay: calc(var(--reveal-stagger) * 14);
-     }
-
-     .hero__wall> :nth-child(3) {
-       animation-delay: calc(var(--reveal-stagger) * 18);
-     }
-
-     .hero__wall> :nth-child(4) {
-       animation-delay: calc(var(--reveal-stagger) * 22);
      }
    }
 
@@ -86,12 +67,6 @@
      from {
        opacity: 0;
        translate: 0 var(--reveal-distance);
-     }
-   }
-
-   @keyframes hero-light {
-     from {
-       opacity: 0;
      }
    }
 

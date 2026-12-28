@@ -7,51 +7,8 @@
   <a class="u-skip-link" href="#content">{{t "a11y.skip"}}</a>
 
   <main id="content" tabindex="-1">
-{{#each projectList}}    
-    <section class="hero project-hero on-dark" aria-labelledby="project-title">
-      <div class="hero__media" aria-hidden="true">
-        {{picture "hero-lake" sizes="(min-width: 1024px) max(100vw, 200vh), 120vh" class="hero__image project-hero__lake" eager}}
-      </div>
-
-      <div class="hero__content">
-{{> partials/hero-header}}
-        <div class="l-container hero__stage project-hero__grid">
-          <div class="hero__caption project-hero__text">
-            <nav aria-label="{{t "projects.page.breadcrumb"}}">
-              <ol class="breadcrumb" role="list">
-                <li><a href="{{@root.paths.home}}">{{t "projects.page.home"}}</a></li>
-                <li><a href="{{@root.paths.home}}#work">{{t "projects.page.work"}}</a></li>
-                <li aria-current="page">{{this.name}}</li>
-              </ol>
-            </nav>
-            <p class="hero__eyebrow">{{t this.categoryKey}}</p>
-            <h1 class="hero__title" id="project-title">{{this.name}}</h1>
-            <p class="hero__lead">{{t this.descriptionKey}}</p>
-            <div class="project-hero__actions">
-              <a class="btn btn--primary btn--lg hero__cta btn--block-mobile" href="#videos">{{icon "play" size="sm" class="btn__icon icon--fill"}}{{t "projects.page.watchTour"}}</a>
-              <a class="btn btn--secondary btn--on-dark btn--lg btn--block-mobile" href="{{@root.paths.home}}#demo">{{t "projects.page.startSimilar"}}{{icon "arrow-right" dir class="btn__icon btn__icon--nudge"}}</a>
-            </div>
-            <dl class="project-hero__facts">
-              <div><dt>{{t "projects.page.factAudience"}}</dt><dd>{{t this.audienceKey}}</dd></div>
-            
-{{#if this.platformKey}}            <div><dt>{{t "projects.page.factPlatform"}}</dt><dd>{{t this.platformKey}}</dd></div>
-{{/if}}          </dl>
-          </div>
-
-{{#if this.stageImage}}          <div class="project-hero__stage">
-            <div class="project-hero__screen">
-              {{picture this.stageImage sizes="(min-width: 1024px) 46vw, 92vw" class="project-hero__image" eager}}
-            </div>
-            <div class="project-hero__reflection" aria-hidden="true">
-              {{picture this.stageImage sizes="(min-width: 1024px) 46vw, 92vw" class="project-hero__image"}}
-            </div>
-          </div>
-{{else}}          <div class="project-hero__stage" aria-hidden="true">
-{{> partials/project-mock}}          </div>
-{{/if}}        </div>
-      </div>
-    </section>
-
+{{#each projectList}}
+{{> partials/project-hero}}
  
     <section class="l-section l-section--alt project-tour" id="videos" aria-labelledby="tour-title">
       <div class="l-container">
